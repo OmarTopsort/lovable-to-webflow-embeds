@@ -17,7 +17,7 @@
      50,000-char limit — paste both, in order; see CLAUDE.md "CSS and JS split freely".
      ══════════════════════════════════════════════════════════════════ -->
 
-<!-- ════════ PART 1 of 5 · CSS · page · 40,483 chars ════════ -->
+<!-- ════════ PART 1 of 5 · CSS · page · 40,980 chars ════════ -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
 <style>
 .ts-tpb,
@@ -80,6 +80,12 @@
   color: transparent !important; -webkit-text-fill-color: transparent !important;
   animation: ts-tpb-gradient-pan 6s ease-in-out infinite !important;
   display: inline-block !important;
+  /* WebKit clips glyph descenders (the g in "go next?", y, p...) that fall below the
+     tight line box when background-clip:text is combined with inline-block + a short
+     line-height (QA follow-up: "still cutting the go next" on iOS). Extend the paint box
+     downward with padding-bottom and pull it back with an equal negative margin so the
+     descenders render in full without shifting the surrounding layout. */
+  padding-bottom: 0.15em !important; margin-bottom: -0.15em !important;
 }
 /* On a burgundy background (Explore section, loading screen) the gradient's own
    --tpb-burgundy stop equals the surface behind it, so the animation periodically
