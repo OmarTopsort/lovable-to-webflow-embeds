@@ -98,10 +98,6 @@
     // Inline, so it beats the source top offset: the bar floats a gap below the strip.
     set(header, 'top', (h + (window.innerWidth < 768 ? 8 : 12)) + 'px');
     set(header, 'margin-top', '0');
-    // The reference homepage hides Log in at desktop widths. That rule lives in
-    // the homepage stylesheet, which cannot reach this embed, so it is applied here.
-    var hideLogin = window.innerWidth >= 1024 && document.getElementById('ts-home');
-    all('[data-ts-login]').forEach(function (link) { if (hideLogin) set(link, 'display', 'none'); else link.style.removeProperty('display'); });
     // A fixed bar anchors to whatever box contains it, and a host column can put
     // that box anywhere. Shift the bar so its own center lands on the page center.
     // Reading the current shift back out keeps this stable as the bar narrows.
