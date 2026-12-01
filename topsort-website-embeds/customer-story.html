@@ -1,0 +1,403 @@
+<!-- ═<!-- ═<!-- ═<!-- ═<!-- ═<!-- ═<!-- ═<!-- ═<!-- ═<!-- ═<!-- ═<!-- ═<!-- ═<!-- ═<!-- ═<!-- ═<!-- ═<!-- ═<!-- ═<!-- ═<!-- ═<!-- ═<!-- ═<!-- ═<!-- ═<!-- ═<!-- ═<!-- ═<!-- ═<!-- ═<!-- ═<!-- ═<!-- ═<!-- ═
+     customer-story.html  ·  Webflow paste guide
+     3 parts · each under 50,000 chars (Webflow HTML Embed limit)
+     Paste each PART below into its own HTML Embed on the Blog Posts (case study)
+     collection TEMPLATE page, in this order. The PART comments are landmarks only.
+     Adaptive CMS case-study template (Lovable source ResourceArticle design).
+     Pairs with navbar.html and footer.html; the page footer is the shared footer.html embed.
+
+     CMS binding (collection template page): bind the Blog Post fields into the
+     hidden [data-cs-cms] block in PART 2:
+       .cms-field-title       -> Post title
+       .cms-field-card-tag    -> Card tag / category label (optional)
+       .cms-field-summary     -> Deck / summary (optional)
+       .cms-field-industry    -> Industry (optional)
+       .cms-field-metric      -> Headline metric(s), separate many with |
+       .cms-field-metric-label-> Metric label(s), separate many with |
+       img.cms-field-thumbnail-> Hero image
+       .cms-field-body        -> Post rich-text body (bind the rich text field here)
+       .cms-related           -> A Collection List of other customer stories,
+                                 each item carrying .cms-field-title, .cms-field-link,
+                                 img.cms-field-thumbnail and .cms-field-industry.
+     ══════════════════════════════════ -->
+
+<!-- ════════ PART 1 of 3 · CSS · 11,762 chars ════════ -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<style>
+.ts-customer-story{--background:0 0% 100%;--foreground:222 23% 13%;--muted:216 30% 97%;--muted-foreground:215 14% 42%;--border:214 22% 88%;--primary:214 96% 65%;--primary-foreground:0 0% 100%;--home-blue:214 96% 65%;--home-ease:cubic-bezier(.16,1,.3,1);--home-card-shadow:0 12px 40px hsl(var(--home-blue) / .1);--story-hero-opacity:1;font-family:Poppins,system-ui,sans-serif !important;letter-spacing:0 !important;background:hsl(var(--background)) !important;color:hsl(var(--foreground)) !important}
+.ts-customer-story,.ts-customer-story *,.ts-customer-story *::before,.ts-customer-story *::after{box-sizing:border-box !important}
+.ts-customer-story h1,.ts-customer-story h2,.ts-customer-story h3,.ts-customer-story h4,.ts-customer-story p,.ts-customer-story ul,.ts-customer-story ol,.ts-customer-story figure{margin:0 !important;padding:0 !important}
+.ts-customer-story h1,.ts-customer-story h2,.ts-customer-story h3,.ts-customer-story h4{font-family:Poppins,system-ui,sans-serif !important;letter-spacing:0 !important}
+.ts-customer-story a{text-decoration:none !important;color:inherit}
+.ts-customer-story img{max-width:none}
+.ts-customer-story button{font-family:inherit !important;cursor:pointer !important}
+.ts-cs-1{width:min(1200px,calc(100% - 64px)) !important;margin-inline:auto !important}
+.ts-customer-story [hidden]{display:none !important}
+
+.ts-customer-story main{padding-bottom:100px !important}
+.ts-cs-hero{overflow:hidden !important}
+.ts-cs-hero-img{display:block !important;width:100% !important;height:auto !important;aspect-ratio:96 / 29 !important;-o-object-fit:cover !important;object-fit:cover !important;transform:scale(1.08) !important;transform-origin:center top !important;will-change:transform !important;opacity:0 !important;transition:opacity .8s ease !important}
+.ts-customer-story .ts-cs-hero-img.ts-cs-loaded{opacity:var(--story-hero-opacity,1) !important}
+
+.ts-cs-intro{padding-block:64px 56px !important}
+.ts-cs-back{display:inline-flex !important;align-items:center !important;gap:6px !important;font-size:14px !important;font-weight:500 !important;color:hsl(var(--muted-foreground)) !important;margin-bottom:28px !important;transition:color .2s ease !important}
+.ts-cs-back:is(:hover,:focus-visible){color:hsl(var(--primary)) !important}
+.ts-cs-back svg{width:16px !important;height:16px !important}
+.ts-cs-kicker{color:hsl(var(--primary)) !important;text-transform:uppercase !important;font-size:12px !important;font-weight:700 !important;line-height:1.5 !important;margin-bottom:20px !important}
+.ts-cs-intro h1{max-width:1100px !important;font-size:48px !important;line-height:1.15 !important;font-weight:500 !important;color:hsl(var(--foreground)) !important}
+.ts-cs-deck{max-width:1000px !important;font-size:24px !important;line-height:1.5 !important;font-weight:400 !important;color:hsl(var(--muted-foreground)) !important;margin-top:28px !important}
+.ts-cs-actions{margin-top:32px !important;display:flex !important;flex-wrap:wrap !important;align-items:center !important;gap:20px 24px !important}
+.ts-cs-share{display:inline-flex !important;align-items:center !important;gap:8px !important;font-size:14px !important;font-weight:500 !important;color:hsl(var(--muted-foreground)) !important;background:none !important;border:0 !important;padding:0 !important;transition:color .2s ease !important}
+.ts-cs-share svg{width:16px !important;height:16px !important;color:#0A66C2 !important}
+.ts-cs-share:is(:hover,:focus-visible){color:hsl(var(--primary)) !important}
+
+.ts-cs-divider{position:relative !important;border:0 !important;height:1px !important;background:hsl(var(--border)) !important;margin:0 !important}
+.ts-cs-divider::after{content:"" !important;position:absolute !important;inset:-1px 70% -1px 0 !important;background:linear-gradient(90deg,hsl(var(--home-blue) / 0),hsl(var(--home-blue) / .3) 35%,hsl(var(--home-blue)) 50%,hsl(var(--home-blue) / .3) 65%,hsl(var(--home-blue) / 0)) !important;box-shadow:0 0 7px hsl(var(--home-blue) / .7),0 0 18px hsl(var(--home-blue) / .35) !important;opacity:0 !important}
+.ts-cs-divider.ts-cs-in::after{animation:ts-cs-sweep 2s ease-in-out 1 both !important}
+@keyframes ts-cs-sweep{0%{opacity:0;transform:translateX(0)}20%{opacity:1}80%{opacity:1}100%{opacity:0;transform:translateX(233.333%)}}
+
+.ts-cs-reading{display:grid !important;grid-template-columns:240px minmax(0,1fr) !important;gap:64px !important;padding-block:48px 0 !important}
+.ts-cs-toc{position:sticky !important;top:120px !important;align-self:start !important;display:grid !important;gap:20px !important;font-size:13px !important;line-height:1.6 !important}
+.ts-cs-toc-title{font-size:12px !important;line-height:1.6 !important;font-weight:600 !important;color:hsl(var(--foreground)) !important}
+.ts-cs-toc a{color:hsl(var(--muted-foreground)) !important;transition:color .3s ease !important}
+.ts-cs-toc a:is(:hover,:focus-visible){color:hsl(var(--primary)) !important}
+.ts-cs-toc a.ts-cs-active{color:hsl(var(--foreground)) !important;font-weight:500 !important}
+.ts-cs-return{margin-top:12px !important}
+.ts-cs-return a{display:inline-flex !important;align-items:center !important;gap:6px !important;color:hsl(var(--foreground)) !important}
+.ts-cs-return a:is(:hover,:focus-visible){color:hsl(var(--primary)) !important}
+.ts-cs-return svg{width:16px !important;height:16px !important}
+
+.ts-cs-prose{min-width:0 !important;max-width:800px !important}
+.ts-cs-prose h2{font-size:26px !important;line-height:1.4 !important;font-weight:500 !important;color:hsl(var(--primary)) !important;margin-block:48px 20px !important;scroll-margin-top:120px !important}
+.ts-cs-prose h3{font-size:20px !important;line-height:1.4 !important;font-weight:600 !important;color:hsl(var(--foreground)) !important;margin-block:32px 14px !important}
+.ts-cs-prose p{font-size:16px !important;line-height:1.8 !important;color:hsl(var(--foreground)) !important;margin-block:0 22px !important}
+.ts-cs-prose strong{font-weight:600 !important}
+.ts-cs-prose em{font-style:italic !important}
+.ts-cs-prose a{color:hsl(var(--primary)) !important;text-decoration:underline !important}
+.ts-cs-prose ul,.ts-cs-prose ol{margin:0 0 22px 1.2em !important;padding:0 !important}
+.ts-cs-prose li{font-size:16px !important;line-height:1.8 !important;margin-bottom:10px !important}
+.ts-cs-prose ul li{list-style:disc !important}
+.ts-cs-prose ol li{list-style:decimal !important}
+.ts-cs-prose img{width:100% !important;height:auto !important;border-radius:16px !important;margin:12px 0 28px !important;display:block !important}
+.ts-cs-prose blockquote{margin:28px 0 !important;padding:4px 0 4px 24px !important;border-left:3px solid hsl(var(--home-blue)) !important;font-size:20px !important;line-height:1.55 !important;color:hsl(var(--foreground)) !important}
+.ts-cs-prose blockquote p{font-size:20px !important;line-height:1.55 !important}
+
+.ts-cs-metrics{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:20px !important;margin:0 0 40px !important;padding:28px !important;border:1px solid hsl(var(--border)) !important;border-radius:20px !important;background:hsl(var(--muted)) !important}
+.ts-cs-metric{display:grid !important;gap:6px !important}
+.ts-cs-metric b{font-size:40px !important;line-height:1.05 !important;font-weight:600 !important;color:hsl(var(--primary)) !important}
+.ts-cs-metric span{font-size:14px !important;line-height:1.45 !important;color:hsl(var(--muted-foreground)) !important}
+
+.ts-cs-after{margin-top:100px !important}
+.ts-cs-related h2{font-size:40px !important;line-height:1.12 !important;font-weight:500 !important;color:hsl(var(--foreground)) !important;margin-bottom:8px !important}
+.ts-cs-grad{background:linear-gradient(100deg,hsl(214 100% 63%),hsl(255 67% 73%) 60%,hsl(326 82% 72%)) !important;-webkit-background-clip:text !important;background-clip:text !important;color:transparent !important;-webkit-text-fill-color:transparent !important}
+.ts-cs-grid{display:grid !important;grid-template-columns:repeat(4,minmax(0,1fr)) !important;gap:24px !important;margin-top:32px !important}
+.ts-cs-card{display:flex !important;flex-direction:column !important;min-width:0 !important;border:1px solid hsl(var(--border)) !important;border-radius:24px !important;padding:8px !important;overflow:hidden !important;background:hsl(var(--background)) !important;transition:box-shadow .4s var(--home-ease),transform .4s var(--home-ease) !important}
+.ts-cs-card:is(:hover,:focus-within){box-shadow:var(--home-card-shadow) !important;transform:translateY(-2px) !important}
+.ts-cs-card-media{position:relative !important;display:block !important;border-radius:18px !important;overflow:hidden !important;isolation:isolate !important}
+.ts-cs-card-media img{display:block !important;width:100% !important;height:200px !important;-o-object-fit:cover !important;object-fit:cover !important;transition:transform .7s var(--home-ease) !important}
+.ts-cs-card:is(:hover,:focus-within) .ts-cs-card-media img{transform:scale(1.04) !important}
+.ts-cs-card-arrow{position:absolute !important;left:12px !important;bottom:12px !important;z-index:1 !important;width:30px !important;height:30px !important;border-radius:999px !important;background:#fff !important;display:grid !important;place-items:center !important;color:hsl(var(--home-blue)) !important;transition:background-color .4s var(--home-ease),color .4s var(--home-ease) !important}
+.ts-cs-card:is(:hover,:focus-within) .ts-cs-card-arrow{background:hsl(var(--home-blue)) !important;color:#fff !important}
+.ts-cs-card-arrow svg{width:16px !important;height:16px !important}
+.ts-cs-card-copy{display:flex !important;flex-direction:column !important;padding:16px 14px 18px !important}
+.ts-cs-card-kicker{font-size:10px !important;text-transform:uppercase !important;font-weight:700 !important;letter-spacing:.02em !important;color:hsl(var(--primary)) !important;margin-bottom:8px !important}
+.ts-cs-card h3{font-size:16px !important;line-height:1.25 !important;font-weight:600 !important;color:hsl(var(--foreground)) !important}
+.ts-cs-card:is(:hover,:focus-within) h3{color:hsl(var(--primary)) !important}
+
+.ts-cs-fade{opacity:0 !important;transform:translateY(24px) !important;transition:opacity .9s var(--home-ease),transform .9s var(--home-ease) !important}
+.ts-cs-fade.ts-cs-in{opacity:1 !important;transform:none !important}
+
+@media (max-width:980px){
+.ts-cs-reading{grid-template-columns:minmax(0,1fr) !important;gap:40px !important}
+.ts-cs-toc{position:static !important;grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+.ts-cs-toc-title,.ts-cs-return{grid-column:1 / -1 !important}
+.ts-cs-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+}
+@media (max-width:640px){
+.ts-cs-1{width:calc(100% - 40px) !important}
+.ts-cs-hero-img{aspect-ratio:2 / 1 !important}
+.ts-cs-intro{padding-block:32px 36px !important}
+.ts-cs-intro h1{font-size:32px !important}
+.ts-cs-deck{font-size:19px !important}
+.ts-cs-reading{padding-block:32px 0 !important}
+.ts-cs-toc{grid-template-columns:minmax(0,1fr) !important;gap:14px !important}
+.ts-cs-prose h2{font-size:24px !important}
+.ts-cs-metrics{grid-template-columns:minmax(0,1fr) !important;padding:22px !important}
+.ts-cs-metric b{font-size:34px !important}
+.ts-cs-grid{grid-template-columns:minmax(0,1fr) !important}
+.ts-cs-related h2{font-size:30px !important}
+}
+@media (prefers-reduced-motion:reduce){
+.ts-customer-story .ts-cs-hero-img{opacity:1 !important;transform:none !important;transition:none !important}
+.ts-cs-divider.ts-cs-in::after{animation:none !important}
+.ts-cs-fade{opacity:1 !important;transform:none !important;transition:none !important}
+}
+</style>
+<!-- ════════ END PART 1 of 3 ════════ -->
+
+<!-- ════════ PART 2 of 3 · HTML · 3,149 chars ════════ -->
+<div id="ts-customer-story" class="ts-root ts-customer-story">
+  <main id="main-content">
+    <div class="ts-cs-hero"><img class="ts-cs-hero-img" data-cs-hero src="" alt="" fetchpriority="high"></div>
+    <header class="ts-cs-1 ts-cs-intro">
+      <a class="ts-cs-back" href="https://www.topsort.com/resources#library"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>Back to resources</a>
+      <p class="ts-cs-kicker" data-cs-kicker>Customer story</p>
+      <h1 data-cs-title></h1>
+      <p class="ts-cs-deck" data-cs-deck hidden></p>
+      <div class="ts-cs-actions"><a class="ts-cs-share" data-cs-share target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/sharing/share-offsite/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zm1.78 13.02H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"></path></svg>Share on LinkedIn</a></div>
+    </header>
+    <div class="ts-cs-1"><hr class="ts-cs-divider"></div>
+    <div class="ts-cs-1 ts-cs-reading">
+      <nav class="ts-cs-toc" aria-label="On this page" data-cs-toc hidden>
+        <h2 class="ts-cs-toc-title">On this page</h2>
+        <div class="ts-cs-return"><a href="https://www.topsort.com/resources#library"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>Back to resources</a></div>
+      </nav>
+      <article class="ts-cs-prose" data-cs-prose>
+        <div class="ts-cs-metrics" data-cs-metrics hidden></div>
+        <div data-cs-body></div>
+      </article>
+    </div>
+    <div class="ts-cs-after" data-cs-after hidden>
+      <section class="ts-cs-1 ts-cs-related" aria-labelledby="ts-cs-related-title">
+        <h2 id="ts-cs-related-title">Other stories <span class="ts-cs-grad">you may like</span></h2>
+        <div class="ts-cs-grid" data-cs-related-grid></div>
+      </section>
+    </div>
+  </main>
+</div>
+<!-- Webflow CMS binding (collection template page):
+  Bind the Blog Post fields into these hidden elements so the template can read them.
+  Keep them inside the page but outside the visible layout; the script pulls their values.
+-->
+<div data-cs-cms hidden aria-hidden="true">
+  <div class="cms-field-title"></div>
+  <div class="cms-field-card-tag"></div>
+  <div class="cms-field-summary"></div>
+  <div class="cms-field-industry"></div>
+  <div class="cms-field-metric"></div>
+  <div class="cms-field-metric-label"></div>
+  <img class="cms-field-thumbnail" src="" alt="">
+  <div class="cms-field-body w-richtext"></div>
+  <div class="cms-related"></div>
+</div>
+<!-- ════════ END PART 2 of 3 ════════ -->
+
+<!-- ════════ PART 3 of 3 · JS · 10,865 chars ════════ -->
+<script>
+function __tsCustomerStoryInit(){
+(function(){
+  var root=document.getElementById("ts-customer-story");
+  if(!root||root.hasAttribute("data-cs-ready"))return;
+  root.setAttribute("data-cs-ready","");
+  var reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
+  var doc=document;
+
+  function cmsText(name){
+    var n=doc.querySelector(".cms-field-"+name);
+    return n&&!n.classList.contains("w-dyn-bind-empty")?(n.textContent||"").trim():"";
+  }
+  function cmsImage(name){
+    var n=doc.querySelector("img.cms-field-"+name);
+    return n&&!n.classList.contains("w-dyn-bind-empty")?(n.getAttribute("src")||""):"";
+  }
+  function pick(sel){return root.querySelector(sel);}
+  function slug(s){return String(s||"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");}
+
+  // ---- bind the article fields ----
+  var title=cmsText("title");
+  var tag=cmsText("card-tag").replace(/\s*\*$/,"");
+  var industry=cmsText("industry");
+  var deck=cmsText("summary");
+  var hero=cmsImage("thumbnail");
+  var metric=cmsText("metric");
+  var metricLabel=cmsText("metric-label");
+  var category=["Customer story",tag&&tag.toLowerCase()!=="customer story"?tag:"",industry].filter(Boolean).join(" \u00b7 ");
+
+  var titleEl=pick("[data-cs-title]");
+  if(titleEl&&title)titleEl.textContent=title;
+  var kickerEl=pick("[data-cs-kicker]");
+  if(kickerEl)kickerEl.textContent=category||"Customer story";
+  var deckEl=pick("[data-cs-deck]");
+  if(deckEl){ if(deck){deckEl.textContent=deck;deckEl.hidden=false;} else {deckEl.hidden=true;} }
+  var heroEl=pick("[data-cs-hero]");
+  if(heroEl){
+    if(hero){heroEl.setAttribute("src",hero);heroEl.setAttribute("alt",title||"");}
+    if(heroEl.complete&&heroEl.naturalWidth>0)heroEl.classList.add("ts-cs-loaded");
+    else heroEl.addEventListener("load",function(){heroEl.classList.add("ts-cs-loaded");},{once:true});
+    heroEl.addEventListener("error",function(){ var f=heroEl.closest(".ts-cs-hero"); if(f)f.style.display="none"; },{once:true});
+  }
+  var shareEl=pick("[data-cs-share]");
+  if(shareEl){ try{ shareEl.setAttribute("href","https://www.linkedin.com/sharing/share-offsite/?url="+encodeURIComponent(location.href)); }catch(e){} }
+  if(title)try{doc.title=title+" | Topsort";}catch(e){}
+
+  // ---- metrics (optional) ----
+  var metricsEl=pick("[data-cs-metrics]");
+  if(metricsEl){
+    var pairs=[];
+    var ms=metric.split(/\s*[|;]\s*|\s{2,}/).filter(Boolean);
+    var ls=metricLabel.split(/\s*[|;]\s*|\s{2,}/).filter(Boolean);
+    if(metric&&!ms.length)ms=[metric];
+    for(var i=0;i<ms.length;i++){pairs.push({value:ms[i],label:ls[i]||""});}
+    if(pairs.length){
+      pairs.slice(0,3).forEach(function(p){
+        var cell=doc.createElement("div");cell.className="ts-cs-metric";
+        var b=doc.createElement("b");b.textContent=p.value;cell.appendChild(b);
+        if(p.label){var s=doc.createElement("span");s.textContent=p.label;cell.appendChild(s);}
+        metricsEl.appendChild(cell);
+      });
+      metricsEl.style.setProperty("grid-template-columns","repeat("+Math.min(pairs.length,3)+",minmax(0,1fr))","important");
+      metricsEl.hidden=false;
+    }
+  }
+
+  // ---- body prose + auto TOC ----
+  var bodyHost=pick("[data-cs-body]");
+  var cmsBody=doc.querySelector(".cms-field-body");
+  var toc=pick("[data-cs-toc]");
+  var sections=[];
+  if(bodyHost&&cmsBody&&!cmsBody.classList.contains("w-dyn-bind-empty")&&(cmsBody.textContent||"").trim()){
+    // Move the published rich text into the styled prose column.
+    var nodes=Array.prototype.slice.call(cmsBody.childNodes);
+    nodes.forEach(function(n){bodyHost.appendChild(n);});
+    // Give every H2 a stable id and collect it for the on-page nav.
+    var used={};
+    Array.prototype.forEach.call(bodyHost.querySelectorAll("h2"),function(h,idx){
+      var base=slug(h.textContent)||("section-"+(idx+1));
+      var id=base,n=2;while(used[id]){id=base+"-"+(n++);}used[id]=1;
+      h.id=id;
+      sections.push({id:id,label:String(idx+1<10?"0"+(idx+1):(idx+1))+" \u00b7 "+(h.textContent||"").trim()});
+    });
+  }
+  if(toc&&sections.length){
+    var anchorBefore=toc.querySelector(".ts-cs-return");
+    sections.forEach(function(sec){
+      var a=doc.createElement("a");a.href="#"+sec.id;a.textContent=sec.label;a.setAttribute("data-cs-link",sec.id);
+      toc.insertBefore(a,anchorBefore);
+    });
+    toc.hidden=false;
+  }
+
+  // ---- related stories (optional Collection List) ----
+  var afterEl=pick("[data-cs-after]");
+  var relatedGrid=pick("[data-cs-related-grid]");
+  if(relatedGrid){
+    var items=Array.prototype.slice.call(doc.querySelectorAll(".cms-related .cms-item, .cms-related [role=listitem]"));
+    var here=(location.pathname||"").replace(/\/$/,"");
+    var cards=[],seen={};
+    items.forEach(function(el){
+      var link=el.querySelector(".cms-field-link");
+      var href=link?(link.getAttribute("href")||"").trim():"";
+      var t=(el.querySelector(".cms-field-title")||{}).textContent||"";t=t.trim();
+      var img=el.querySelector("img.cms-field-thumbnail")||el.querySelector("img.cms-field-logo");
+      var src=img&&!img.classList.contains("w-dyn-bind-empty")?(img.getAttribute("src")||""):"";
+      var ind=(el.querySelector(".cms-field-industry")||{}).textContent||"";
+      if(!t||!href)return;
+      if(href.charAt(0)==="/")href="https://www.topsort.com"+href;
+      var pathOnly=href.replace(/^https?:\/\/[^/]+/,"").replace(/\/$/,"");
+      if(pathOnly===here)return;
+      if(seen[href])return;seen[href]=1;
+      cards.push({title:t,href:href,img:src,industry:(ind||"").trim()});
+    });
+    cards.slice(0,4).forEach(function(c){
+      var art=doc.createElement("article");art.className="ts-cs-card";
+      var media=doc.createElement("span");media.className="ts-cs-card-media";
+      if(c.img){var im=doc.createElement("img");im.src=c.img;im.alt=c.title;im.loading="lazy";media.appendChild(im);}
+      var a=doc.createElement("a");a.className="ts-cs-card-arrow";a.href=c.href;a.setAttribute("aria-label","View "+c.title);a.setAttribute("title",c.title);
+      a.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>';
+      media.appendChild(a);
+      var copy=doc.createElement("div");copy.className="ts-cs-card-copy";
+      if(c.industry){var k=doc.createElement("p");k.className="ts-cs-card-kicker";k.textContent=c.industry;copy.appendChild(k);}
+      var h=doc.createElement("h3");h.textContent=c.title;copy.appendChild(h);
+      art.appendChild(media);art.appendChild(copy);
+      art.style.cursor="pointer";
+      relatedGrid.appendChild(art);
+    });
+    if(relatedGrid.children.length&&afterEl)afterEl.hidden=false;
+  }
+  // Whole related card follows its arrow link.
+  if(relatedGrid){
+    relatedGrid.addEventListener("click",function(ev){
+      var tgt=ev.target;if(!tgt||!tgt.closest||tgt.closest("a,button"))return;
+      var card=tgt.closest(".ts-cs-card");if(!card)return;
+      var link=card.querySelector("a[href]");if(!link)return;
+      if(ev.metaKey||ev.ctrlKey||ev.shiftKey){window.open(link.href,"_blank","noopener");return;}
+      link.click();
+    });
+  }
+
+  // ---- reveals + hero parallax + scroll-spy ----
+  var fadeEls=Array.prototype.slice.call(root.querySelectorAll(".ts-cs-intro > *, .ts-cs-divider, .ts-cs-toc, .ts-cs-prose h2, .ts-cs-prose h3, .ts-cs-prose p, .ts-cs-prose ul, .ts-cs-prose ol, .ts-cs-prose blockquote, .ts-cs-prose img, .ts-cs-metrics, .ts-cs-related h2, .ts-cs-card"));
+  var io=null;
+  if(!reduced.matches&&"IntersectionObserver" in window){
+    fadeEls.forEach(function(el){el.classList.add("ts-cs-fade");});
+    io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("ts-cs-in"); io.unobserve(e.target);} });
+    },{rootMargin:"0px 0px -8% 0px",threshold:0.1});
+    fadeEls.forEach(function(el){io.observe(el);});
+    var divider=pick(".ts-cs-divider");
+    if(divider){var dio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("ts-cs-in");dio.unobserve(e.target);}});},{threshold:0.5});dio.observe(divider);}
+  }
+
+  var heroImg=pick("[data-cs-hero]");
+  var active="";
+  var raf=0;
+  function onScroll(){
+    if(raf)cancelAnimationFrame(raf);
+    raf=requestAnimationFrame(function(){
+      var y=window.scrollY||window.pageYOffset||0;
+      if(heroImg&&!reduced.matches&&heroImg.offsetHeight>0){
+        var progress=Math.min(Math.max(y/heroImg.offsetHeight,0),1);
+        heroImg.style.transform="translate3d(0,"+(Math.min(y,900)*0.35)+"px,0) scale("+(1.08*(1+progress*0.1))+")";
+        heroImg.style.setProperty("--story-hero-opacity",String(0.85+progress*0.15));
+      }
+      if(sections.length){
+        var current=sections[0].id;
+        sections.forEach(function(sec){
+          var el=doc.getElementById(sec.id);
+          if(el&&el.getBoundingClientRect().top<window.innerHeight*0.35)current=sec.id;
+        });
+        if(current!==active){
+          active=current;
+          Array.prototype.forEach.call(toc.querySelectorAll("[data-cs-link]"),function(a){
+            var on=a.getAttribute("data-cs-link")===active;
+            a.classList.toggle("ts-cs-active",on);
+            if(on)a.setAttribute("aria-current","location");else a.removeAttribute("aria-current");
+          });
+        }
+      }
+    });
+  }
+  window.addEventListener("scroll",onScroll,{passive:true});
+  window.addEventListener("resize",onScroll);
+  onScroll();
+
+  // ---- watchdog: a frozen frame clock must never leave content invisible ----
+  (function(){
+    var ticks=0;
+    function count(){ticks++;if(ticks<3)requestAnimationFrame(count);}
+    requestAnimationFrame(count);
+    function forceVisible(){
+      root.querySelectorAll(".ts-cs-fade").forEach(function(el){
+        if(el.classList.contains("ts-cs-in"))return;
+        var r=el.getBoundingClientRect();
+        if(r.height&&r.top<window.innerHeight&&r.bottom>0){el.style.setProperty("transition","none","important");el.classList.add("ts-cs-in");}
+      });
+      if(heroImg&&!heroImg.classList.contains("ts-cs-loaded")&&heroImg.complete&&heroImg.naturalWidth>0)heroImg.classList.add("ts-cs-loaded");
+    }
+    setTimeout(function(){
+      if(ticks>=3)return;
+      function unstuck(){
+        doc.getAnimations&&doc.getAnimations().forEach(function(a){try{if(a.playState==="running"&&a.currentTime===0)a.finish();}catch(e){}});
+        forceVisible();
+      }
+      unstuck();
+      window.addEventListener("scroll",unstuck,{passive:true});
+      window.addEventListener("resize",unstuck);
+      setInterval(unstuck,1500);
+    },1500);
+  })();
+})();
+}
+if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",__tsCustomerStoryInit);}else{__tsCustomerStoryInit();}
+</script>
+<!-- ════════ END PART 3 of 3 ════════ -->
