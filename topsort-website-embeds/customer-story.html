@@ -10,7 +10,8 @@
      Webflow CMS wiring (the current implementation):
      Keep the original native case-study article and Recommended collection list
      in the template after the embeds. PART 3 reads their rendered content and
-     hides the original article/Recommended layout after transferring the data.
+     hides the original article/Recommended layout and collapses its source
+     main-wrapper after transferring the data, preventing blank footer spacing.
      Do not delete or disable those native elements; they are live CMS sources.
 
      Keep the placeholder [data-cs-cms] block in PART 2 empty, as supplied.
@@ -45,7 +46,7 @@
      before Related stories. Publish to staging only unless production is approved.
      ══════════════════════════════════ -->
 
-<!-- ════════ PART 1 of 3 · CSS · 15,442 chars ════════ -->
+<!-- ════════ PART 1 of 3 · CSS · 15,522 chars ════════ -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
 <style>
 .ts-customer-story{--background:0 0% 100%;--foreground:222 23% 13%;--muted:216 30% 97%;--muted-foreground:215 14% 42%;--border:214 22% 88%;--primary:214 96% 65%;--primary-foreground:0 0% 100%;--home-blue:214 96% 65%;--home-ease:cubic-bezier(.16,1,.3,1);--home-card-shadow:0 12px 40px hsl(var(--home-blue) / .1);--story-hero-opacity:1;font-family:Poppins,system-ui,sans-serif !important;letter-spacing:0 !important;background:hsl(var(--background)) !important;color:hsl(var(--foreground)) !important}
@@ -58,7 +59,8 @@
 .ts-cs-1{width:min(1200px,calc(100% - 64px)) !important;margin-inline:auto !important}
 .ts-customer-story [hidden]{display:none !important}
 
-.ts-customer-story main{padding-bottom:100px !important}
+.ts-customer-story main{padding-bottom:48px !important}
+@media(max-width:640px){.ts-customer-story main{padding-bottom:32px !important}}
 .ts-cs-hero{overflow:hidden !important}
 .ts-cs-hero-img{display:block !important;width:100% !important;height:auto !important;aspect-ratio:96 / 29 !important;-o-object-fit:cover !important;object-fit:cover !important;transform:scale(1.08) !important;transform-origin:center top !important;will-change:transform !important;opacity:0 !important;transition:opacity .8s ease !important}
 .ts-customer-story .ts-cs-hero-img.ts-cs-loaded{opacity:var(--story-hero-opacity,1) !important}
@@ -237,7 +239,7 @@
 </div>
 <!-- ════════ END PART 2 of 3 ════════ -->
 
-<!-- ════════ PART 3 of 3 · JS · 19,393 chars ════════ -->
+<!-- ════════ PART 3 of 3 · JS · 19,921 chars ════════ -->
 <script>
 function __tsCustomerStoryInit(){
 (function(){
@@ -519,6 +521,15 @@ function __tsCustomerStoryInit(){
       relatedGrid.appendChild(art);
     });
     if(relatedGrid.children.length&&afterEl)afterEl.hidden=false;
+  }
+  // Once the article and related cards have been transferred, collapse the
+  // entire original source wrapper, not just its inner content. The outer
+  // section and padding otherwise create an empty gap before the shared footer.
+  if(cmsBody&&bodyHost&&bodyHost.hasChildNodes()){
+    var nativeWrapper=cmsBody.closest(".main-wrapper");
+    if(nativeWrapper&&!nativeWrapper.contains(root)&&!nativeWrapper.closest(".w-embed, #ts-customer-story")){
+      nativeWrapper.style.setProperty("display","none","important");
+    }
   }
   // Whole related card follows its arrow link.
   if(relatedGrid){
