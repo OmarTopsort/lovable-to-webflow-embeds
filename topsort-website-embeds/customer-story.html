@@ -20,7 +20,9 @@
      (display:none), data-cs-native="true" and aria-hidden="true". Inside it:
        .cms-field-title       -> Title (native Text Block)
        .cms-field-card-tag    -> Card Tag (native Text Block)
-       .cms-field-summary     -> Description (native Text Block)
+       .cms-field-summary     -> Description (native Text Block; legacy fallback)
+       [data-cs-field="subtitle"] -> Subtitle (native Text Block; preferred, optional)
+     Add Subtitle as an optional PlainText CMS field. Use only approved draft copy.
        .cms-field-industry    -> Industry > Name (native Text Block)
        img.cms-field-thumbnail-> Thumbnail Image (native Image)
 
@@ -28,19 +30,22 @@
      IMPORTANT: bind the original native img.post-header-image to Thumbnail Image,
      NOT Hero Image. PART 3 prefers this native image; the hidden thumbnail is
      its fallback. The original full-width hero CSS is retained, with a final
-     override preventing parallax zoom and opacity changes.
+     override preventing parallax zoom and opacity changes. Above 2400px, cap
+     the hero height and contain the full artwork over a soft image backdrop.
      The native .rich-text-v2.w-richtext remains bound to Rich Text Content;
      H2 headings generate the contents menu.
      Native h3.stat-number elements and their following captions remain bound
-     to the existing Stats Number / Stats Caption fields. PART 3 shows up to 3.
+     to the existing Stats Number / Stats Caption fields. PART 3 shows up to 4 existing non-empty metrics, with responsive columns.
      Keep the native Recommended list (.recommended_posts-list) connected to
      Case Study v2, filtered by current Card Tag, with a limit of 5; PART 3
      excludes the current story and renders up to 4 related cards.
-     Preserve native item links, titles and thumbnails. No CMS item edits needed.
-     Publish to staging only unless production is explicitly approved.
+     Preserve native item links, titles and thumbnails. Do not invent subtitles or metrics;
+     leave unpublished drafts unpublished.
+     Quote treatment preserves source text and markup; the bottom CTA remains
+     before Related stories. Publish to staging only unless production is approved.
      ══════════════════════════════════ -->
 
-<!-- ════════ PART 1 of 3 · CSS · 13,618 chars ════════ -->
+<!-- ════════ PART 1 of 3 · CSS · 15,442 chars ════════ -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
 <style>
 .ts-customer-story{--background:0 0% 100%;--foreground:222 23% 13%;--muted:216 30% 97%;--muted-foreground:215 14% 42%;--border:214 22% 88%;--primary:214 96% 65%;--primary-foreground:0 0% 100%;--home-blue:214 96% 65%;--home-ease:cubic-bezier(.16,1,.3,1);--home-card-shadow:0 12px 40px hsl(var(--home-blue) / .1);--story-hero-opacity:1;font-family:Poppins,system-ui,sans-serif !important;letter-spacing:0 !important;background:hsl(var(--background)) !important;color:hsl(var(--foreground)) !important}
@@ -163,10 +168,27 @@
 
 /* Keep the original edge-to-edge hero; prevent additional zoom and cropping from parallax. */
 .ts-customer-story .ts-cs-hero-img,.ts-customer-story .ts-cs-hero-img.ts-cs-loaded{transform:none !important;opacity:1 !important;will-change:auto !important;transition:none !important;object-position:center center !important}
+
+/* QA: retain the original full-bleed banner at everyday sizes. At very
+   large widths show the complete artwork over a soft full-width backdrop. */
+@media (min-width:2400px){
+.ts-customer-story .ts-cs-hero{position:relative !important;isolation:isolate !important;background:hsl(var(--muted)) !important}
+.ts-customer-story .ts-cs-hero::before{content:"";position:absolute;inset:-24px;background-image:var(--ts-cs-hero-backdrop,none);background-size:cover;background-position:center;filter:blur(32px);opacity:.4;pointer-events:none;z-index:0}
+.ts-customer-story .ts-cs-hero-img,.ts-customer-story .ts-cs-hero-img.ts-cs-loaded{position:relative !important;z-index:1 !important;width:100% !important;height:clamp(320px,52vh,720px) !important;aspect-ratio:auto !important;object-fit:contain !important}
+}
+/* Quotes keep the original CMS text, inline formatting, and attribution. */
+.ts-cs-prose .ts-cs-inline-quote,.ts-cs-prose q{font-weight:700 !important}
+.ts-cs-prose blockquote .ts-cs-quote-credit,.ts-cs-prose .ts-cs-quote-credit-line{font-size:16px !important;line-height:1.55 !important;font-weight:500 !important;color:hsl(var(--muted-foreground)) !important}
+.ts-cs-prose .ts-cs-quote-credit-line{margin-top:-24px !important;margin-bottom:32px !important}
+.ts-cs-metrics{grid-template-columns:repeat(var(--ts-cs-metric-count,3),minmax(0,1fr)) !important}
+.ts-cs-metrics[data-cs-count="4"]{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+.ts-cs-metric{min-width:0 !important;overflow-wrap:anywhere}
+@media(max-width:980px){.ts-cs-metrics[data-cs-count="3"],.ts-cs-metrics[data-cs-count="4"]{grid-template-columns:repeat(2,minmax(0,1fr)) !important}}
+@media(max-width:640px){.ts-cs-metrics,.ts-cs-metrics[data-cs-count="3"],.ts-cs-metrics[data-cs-count="4"]{grid-template-columns:minmax(0,1fr) !important}}
 </style>
 <!-- ════════ END PART 1 of 3 ════════ -->
 
-<!-- ════════ PART 2 of 3 · HTML · 3,339 chars ════════ -->
+<!-- ════════ PART 2 of 3 · HTML · 3,252 chars ════════ -->
 <div id="ts-customer-story" class="ts-root ts-customer-story">
   <main id="main-content">
     <div class="ts-cs-hero"><img class="ts-cs-hero-img" data-cs-hero src="" alt="" fetchpriority="high"></div>
@@ -200,10 +222,8 @@
     </div>
   </main>
 </div>
-<!-- Webflow CMS binding (collection template page):
-  Bind the Blog Post fields into these hidden elements so the template can read them.
-  Keep them inside the page but outside the visible layout; the script pulls their values.
--->
+<!-- Leave these fallback placeholders empty. Use the native CMS-bound data
+  block and native article elements documented in the file header. -->
 <div data-cs-cms hidden aria-hidden="true">
   <div class="cms-field-title"></div>
   <div class="cms-field-card-tag"></div>
@@ -217,7 +237,7 @@
 </div>
 <!-- ════════ END PART 2 of 3 ════════ -->
 
-<!-- ════════ PART 3 of 3 · JS · 16,062 chars ════════ -->
+<!-- ════════ PART 3 of 3 · JS · 19,393 chars ════════ -->
 <script>
 function __tsCustomerStoryInit(){
 (function(){
@@ -264,7 +284,7 @@ function __tsCustomerStoryInit(){
   var title=nativeText("h1.blog-heading, h1")||field("title");
   var tag=field("card-tag").replace(/\s*\*$/,"");
   var industry=field("industry");
-  var deck=field("summary");
+  var deck=nativeText('[data-cs-native] [data-cs-field="subtitle"]')||field("summary");
   // Drafts that have no bound summary still publish the subtitle as the page
   // description. Use that rather than leaving the banner blank.
   if(!deck){
@@ -289,10 +309,15 @@ function __tsCustomerStoryInit(){
   if(deckEl){ if(deck){deckEl.textContent=deck;deckEl.hidden=false;} else {deckEl.hidden=true;} }
   var heroEl=pick("[data-cs-hero]");
   if(heroEl){
-    if(hero){heroEl.setAttribute("src",hero);heroEl.setAttribute("alt",title||"");}
-    if(heroEl.complete&&heroEl.naturalWidth>0)heroEl.classList.add("ts-cs-loaded");
-    else heroEl.addEventListener("load",function(){heroEl.classList.add("ts-cs-loaded");},{once:true});
-    heroEl.addEventListener("error",function(){ var f=heroEl.closest(".ts-cs-hero"); if(f)f.style.display="none"; },{once:true});
+    var heroFrame=heroEl.closest(".ts-cs-hero");
+    if(hero){
+      heroEl.addEventListener("load",function(){heroEl.classList.add("ts-cs-loaded");},{once:true});
+      heroEl.addEventListener("error",function(){if(heroFrame)heroFrame.hidden=true;},{once:true});
+      if(heroFrame)heroFrame.style.setProperty("--ts-cs-hero-backdrop","url("+JSON.stringify(hero)+")");
+      heroEl.setAttribute("alt",title||"");
+      heroEl.setAttribute("src",hero);
+      if(heroEl.complete&&heroEl.naturalWidth>0)heroEl.classList.add("ts-cs-loaded");
+    }else if(heroFrame){heroFrame.hidden=true;}
   }
   var shareEl=pick("[data-cs-share]");
   if(shareEl){ try{ shareEl.setAttribute("href","https://www.linkedin.com/sharing/share-offsite/?url="+encodeURIComponent(location.href)); }catch(e){} }
@@ -310,18 +335,20 @@ function __tsCustomerStoryInit(){
         pairs.push({value:(sn.textContent||"").trim(),label:cap?(cap.textContent||"").trim():""});
       });
     }
-    var ms=metric.split(/\s*[|;]\s*|\s{2,}/).filter(Boolean);
-    var ls=metricLabel.split(/\s*[|;]\s*|\s{2,}/).filter(Boolean);
+    var ms=metric?metric.split(/\s*[|;]\s*|\s{2,}/):[];
+    var ls=metricLabel?metricLabel.split(/\s*[|;]\s*|\s{2,}/):[];
     if(metric&&!ms.length)ms=[metric];
     for(var i=0;i<ms.length;i++){pairs.push({value:ms[i],label:ls[i]||""});}
+    pairs=pairs.filter(function(p){return (p.value||"").trim()!=="";}).slice(0,4);
     if(pairs.length){
-      pairs.slice(0,3).forEach(function(p){
+      pairs.forEach(function(p){
         var cell=doc.createElement("div");cell.className="ts-cs-metric";
         var b=doc.createElement("b");b.textContent=p.value;cell.appendChild(b);
         if(p.label){var s=doc.createElement("span");s.textContent=p.label;cell.appendChild(s);}
         metricsEl.appendChild(cell);
       });
-      metricsEl.style.setProperty("grid-template-columns","repeat("+Math.min(pairs.length,3)+",minmax(0,1fr))","important");
+      metricsEl.setAttribute("data-cs-count",String(pairs.length));
+      metricsEl.style.setProperty("--ts-cs-metric-count",String(pairs.length));
       metricsEl.hidden=false;
     }
   }
@@ -349,24 +376,79 @@ function __tsCustomerStoryInit(){
     // Move the published rich text into the styled prose column.
     var nodes=Array.prototype.slice.call(cmsBody.childNodes);
     nodes.forEach(function(n){bodyHost.appendChild(n);});
-    // A quoted paragraph is easy to miss as body copy. Promote one that is
-    // already a quotation, and keep a following attribution line with it.
-    Array.prototype.slice.call(bodyHost.children).forEach(function(el){
-      if(el.tagName!=="P"||el.querySelector("img, blockquote"))return;
-      var text=(el.textContent||"").trim();
-      // Quotes in the CMS often continue after the closing mark, as in
-      // "the distinguishing factor," said Adi Thacker.
-      var open=/^[\u201c"]/.test(text),close=/[\u201d"]/.test(text);
-      if(!open||!close||text.length<40||text.length>700)return;
-      var quote=doc.createElement("blockquote");
-      quote.textContent=text.replace(/^[\u201c"]/,"").replace(/[\u201d"]/,"");
-      var next=el.nextElementSibling;
-      var credit=next&&next.tagName==="P"?(next.textContent||"").trim():"";
-      if(credit&&credit.length<90&&/,/.test(credit)&&!/[\u201c\u201d"]/.test(credit)){
-        var who=doc.createElement("footer");who.textContent=credit;quote.appendChild(who);
-        next.remove();
+    // Highlight actual quoted speech without replacing text or stripping inline
+    // links, emphasis, punctuation or attribution. Existing blockquotes remain intact.
+    function quoteRanges(text){
+      var matches=[],m;
+      var pattern=/[“"]([^“”"]+)[”"]|‘([^‘’]+)’/g;
+      var attribution=/\b(?:said|says|added|explained|commented|remarked|noted|highlighted?|emphasized|summarized|according to|quote the words|stated|shared|recalled|described|told|concluded|continued)\b/i;
+      while((m=pattern.exec(text))){
+        var speech=(m[1]||m[2]||"").trim();
+        var prefix=text.slice(Math.max(0,m.index-160),m.index);
+        var suffix=text.slice(pattern.lastIndex,pattern.lastIndex+160);
+        var attributed=attribution.test(prefix)||attribution.test(suffix);
+        var starts=/^[\s\u200B-\u200D\uFEFF]*$/.test(text.slice(0,m.index));
+        var words=speech.split(/\s+/).length;
+        if((words>=7&&speech.length>=35)||(attributed&&words>=3)||(starts&&words>=4)){
+          matches.push({start:m.index,end:pattern.lastIndex});
+        }
       }
-      el.replaceWith(quote);
+      return matches;
+    }
+    function wrapTextRange(el,start,end,tag,cls){
+      if(end<=start)return;
+      var walker=doc.createTreeWalker(el,NodeFilter.SHOW_TEXT),node,offset=0,segments=[];
+      while((node=walker.nextNode())){
+        var length=node.nodeValue.length;
+        var a=Math.max(0,start-offset),b=Math.min(length,end-offset);
+        if(b>a&&!node.parentElement.closest("script,style,code,pre")){
+          segments.push({node:node,start:a,end:b});
+        }
+        offset+=length;
+      }
+      segments.reverse().forEach(function(seg){
+        var n=seg.node;
+        if(seg.end<n.length)n.splitText(seg.end);
+        if(seg.start>0)n=n.splitText(seg.start);
+        var mark=doc.createElement(tag);
+        mark.className=cls;
+        n.parentNode.insertBefore(mark,n);
+        mark.appendChild(n);
+      });
+    }
+    Array.prototype.slice.call(bodyHost.querySelectorAll("p,li")).forEach(function(el){
+      if(el.closest("blockquote,pre,code")||el.querySelector("img,blockquote,p,li,script,style"))return;
+      var text=el.textContent||"";
+      var ranges=quoteRanges(text);
+      var begins=/^[\s\u200B-\u200D\uFEFF]*[“"‘]/.test(text);
+      // Some existing CMS quotes use mismatched closing punctuation.
+      var unmatched=begins&&!ranges.length&&text.trim().split(/\s+/).length>=8;
+      if(!ranges.length&&!unmatched)return;
+      var first=ranges[0],last=ranges[ranges.length-1];
+      var prefix=first?text.slice(0,first.start):"";
+      var suffix=last?text.slice(last.end):"";
+      var directIntro=first&&prefix.trim().length<=180&&/:\s*$/.test(prefix)&&/\b(?:said|says|summarized|emphasized|explained|commented|noted|added|stated|shared|remarked)\b/i.test(prefix);
+      if(el.tagName==="P"&&(begins||directIntro||unmatched)){
+        // Preserve the full paragraph, including original quotation marks.
+        if(last&&/^[\s,.!?\u2013\u2014-]*(?:said|says|added|according to|explained|commented|noted|highlight(?:s|ed)?|emphasized|stated|shared|remarked|continued)\b/i.test(suffix)){
+          wrapTextRange(el,last.end,text.length,"span","ts-cs-quote-credit");
+        }
+        if(directIntro)wrapTextRange(el,0,first.start,"span","ts-cs-quote-credit");
+        var quote=doc.createElement("blockquote");
+        quote.className="ts-cs-pull-quote";
+        var next=el.nextElementSibling;
+        el.parentNode.insertBefore(quote,el);
+        quote.appendChild(el);
+        // Style a clearly marked adjacent attribution without moving or deleting it.
+        if(next&&next.tagName==="P"){
+          var credit=(next.textContent||"").trim();
+          if(credit.length<160&&(/^[\u2013\u2014-]\s*\S/.test(credit)||/^[A-Z][^.!?]{1,90},\s*(?:Chief|Head|VP|Vice President|CEO|CMO|CTO|COO|Director|Founder|Manager|President|Lead)\b/.test(credit))){
+            next.classList.add("ts-cs-quote-credit-line");
+          }
+        }
+      }else{
+        ranges.reverse().forEach(function(range){wrapTextRange(el,range.start,range.end,"strong","ts-cs-inline-quote");});
+      }
     });
     // Give every H2 a stable id and collect it for the on-page nav.
     var used={};
