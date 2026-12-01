@@ -182,7 +182,7 @@
 </div>
 <!-- ════════ END PART 2 of 3 ════════ -->
 
-<!-- ════════ PART 3 of 3 · JS · 10,865 chars ════════ -->
+<!-- ════════ PART 3 of 3 · JS · 14,626 chars ════════ -->
 <script>
 function __tsCustomerStoryInit(){
 (function(){
@@ -192,25 +192,51 @@ function __tsCustomerStoryInit(){
   var reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
   var doc=document;
 
-  function cmsText(name){
-    var n=doc.querySelector(".cms-field-"+name);
-    return n&&!n.classList.contains("w-dyn-bind-empty")?(n.textContent||"").trim():"";
+  // Bound fields are only trusted once Webflow has resolved them. A value that
+  // still contains "{{" is an unprocessed binding token and must be ignored.
+  function field(name){
+    var list=doc.querySelectorAll(".cms-field-"+name),i,n,v;
+    for(i=0;i<list.length;i++){
+      n=list[i];
+      if(n.classList.contains("w-dyn-bind-empty"))continue;
+      v=(n.textContent||"").trim();
+      if(v&&v.indexOf("{{")===-1)return v;
+    }
+    return "";
   }
-  function cmsImage(name){
-    var n=doc.querySelector("img.cms-field-"+name);
-    return n&&!n.classList.contains("w-dyn-bind-empty")?(n.getAttribute("src")||""):"";
+  function fieldImage(name){
+    var list=doc.querySelectorAll("img.cms-field-"+name),i,src;
+    for(i=0;i<list.length;i++){
+      src=list[i].getAttribute("src")||"";
+      if(src&&src.indexOf("{{")===-1&&!list[i].classList.contains("w-dyn-bind-empty"))return src;
+    }
+    return "";
   }
   function pick(sel){return root.querySelector(sel);}
   function slug(s){return String(s||"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");}
+  // Prefer the real, already-rendered Webflow case-study markup over bound fields.
+  function nativeText(sel){
+    var list=doc.querySelectorAll(sel),i,v;
+    for(i=0;i<list.length;i++){
+      if(list[i].closest(".w-embed, #ts-customer-story"))continue;
+      v=(list[i].textContent||"").trim();
+      if(v&&v.indexOf("{{")===-1)return v;
+    }
+    return "";
+  }
 
   // ---- bind the article fields ----
-  var title=cmsText("title");
-  var tag=cmsText("card-tag").replace(/\s*\*$/,"");
-  var industry=cmsText("industry");
-  var deck=cmsText("summary");
-  var hero=cmsImage("thumbnail");
-  var metric=cmsText("metric");
-  var metricLabel=cmsText("metric-label");
+  var title=nativeText("h1.blog-heading, h1")||field("title");
+  var tag=field("card-tag").replace(/\s*\*$/,"");
+  var industry=field("industry");
+  var deck=field("summary");
+  var heroImg=doc.querySelector("img.post-header-image");
+  var hero=heroImg&&heroImg.closest(".w-embed, #ts-customer-story")?null:heroImg;
+  hero=hero?(hero.currentSrc||hero.getAttribute("src")||""):"";
+  if(hero.indexOf("{{")!==-1)hero="";
+  if(!hero)hero=fieldImage("thumbnail");
+  var metric=field("metric");
+  var metricLabel=field("metric-label");
   var category=["Customer story",tag&&tag.toLowerCase()!=="customer story"?tag:"",industry].filter(Boolean).join(" \u00b7 ");
 
   var titleEl=pick("[data-cs-title]");
@@ -234,6 +260,14 @@ function __tsCustomerStoryInit(){
   var metricsEl=pick("[data-cs-metrics]");
   if(metricsEl){
     var pairs=[];
+    // The native template renders each stat as h3.stat-number plus a caption.
+    if(!metric){
+      doc.querySelectorAll("h3.stat-number").forEach(function(sn){
+        if(sn.closest(".w-embed, #ts-customer-story"))return;
+        var cap=sn.nextElementSibling;
+        pairs.push({value:(sn.textContent||"").trim(),label:cap?(cap.textContent||"").trim():""});
+      });
+    }
     var ms=metric.split(/\s*[|;]\s*|\s{2,}/).filter(Boolean);
     var ls=metricLabel.split(/\s*[|;]\s*|\s{2,}/).filter(Boolean);
     if(metric&&!ms.length)ms=[metric];
@@ -252,10 +286,24 @@ function __tsCustomerStoryInit(){
 
   // ---- body prose + auto TOC ----
   var bodyHost=pick("[data-cs-body]");
-  var cmsBody=doc.querySelector(".cms-field-body");
+  // The published article body is the native rich text; a bound .cms-field-body
+  // is only used once it holds real content rather than a binding token.
+  var cmsBody=null;
+  var nativeBodies=doc.querySelectorAll(".rich-text-v2.w-richtext, .w-richtext");
+  for(var bi=0;bi<nativeBodies.length;bi++){
+    if(!nativeBodies[bi].closest(".w-embed, #ts-customer-story")&&(nativeBodies[bi].textContent||"").trim()){cmsBody=nativeBodies[bi];break;}
+  }
+  if(!cmsBody){
+    var bodyFallback=doc.querySelector(".cms-field-body");
+    if(bodyFallback&&!bodyFallback.classList.contains("w-dyn-bind-empty")&&(bodyFallback.textContent||"").indexOf("{{")===-1&&(bodyFallback.textContent||"").trim())cmsBody=bodyFallback;
+  }
   var toc=pick("[data-cs-toc]");
   var sections=[];
-  if(bodyHost&&cmsBody&&!cmsBody.classList.contains("w-dyn-bind-empty")&&(cmsBody.textContent||"").trim()){
+  if(bodyHost&&cmsBody){
+    // Once the body is absorbed, hide the native Webflow article so it does not
+    // render a second copy beneath this template.
+    var nativeArticle=cmsBody.closest(".padding-section-medium, .fs-toc, section");
+    if(nativeArticle&&!nativeArticle.closest(".w-embed, #ts-customer-story"))nativeArticle.style.setProperty("display","none","important");
     // Move the published rich text into the styled prose column.
     var nodes=Array.prototype.slice.call(cmsBody.childNodes);
     nodes.forEach(function(n){bodyHost.appendChild(n);});
@@ -282,15 +330,30 @@ function __tsCustomerStoryInit(){
   var relatedGrid=pick("[data-cs-related-grid]");
   if(relatedGrid){
     var items=Array.prototype.slice.call(doc.querySelectorAll(".cms-related .cms-item, .cms-related [role=listitem]"));
+    // No bound list: reuse the native "Recommended" collection list.
+    var nativeRelated=!items.length;
+    if(nativeRelated){
+      doc.querySelectorAll(".recommended_posts-list .w-dyn-item").forEach(function(el){ if(!el.closest(".w-embed"))items.push(el); });
+      // The template renders its own related row. Hide only the native
+      // Recommended block, which shares a section with the article itself.
+      doc.querySelectorAll(".recommended_posts-list").forEach(function(list){
+        if(list.closest(".w-embed, #ts-customer-story"))return;
+        var block=list.closest(".blog44_component")||list.closest(".margin-top")||list;
+        block.style.setProperty("display","none","important");
+      });
+    }
     var here=(location.pathname||"").replace(/\/$/,"");
     var cards=[],seen={};
     items.forEach(function(el){
-      var link=el.querySelector(".cms-field-link");
+      var link=nativeRelated?el.querySelector("a[href]"):el.querySelector(".cms-field-link");
       var href=link?(link.getAttribute("href")||"").trim():"";
-      var t=(el.querySelector(".cms-field-title")||{}).textContent||"";t=t.trim();
-      var img=el.querySelector("img.cms-field-thumbnail")||el.querySelector("img.cms-field-logo");
-      var src=img&&!img.classList.contains("w-dyn-bind-empty")?(img.getAttribute("src")||""):"";
-      var ind=(el.querySelector(".cms-field-industry")||{}).textContent||"";
+      var titleNode=nativeRelated?el.querySelector("h3"):el.querySelector(".cms-field-title");
+      var t=titleNode?(titleNode.textContent||""):"";t=t.trim();
+      var img=nativeRelated?el.querySelector("img"):(el.querySelector("img.cms-field-thumbnail")||el.querySelector("img.cms-field-logo"));
+      var src=img?(img.getAttribute("src")||""):"";
+      if(src.indexOf("{{")!==-1)src="";
+      var indNode=nativeRelated?null:el.querySelector(".cms-field-industry");
+      var ind=indNode?(indNode.textContent||""):"";
       if(!t||!href)return;
       if(href.charAt(0)==="/")href="https://www.topsort.com"+href;
       var pathOnly=href.replace(/^https?:\/\/[^/]+/,"").replace(/\/$/,"");
@@ -341,9 +404,17 @@ function __tsCustomerStoryInit(){
   var heroImg=pick("[data-cs-hero]");
   var active="";
   var raf=0;
+  function revealAll(){
+    root.querySelectorAll(".ts-cs-fade").forEach(function(el){
+      if(!el.classList.contains("ts-cs-in"))el.classList.add("ts-cs-in");
+    });
+  }
   function onScroll(){
     if(raf)cancelAnimationFrame(raf);
     raf=requestAnimationFrame(function(){
+      // Reveal the whole article once the reader scrolls. Per-element observers
+      // miss blocks that enter the viewport in one jump.
+      if((window.scrollY||window.pageYOffset||0)>40)revealAll();
       var y=window.scrollY||window.pageYOffset||0;
       if(heroImg&&!reduced.matches&&heroImg.offsetHeight>0){
         var progress=Math.min(Math.max(y/heroImg.offsetHeight,0),1);
@@ -377,10 +448,13 @@ function __tsCustomerStoryInit(){
     function count(){ticks++;if(ticks<3)requestAnimationFrame(count);}
     requestAnimationFrame(count);
     function forceVisible(){
+      // Article text is the whole point of the page, so reveal every block, not
+      // only the one currently in view. A stalled clock otherwise leaves the
+      // rest of the story invisible.
       root.querySelectorAll(".ts-cs-fade").forEach(function(el){
         if(el.classList.contains("ts-cs-in"))return;
-        var r=el.getBoundingClientRect();
-        if(r.height&&r.top<window.innerHeight&&r.bottom>0){el.style.setProperty("transition","none","important");el.classList.add("ts-cs-in");}
+        el.style.setProperty("transition","none","important");
+        el.classList.add("ts-cs-in");
       });
       if(heroImg&&!heroImg.classList.contains("ts-cs-loaded")&&heroImg.complete&&heroImg.naturalWidth>0)heroImg.classList.add("ts-cs-loaded");
     }
