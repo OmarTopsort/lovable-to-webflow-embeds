@@ -1,27 +1,46 @@
 <!-- ═<!-- ═<!-- ═<!-- ═<!-- ═<!-- ═<!-- ═<!-- ═<!-- ═<!-- ═<!-- ═<!-- ═<!-- ═<!-- ═<!-- ═<!-- ═<!-- ═<!-- ═<!-- ═<!-- ═<!-- ═<!-- ═<!-- ═<!-- ═<!-- ═<!-- ═<!-- ═<!-- ═<!-- ═<!-- ═<!-- ═<!-- ═<!-- ═<!-- ═
      customer-story.html  ·  Webflow paste guide
      3 parts · each under 50,000 chars (Webflow HTML Embed limit)
-     Paste each PART below into its own HTML Embed on the Blog Posts (case study)
-     collection TEMPLATE page, in this order. The PART comments are landmarks only.
+     Paste each PART below into its own HTML Embed on the Case Study v2
+     collection TEMPLATE page (published path /casestudy), in this order.
+     Do not include the PART landmark comments. Do not edit Blog Posts v2 (/post).
      Adaptive CMS case-study template (Lovable source ResourceArticle design).
-     Pairs with navbar.html and footer.html; the page footer is the shared footer.html embed.
+     Pairs with navbar.html and footer.html; keep the shared navbar and footer.
 
-     CMS binding (collection template page): bind the Blog Post fields into the
-     hidden [data-cs-cms] block in PART 2:
-       .cms-field-title       -> Post title
-       .cms-field-card-tag    -> Card tag / category label (optional)
-       .cms-field-summary     -> Deck / summary (optional)
-       .cms-field-industry    -> Industry (optional)
-       .cms-field-metric      -> Headline metric(s), separate many with |
-       .cms-field-metric-label-> Metric label(s), separate many with |
-       img.cms-field-thumbnail-> Hero image
-       .cms-field-body        -> Post rich-text body (bind the rich text field here)
-       .cms-related           -> A Collection List of other customer stories,
-                                 each item carrying .cms-field-title, .cms-field-link,
-                                 img.cms-field-thumbnail and .cms-field-industry.
+     Webflow CMS wiring (the current implementation):
+     Keep the original native case-study article and Recommended collection list
+     in the template after the embeds. PART 3 reads their rendered content and
+     hides the original article/Recommended layout after transferring the data.
+     Do not delete or disable those native elements; they are live CMS sources.
+
+     Keep the placeholder [data-cs-cms] block in PART 2 empty, as supplied.
+     Do not insert literal {{wf ...}} binding tokens into the HTML embed;
+     they were published unresolved. Use native Webflow CMS-bound elements instead.
+     Between PART 2 and PART 3, keep a native div with class ts-cs-native-data
+     (display:none), data-cs-native="true" and aria-hidden="true". Inside it:
+       .cms-field-title       -> Title (native Text Block)
+       .cms-field-card-tag    -> Card Tag (native Text Block)
+       .cms-field-summary     -> Description (native Text Block)
+       .cms-field-industry    -> Industry > Name (native Text Block)
+       img.cms-field-thumbnail-> Thumbnail Image (native Image)
+
+     The original native h1.blog-heading remains bound to Title.
+     IMPORTANT: bind the original native img.post-header-image to Thumbnail Image,
+     NOT Hero Image. PART 3 prefers this native image; the hidden thumbnail is
+     its fallback. The original full-width hero CSS is retained, with a final
+     override preventing parallax zoom and opacity changes.
+     The native .rich-text-v2.w-richtext remains bound to Rich Text Content;
+     H2 headings generate the contents menu.
+     Native h3.stat-number elements and their following captions remain bound
+     to the existing Stats Number / Stats Caption fields. PART 3 shows up to 3.
+     Keep the native Recommended list (.recommended_posts-list) connected to
+     Case Study v2, filtered by current Card Tag, with a limit of 5; PART 3
+     excludes the current story and renders up to 4 related cards.
+     Preserve native item links, titles and thumbnails. No CMS item edits needed.
+     Publish to staging only unless production is explicitly approved.
      ══════════════════════════════════ -->
 
-<!-- ════════ PART 1 of 3 · CSS · 11,762 chars ════════ -->
+<!-- ════════ PART 1 of 3 · CSS · 12,085 chars ════════ -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
 <style>
 .ts-customer-story{--background:0 0% 100%;--foreground:222 23% 13%;--muted:216 30% 97%;--muted-foreground:215 14% 42%;--border:214 22% 88%;--primary:214 96% 65%;--primary-foreground:0 0% 100%;--home-blue:214 96% 65%;--home-ease:cubic-bezier(.16,1,.3,1);--home-card-shadow:0 12px 40px hsl(var(--home-blue) / .1);--story-hero-opacity:1;font-family:Poppins,system-ui,sans-serif !important;letter-spacing:0 !important;background:hsl(var(--background)) !important;color:hsl(var(--foreground)) !important}
@@ -132,6 +151,9 @@
 .ts-cs-divider.ts-cs-in::after{animation:none !important}
 .ts-cs-fade{opacity:1 !important;transform:none !important;transition:none !important}
 }
+
+/* Keep the original edge-to-edge hero; prevent additional zoom and cropping from parallax. */
+.ts-customer-story .ts-cs-hero-img,.ts-customer-story .ts-cs-hero-img.ts-cs-loaded{transform:none !important;opacity:1 !important;will-change:auto !important;transition:none !important;object-position:center center !important}
 </style>
 <!-- ════════ END PART 1 of 3 ════════ -->
 
