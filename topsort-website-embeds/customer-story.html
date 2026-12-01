@@ -40,12 +40,12 @@
      Publish to staging only unless production is explicitly approved.
      ══════════════════════════════════ -->
 
-<!-- ════════ PART 1 of 3 · CSS · 12,085 chars ════════ -->
+<!-- ════════ PART 1 of 3 · CSS · 13,618 chars ════════ -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
 <style>
 .ts-customer-story{--background:0 0% 100%;--foreground:222 23% 13%;--muted:216 30% 97%;--muted-foreground:215 14% 42%;--border:214 22% 88%;--primary:214 96% 65%;--primary-foreground:0 0% 100%;--home-blue:214 96% 65%;--home-ease:cubic-bezier(.16,1,.3,1);--home-card-shadow:0 12px 40px hsl(var(--home-blue) / .1);--story-hero-opacity:1;font-family:Poppins,system-ui,sans-serif !important;letter-spacing:0 !important;background:hsl(var(--background)) !important;color:hsl(var(--foreground)) !important}
 .ts-customer-story,.ts-customer-story *,.ts-customer-story *::before,.ts-customer-story *::after{box-sizing:border-box !important}
-.ts-customer-story h1,.ts-customer-story h2,.ts-customer-story h3,.ts-customer-story h4,.ts-customer-story p,.ts-customer-story ul,.ts-customer-story ol,.ts-customer-story figure{margin:0 !important;padding:0 !important}
+.ts-customer-story h1,.ts-customer-story h2,.ts-customer-story h3,.ts-customer-story h4,.ts-customer-story ul,.ts-customer-story ol,.ts-customer-story figure{margin:0 !important;padding:0 !important}
 .ts-customer-story h1,.ts-customer-story h2,.ts-customer-story h3,.ts-customer-story h4{font-family:Poppins,system-ui,sans-serif !important;letter-spacing:0 !important}
 .ts-customer-story a{text-decoration:none !important;color:inherit}
 .ts-customer-story img{max-width:none}
@@ -64,7 +64,7 @@
 .ts-cs-back svg{width:16px !important;height:16px !important}
 .ts-cs-kicker{color:hsl(var(--primary)) !important;text-transform:uppercase !important;font-size:12px !important;font-weight:700 !important;line-height:1.5 !important;margin-bottom:20px !important}
 .ts-cs-intro h1{max-width:1100px !important;font-size:48px !important;line-height:1.15 !important;font-weight:500 !important;color:hsl(var(--foreground)) !important}
-.ts-cs-deck{max-width:1000px !important;font-size:24px !important;line-height:1.5 !important;font-weight:400 !important;color:hsl(var(--muted-foreground)) !important;margin-top:28px !important}
+.ts-customer-story .ts-cs-deck{max-width:1000px !important;font-size:24px !important;line-height:1.5 !important;font-weight:400 !important;color:hsl(var(--muted-foreground)) !important;margin-top:64px !important}
 .ts-cs-actions{margin-top:32px !important;display:flex !important;flex-wrap:wrap !important;align-items:center !important;gap:20px 24px !important}
 .ts-cs-share{display:inline-flex !important;align-items:center !important;gap:8px !important;font-size:14px !important;font-weight:500 !important;color:hsl(var(--muted-foreground)) !important;background:none !important;border:0 !important;padding:0 !important;transition:color .2s ease !important}
 .ts-cs-share svg{width:16px !important;height:16px !important;color:#0A66C2 !important}
@@ -89,7 +89,7 @@
 .ts-cs-prose{min-width:0 !important;max-width:800px !important}
 .ts-cs-prose h2{font-size:26px !important;line-height:1.4 !important;font-weight:500 !important;color:hsl(var(--primary)) !important;margin-block:48px 20px !important;scroll-margin-top:120px !important}
 .ts-cs-prose h3{font-size:20px !important;line-height:1.4 !important;font-weight:600 !important;color:hsl(var(--foreground)) !important;margin-block:32px 14px !important}
-.ts-cs-prose p{font-size:16px !important;line-height:1.8 !important;color:hsl(var(--foreground)) !important;margin-block:0 22px !important}
+.ts-cs-prose p{font-size:16px !important;line-height:1.8 !important;color:hsl(var(--foreground)) !important;margin:0 0 22px !important;padding:0 !important}
 .ts-cs-prose strong{font-weight:600 !important}
 .ts-cs-prose em{font-style:italic !important}
 .ts-cs-prose a{color:hsl(var(--primary)) !important;text-decoration:underline !important}
@@ -98,13 +98,19 @@
 .ts-cs-prose ul li{list-style:disc !important}
 .ts-cs-prose ol li{list-style:decimal !important}
 .ts-cs-prose img{width:100% !important;height:auto !important;border-radius:16px !important;margin:12px 0 28px !important;display:block !important}
-.ts-cs-prose blockquote{margin:28px 0 !important;padding:4px 0 4px 24px !important;border-left:3px solid hsl(var(--home-blue)) !important;font-size:20px !important;line-height:1.55 !important;color:hsl(var(--foreground)) !important}
-.ts-cs-prose blockquote p{font-size:20px !important;line-height:1.55 !important}
+.ts-cs-prose blockquote{margin:40px 0 !important;padding:4px 0 4px 28px !important;border-left:3px solid hsl(var(--home-blue)) !important;font-size:28px !important;line-height:1.4 !important;font-weight:600 !important;color:hsl(var(--foreground)) !important}
+.ts-cs-prose blockquote p{font-size:28px !important;line-height:1.4 !important;font-weight:600 !important;margin-bottom:0 !important}
+.ts-cs-prose blockquote footer,.ts-cs-prose blockquote cite{display:block !important;margin-top:18px !important;font-size:16px !important;line-height:1.4 !important;font-style:normal !important;font-weight:600 !important;color:hsl(var(--foreground)) !important}
 
 .ts-cs-metrics{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:20px !important;margin:0 0 40px !important;padding:28px !important;border:1px solid hsl(var(--border)) !important;border-radius:20px !important;background:hsl(var(--muted)) !important}
 .ts-cs-metric{display:grid !important;gap:6px !important}
 .ts-cs-metric b{font-size:40px !important;line-height:1.05 !important;font-weight:600 !important;color:hsl(var(--primary)) !important}
 .ts-cs-metric span{font-size:14px !important;line-height:1.45 !important;color:hsl(var(--muted-foreground)) !important}
+
+.ts-cs-cta{display:flex !important;flex-wrap:wrap !important;align-items:center !important;justify-content:space-between !important;gap:24px !important;margin-top:56px !important;padding-top:32px !important;border-top:1px solid hsl(var(--border)) !important}
+.ts-cs-cta p{max-width:460px !important;margin:0 !important;font-size:22px !important;line-height:1.35 !important;font-weight:500 !important;color:hsl(var(--foreground)) !important}
+.ts-cs-cta a{display:inline-flex !important;align-items:center !important;justify-content:center !important;min-height:48px !important;padding:0 22px !important;border-radius:999px !important;background:hsl(var(--primary)) !important;color:hsl(var(--primary-foreground)) !important;font-size:15px !important;font-weight:600 !important;white-space:nowrap !important;transition:background-color .2s ease !important}
+.ts-cs-cta a:is(:hover,:focus-visible){background:hsl(214 96% 58%) !important}
 
 .ts-cs-after{margin-top:100px !important}
 .ts-cs-related h2{font-size:40px !important;line-height:1.12 !important;font-weight:500 !important;color:hsl(var(--foreground)) !important;margin-bottom:8px !important}
@@ -137,7 +143,10 @@
 .ts-cs-hero-img{aspect-ratio:2 / 1 !important}
 .ts-cs-intro{padding-block:32px 36px !important}
 .ts-cs-intro h1{font-size:32px !important}
-.ts-cs-deck{font-size:19px !important}
+.ts-customer-story .ts-cs-deck{font-size:19px !important;margin-top:36px !important}
+.ts-cs-prose blockquote,.ts-cs-prose blockquote p{font-size:22px !important}
+.ts-cs-cta{align-items:flex-start !important;flex-direction:column !important}
+.ts-cs-cta p{font-size:20px !important}
 .ts-cs-reading{padding-block:32px 0 !important}
 .ts-cs-toc{grid-template-columns:minmax(0,1fr) !important;gap:14px !important}
 .ts-cs-prose h2{font-size:24px !important}
@@ -157,7 +166,7 @@
 </style>
 <!-- ════════ END PART 1 of 3 ════════ -->
 
-<!-- ════════ PART 2 of 3 · HTML · 3,149 chars ════════ -->
+<!-- ════════ PART 2 of 3 · HTML · 3,339 chars ════════ -->
 <div id="ts-customer-story" class="ts-root ts-customer-story">
   <main id="main-content">
     <div class="ts-cs-hero"><img class="ts-cs-hero-img" data-cs-hero src="" alt="" fetchpriority="high"></div>
@@ -179,6 +188,10 @@
         <div data-cs-body></div>
       </article>
     </div>
+    <aside class="ts-cs-1 ts-cs-cta" data-cs-cta>
+      <p>See what this looks like on your marketplace.</p>
+      <a href="https://www.topsort.com/book-a-demo">Book a demo</a>
+    </aside>
     <div class="ts-cs-after" data-cs-after hidden>
       <section class="ts-cs-1 ts-cs-related" aria-labelledby="ts-cs-related-title">
         <h2 id="ts-cs-related-title">Other stories <span class="ts-cs-grad">you may like</span></h2>
@@ -204,7 +217,7 @@
 </div>
 <!-- ════════ END PART 2 of 3 ════════ -->
 
-<!-- ════════ PART 3 of 3 · JS · 14,626 chars ════════ -->
+<!-- ════════ PART 3 of 3 · JS · 16,062 chars ════════ -->
 <script>
 function __tsCustomerStoryInit(){
 (function(){
@@ -252,6 +265,13 @@ function __tsCustomerStoryInit(){
   var tag=field("card-tag").replace(/\s*\*$/,"");
   var industry=field("industry");
   var deck=field("summary");
+  // Drafts that have no bound summary still publish the subtitle as the page
+  // description. Use that rather than leaving the banner blank.
+  if(!deck){
+    var meta=doc.querySelector('meta[name="description"]');
+    deck=meta?(meta.getAttribute("content")||"").trim():"";
+    if(deck.indexOf("{{")!==-1)deck="";
+  }
   var heroImg=doc.querySelector("img.post-header-image");
   var hero=heroImg&&heroImg.closest(".w-embed, #ts-customer-story")?null:heroImg;
   hero=hero?(hero.currentSrc||hero.getAttribute("src")||""):"";
@@ -329,6 +349,25 @@ function __tsCustomerStoryInit(){
     // Move the published rich text into the styled prose column.
     var nodes=Array.prototype.slice.call(cmsBody.childNodes);
     nodes.forEach(function(n){bodyHost.appendChild(n);});
+    // A quoted paragraph is easy to miss as body copy. Promote one that is
+    // already a quotation, and keep a following attribution line with it.
+    Array.prototype.slice.call(bodyHost.children).forEach(function(el){
+      if(el.tagName!=="P"||el.querySelector("img, blockquote"))return;
+      var text=(el.textContent||"").trim();
+      // Quotes in the CMS often continue after the closing mark, as in
+      // "the distinguishing factor," said Adi Thacker.
+      var open=/^[\u201c"]/.test(text),close=/[\u201d"]/.test(text);
+      if(!open||!close||text.length<40||text.length>700)return;
+      var quote=doc.createElement("blockquote");
+      quote.textContent=text.replace(/^[\u201c"]/,"").replace(/[\u201d"]/,"");
+      var next=el.nextElementSibling;
+      var credit=next&&next.tagName==="P"?(next.textContent||"").trim():"";
+      if(credit&&credit.length<90&&/,/.test(credit)&&!/[\u201c\u201d"]/.test(credit)){
+        var who=doc.createElement("footer");who.textContent=credit;quote.appendChild(who);
+        next.remove();
+      }
+      el.replaceWith(quote);
+    });
     // Give every H2 a stable id and collect it for the on-page nav.
     var used={};
     Array.prototype.forEach.call(bodyHost.querySelectorAll("h2"),function(h,idx){
@@ -411,7 +450,7 @@ function __tsCustomerStoryInit(){
   }
 
   // ---- reveals + hero parallax + scroll-spy ----
-  var fadeEls=Array.prototype.slice.call(root.querySelectorAll(".ts-cs-intro > *, .ts-cs-divider, .ts-cs-toc, .ts-cs-prose h2, .ts-cs-prose h3, .ts-cs-prose p, .ts-cs-prose ul, .ts-cs-prose ol, .ts-cs-prose blockquote, .ts-cs-prose img, .ts-cs-metrics, .ts-cs-related h2, .ts-cs-card"));
+  var fadeEls=Array.prototype.slice.call(root.querySelectorAll(".ts-cs-intro > *, .ts-cs-divider, .ts-cs-toc, .ts-cs-prose h2, .ts-cs-prose h3, .ts-cs-prose p, .ts-cs-prose ul, .ts-cs-prose ol, .ts-cs-prose blockquote, .ts-cs-prose img, .ts-cs-metrics, .ts-cs-cta, .ts-cs-related h2, .ts-cs-card"));
   var io=null;
   if(!reduced.matches&&"IntersectionObserver" in window){
     fadeEls.forEach(function(el){el.classList.add("ts-cs-fade");});
