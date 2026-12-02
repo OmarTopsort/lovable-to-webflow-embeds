@@ -15,11 +15,11 @@
 <!-- ════════ PART 1 of 1 · CSS + HTML + JS ════════ -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
 <style>
-#ts-tomi-pricing,
-#ts-tomi-pricing *,
-#ts-tomi-pricing *::before,
-#ts-tomi-pricing *::after{box-sizing:border-box !important}
-#ts-tomi-pricing{
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2),
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) *,
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) *::before,
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) *::after{box-sizing:border-box !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2){
   --background:42 33% 98%;
   --foreground:0 0% 4%;
   --card:0 0% 100%;
@@ -41,166 +41,169 @@
   color:hsl(var(--ink)) !important;
   background:hsl(var(--background)) !important;
 }
-#ts-tomi-pricing h1,#ts-tomi-pricing h2,#ts-tomi-pricing h3,
-#ts-tomi-pricing p,#ts-tomi-pricing ul,#ts-tomi-pricing li{margin:0 !important;padding:0 !important}
-#ts-tomi-pricing ul{list-style:none !important}
-#ts-tomi-pricing a{text-decoration:none !important;color:inherit !important}
-#ts-tomi-pricing button{font-family:inherit !important;cursor:pointer !important}
-#ts-tomi-pricing svg{display:block !important;flex-shrink:0 !important}
-#ts-tomi-pricing .ts-tp-serif{
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) h1,:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) h2,:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) h3,
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) p,:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) ul,:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) li{margin:0 !important;padding:0 !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) ul{list-style:none !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) a{text-decoration:none !important;color:inherit !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) button{font-family:inherit !important;cursor:pointer !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) svg{display:block !important;flex-shrink:0 !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-serif{
   font-family:"Newsreader",Georgia,serif !important;font-weight:500 !important;letter-spacing:-0.015em !important;
 }
-#ts-tomi-pricing .ts-tp-wrap{width:100% !important;max-width:1280px !important;margin:0 auto !important;padding-left:1.5rem !important;padding-right:1.5rem !important}
-#ts-tomi-pricing .ts-tp-narrow{max-width:48rem !important}
-#ts-tomi-pricing .ts-tp-wide{max-width:64rem !important}
-#ts-tomi-pricing .ts-tp-center{text-align:center !important;margin-left:auto !important;margin-right:auto !important}
-#ts-tomi-pricing .ts-tp-balance{text-wrap:balance !important}
-#ts-tomi-pricing .ts-tp-eye{font-size:11px !important;font-weight:600 !important;color:hsl(var(--cobalt)) !important;text-transform:uppercase !important;letter-spacing:0.12em !important;margin-bottom:0.75rem !important}
-#ts-tomi-pricing .ts-tp-hero{padding-top:5rem !important;padding-bottom:3.5rem !important}
-#ts-tomi-pricing .ts-tp-hero h1{font-size:3rem !important;line-height:1.02 !important;color:hsl(var(--ink)) !important}
-#ts-tomi-pricing .ts-tp-hero h1 em{font-style:italic !important;color:hsl(var(--coral)) !important}
-#ts-tomi-pricing .ts-tp-lead{color:hsl(var(--ash)) !important;font-size:1.125rem !important;margin-top:1.5rem !important}
-#ts-tomi-pricing .ts-tp-hero-actions{display:flex !important;flex-wrap:wrap !important;justify-content:center !important;gap:0.75rem !important;margin-top:2rem !important}
-#ts-tomi-pricing .ts-tp-btn{
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-wrap{width:100% !important;max-width:1280px !important;margin:0 auto !important;padding-left:1.5rem !important;padding-right:1.5rem !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-narrow{max-width:48rem !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-wide{max-width:64rem !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-center{text-align:center !important;margin-left:auto !important;margin-right:auto !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-balance{text-wrap:balance !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-eye{font-size:11px !important;font-weight:600 !important;color:hsl(var(--cobalt)) !important;text-transform:uppercase !important;letter-spacing:0.12em !important;margin-bottom:0.75rem !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-hero{padding-top:5rem !important;padding-bottom:3.5rem !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-hero h1{font-size:3rem !important;line-height:1.02 !important;color:hsl(var(--ink)) !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-hero h1 em{font-style:italic !important;color:hsl(var(--coral)) !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-lead{color:hsl(var(--ash)) !important;font-size:1.125rem !important;margin-top:1.5rem !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-hero-actions{display:flex !important;flex-wrap:wrap !important;justify-content:center !important;gap:0.75rem !important;margin-top:2rem !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-btn{
   display:inline-flex !important;align-items:center !important;justify-content:center !important;gap:0.375rem !important;
   height:44px !important;padding:0 1.25rem !important;border-radius:0.5rem !important;
   font-size:0.875rem !important;font-weight:500 !important;border:1px solid transparent !important;
 }
-#ts-tomi-pricing .ts-tp-btn svg{width:16px !important;height:16px !important}
-#ts-tomi-pricing .ts-tp-btn-ink{background:hsl(var(--ink)) !important;color:hsl(var(--ceramic)) !important;box-shadow:var(--shadow-soft) !important}
-#ts-tomi-pricing .ts-tp-btn-ink:hover{background:hsl(var(--ink) / 0.9) !important}
-#ts-tomi-pricing .ts-tp-btn-ghost{background:transparent !important;color:hsl(var(--ink)) !important;border-color:hsl(var(--ink) / 0.15) !important}
-#ts-tomi-pricing .ts-tp-btn-ghost:hover{background:hsl(var(--ink) / 0.04) !important}
-#ts-tomi-pricing .ts-tp-btn-coral{background:hsl(var(--coral)) !important;color:hsl(var(--ceramic)) !important}
-#ts-tomi-pricing .ts-tp-btn-coral:hover{background:hsl(var(--coral) / 0.9) !important}
-#ts-tomi-pricing .ts-tp-section{padding-bottom:5rem !important}
-#ts-tomi-pricing .ts-tp-rule{padding-top:5rem !important;padding-bottom:5rem !important;border-top:1px solid hsl(var(--ink) / 0.06) !important}
-#ts-tomi-pricing .ts-tp-grid3{display:grid !important;gap:1rem !important;max-width:64rem !important;margin:0 auto !important}
-#ts-tomi-pricing .ts-tp-card{border-radius:1rem !important;background:hsl(var(--card)) !important;border:1px solid hsl(var(--ink) / 0.06) !important;padding:1.5rem !important}
-#ts-tomi-pricing .ts-tp-stage-top{display:flex !important;align-items:center !important;justify-content:space-between !important}
-#ts-tomi-pricing .ts-tp-kicker{font-size:11px !important;text-transform:uppercase !important;letter-spacing:0.12em !important;color:hsl(var(--ash)) !important;font-weight:600 !important}
-#ts-tomi-pricing .ts-tp-ico{width:16px !important;height:16px !important;color:hsl(var(--cobalt)) !important}
-#ts-tomi-pricing .ts-tp-stage h3{font-size:1.5rem !important;color:hsl(var(--ink)) !important;margin-top:1rem !important}
-#ts-tomi-pricing .ts-tp-stage p{font-size:0.875rem !important;color:hsl(var(--ash)) !important;margin-top:0.5rem !important;line-height:1.625 !important}
-#ts-tomi-pricing .ts-tp-tag{display:inline-block !important;margin-top:1.25rem !important;font-size:11px !important;font-weight:600 !important;padding:0.25rem 0.625rem !important;border-radius:9999px !important;background:hsl(var(--peach) / 0.3) !important;color:hsl(var(--ink)) !important}
-#ts-tomi-pricing .ts-tp-head{text-align:center !important;max-width:42rem !important;margin:0 auto 3rem !important}
-#ts-tomi-pricing .ts-tp-head h2{font-size:1.875rem !important;color:hsl(var(--ink)) !important}
-#ts-tomi-pricing .ts-tp-head p{color:hsl(var(--ash)) !important;margin-top:1rem !important}
-#ts-tomi-pricing .ts-tp-plan{position:relative !important;border-radius:1rem !important;padding:1.75rem !important;display:flex !important;flex-direction:column !important}
-#ts-tomi-pricing .ts-tp-plan-lite,#ts-tomi-pricing .ts-tp-plan-ent{background:hsl(var(--card)) !important;border:1px solid hsl(var(--ink) / 0.06) !important;color:hsl(var(--ink)) !important}
-#ts-tomi-pricing .ts-tp-plan-pro{background:hsl(var(--ink)) !important;color:hsl(var(--ceramic)) !important;border:1px solid hsl(var(--ink)) !important;box-shadow:var(--shadow-card) !important}
-#ts-tomi-pricing .ts-tp-badge{position:absolute !important;top:-0.75rem !important;left:1.75rem !important;padding:0.25rem 0.625rem !important;border-radius:9999px !important;background:hsl(var(--coral)) !important;color:hsl(var(--ceramic)) !important;font-size:11px !important;font-weight:600 !important;text-transform:uppercase !important;letter-spacing:0.04em !important}
-#ts-tomi-pricing .ts-tp-plan-kicker{font-size:11px !important;text-transform:uppercase !important;letter-spacing:0.1em !important;font-weight:600 !important}
-#ts-tomi-pricing .ts-tp-plan-lite .ts-tp-plan-kicker,#ts-tomi-pricing .ts-tp-plan-ent .ts-tp-plan-kicker{color:hsl(var(--cobalt)) !important}
-#ts-tomi-pricing .ts-tp-plan-pro .ts-tp-plan-kicker{color:hsl(var(--peach)) !important}
-#ts-tomi-pricing .ts-tp-plan h3{font-size:1.5rem !important;margin-top:0.75rem !important}
-#ts-tomi-pricing .ts-tp-plan-desc{font-size:0.875rem !important;margin-top:0.5rem !important;min-height:60px !important}
-#ts-tomi-pricing .ts-tp-plan-lite .ts-tp-plan-desc,#ts-tomi-pricing .ts-tp-plan-ent .ts-tp-plan-desc,
-#ts-tomi-pricing .ts-tp-muted{color:hsl(var(--ash)) !important}
-#ts-tomi-pricing .ts-tp-plan-pro .ts-tp-plan-desc,#ts-tomi-pricing .ts-tp-plan-pro .ts-tp-muted{color:hsl(var(--ceramic) / 0.6) !important}
-#ts-tomi-pricing .ts-tp-price{display:flex !important;align-items:baseline !important;gap:0.25rem !important;margin-top:1rem !important}
-#ts-tomi-pricing .ts-tp-price strong{font-size:2.25rem !important;font-weight:500 !important}
-#ts-tomi-pricing .ts-tp-price span,#ts-tomi-pricing .ts-tp-sub{font-size:0.875rem !important}
-#ts-tomi-pricing .ts-tp-sub{font-size:0.75rem !important;margin-top:0.25rem !important}
-#ts-tomi-pricing .ts-tp-features{margin:1.75rem 0 !important;flex:1 1 auto !important}
-#ts-tomi-pricing .ts-tp-features li{display:flex !important;align-items:flex-start !important;gap:0.5rem !important;font-size:0.875rem !important}
-#ts-tomi-pricing .ts-tp-features li + li{margin-top:0.625rem !important}
-#ts-tomi-pricing .ts-tp-features svg{width:16px !important;height:16px !important;margin-top:0.125rem !important}
-#ts-tomi-pricing .ts-tp-plan-lite .ts-tp-features svg,#ts-tomi-pricing .ts-tp-plan-ent .ts-tp-features svg{color:hsl(var(--cobalt)) !important}
-#ts-tomi-pricing .ts-tp-plan-pro .ts-tp-features svg{color:hsl(var(--coral)) !important}
-#ts-tomi-pricing .ts-tp-plan-lite .ts-tp-features span,#ts-tomi-pricing .ts-tp-plan-ent .ts-tp-features span{color:hsl(var(--ink) / 0.8) !important}
-#ts-tomi-pricing .ts-tp-plan-pro .ts-tp-features span{color:hsl(var(--ceramic) / 0.9) !important}
-#ts-tomi-pricing .ts-tp-plan .ts-tp-btn{width:100% !important;height:40px !important}
-#ts-tomi-pricing .ts-tp-note{font-size:0.75rem !important;color:hsl(var(--ash)) !important;text-align:center !important;max-width:42rem !important;margin:1.5rem auto 0 !important}
-#ts-tomi-pricing .ts-tp-wallet{max-width:64rem !important;margin:2rem auto 0 !important;border-radius:1rem !important;background:hsl(var(--peach) / 0.15) !important;border:1px solid hsl(var(--peach) / 0.4) !important;padding:1.5rem !important;display:flex !important;gap:1rem !important;align-items:flex-start !important}
-#ts-tomi-pricing .ts-tp-wallet svg{width:20px !important;height:20px !important;color:hsl(var(--coral)) !important;margin-top:0.125rem !important}
-#ts-tomi-pricing .ts-tp-wallet h3{font-size:1.25rem !important;color:hsl(var(--ink)) !important}
-#ts-tomi-pricing .ts-tp-wallet p{font-size:0.875rem !important;color:hsl(var(--ash)) !important;margin-top:0.25rem !important}
-#ts-tomi-pricing .ts-tp-table-wrap{max-width:64rem !important;margin:0 auto !important;border-radius:1rem !important;border:1px solid hsl(var(--ink) / 0.06) !important;background:hsl(var(--card)) !important;overflow-x:auto !important}
-#ts-tomi-pricing table{width:100% !important;min-width:680px !important;border-collapse:collapse !important;font-size:0.875rem !important}
-#ts-tomi-pricing th,#ts-tomi-pricing td{padding:1rem !important;text-align:center !important}
-#ts-tomi-pricing thead th{background:hsl(var(--peach) / 0.1) !important;font-weight:400 !important}
-#ts-tomi-pricing thead th:first-child{text-align:left !important;width:40% !important;font-weight:500 !important;color:hsl(var(--ash)) !important}
-#ts-tomi-pricing thead th:not(:first-child){font-size:1.125rem !important;color:hsl(var(--ink)) !important}
-#ts-tomi-pricing .ts-tp-group td{text-align:left !important;padding-top:1.5rem !important;padding-bottom:0.5rem !important;font-size:11px !important;text-transform:uppercase !important;letter-spacing:0.12em !important;font-weight:600 !important;color:hsl(var(--cobalt)) !important}
-#ts-tomi-pricing tbody tr.ts-tp-row{border-top:1px solid hsl(var(--ink) / 0.06) !important}
-#ts-tomi-pricing tbody td:first-child{text-align:left !important;color:hsl(var(--ink) / 0.8) !important}
-#ts-tomi-pricing .ts-tp-yes{color:hsl(var(--cobalt)) !important}
-#ts-tomi-pricing .ts-tp-no{color:hsl(var(--ink) / 0.2) !important}
-#ts-tomi-pricing .ts-tp-yes svg,#ts-tomi-pricing .ts-tp-no svg{width:16px !important;height:16px !important;margin:0 auto !important}
-#ts-tomi-pricing .ts-tp-split{display:grid !important;gap:1rem !important;max-width:64rem !important;margin:0 auto !important}
-#ts-tomi-pricing .ts-tp-panel{border-radius:1rem !important;padding:1.75rem !important}
-#ts-tomi-pricing .ts-tp-panel-light{background:hsl(var(--card)) !important;border:1px solid hsl(var(--ink) / 0.06) !important}
-#ts-tomi-pricing .ts-tp-panel-dark{background:hsl(var(--ink)) !important;color:hsl(var(--ceramic)) !important;box-shadow:var(--shadow-card) !important}
-#ts-tomi-pricing .ts-tp-field{margin-top:1.5rem !important}
-#ts-tomi-pricing .ts-tp-field-top{display:flex !important;justify-content:space-between !important;align-items:center !important;margin-bottom:0.75rem !important}
-#ts-tomi-pricing .ts-tp-field-top span{font-size:0.75rem !important;color:hsl(var(--ash)) !important;font-weight:500 !important}
-#ts-tomi-pricing .ts-tp-field-top strong{font-size:0.875rem !important;font-weight:500 !important;font-variant-numeric:tabular-nums !important;color:hsl(var(--ink)) !important}
-#ts-tomi-pricing .ts-tp-slider{position:relative !important;display:flex !important;align-items:center !important;height:20px !important;touch-action:none !important;user-select:none !important}
-#ts-tomi-pricing .ts-tp-track{position:relative !important;height:8px !important;width:100% !important;overflow:hidden !important;border-radius:9999px !important;background:hsl(var(--secondary)) !important}
-#ts-tomi-pricing .ts-tp-range{position:absolute !important;left:0 !important;top:0 !important;height:100% !important;background:hsl(var(--primary)) !important}
-#ts-tomi-pricing .ts-tp-thumb{
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-btn svg{width:16px !important;height:16px !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-btn-ink{background:hsl(var(--ink)) !important;color:hsl(var(--ceramic)) !important;box-shadow:var(--shadow-soft) !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-btn-ink:hover{background:hsl(var(--ink) / 0.9) !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-btn-ghost{background:transparent !important;color:hsl(var(--ink)) !important;border-color:hsl(var(--ink) / 0.15) !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-btn-ghost:hover{background:hsl(var(--ink) / 0.04) !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-btn-coral{background:hsl(var(--coral)) !important;color:hsl(var(--ceramic)) !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-btn-coral:hover{background:hsl(var(--coral) / 0.9) !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-section{padding-bottom:5rem !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-rule{padding-top:5rem !important;padding-bottom:5rem !important;border-top:1px solid hsl(var(--ink) / 0.06) !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-grid3{display:grid !important;gap:1rem !important;max-width:64rem !important;margin:0 auto !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-card{border-radius:1rem !important;background:hsl(var(--card)) !important;border:1px solid hsl(var(--ink) / 0.06) !important;padding:1.5rem !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-stage-top{display:flex !important;align-items:center !important;justify-content:space-between !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-kicker{font-size:11px !important;text-transform:uppercase !important;letter-spacing:0.12em !important;color:hsl(var(--ash)) !important;font-weight:600 !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-ico{width:16px !important;height:16px !important;color:hsl(var(--cobalt)) !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-stage h3{font-size:1.5rem !important;color:hsl(var(--ink)) !important;margin-top:1rem !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-stage p{font-size:0.875rem !important;color:hsl(var(--ash)) !important;margin-top:0.5rem !important;line-height:1.625 !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-tag{display:inline-block !important;margin-top:1.25rem !important;font-size:11px !important;font-weight:600 !important;padding:0.25rem 0.625rem !important;border-radius:9999px !important;background:hsl(var(--peach) / 0.3) !important;color:hsl(var(--ink)) !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-head{text-align:center !important;max-width:42rem !important;margin:0 auto 3rem !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-head h2{font-size:1.875rem !important;color:hsl(var(--ink)) !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-head p{color:hsl(var(--ash)) !important;margin-top:1rem !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-plan{position:relative !important;border-radius:1rem !important;padding:1.75rem !important;display:flex !important;flex-direction:column !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-plan-lite,:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-plan-ent{background:hsl(var(--card)) !important;border:1px solid hsl(var(--ink) / 0.06) !important;color:hsl(var(--ink)) !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-plan-pro{background:hsl(var(--ink)) !important;color:hsl(var(--ceramic)) !important;border:1px solid hsl(var(--ink)) !important;box-shadow:var(--shadow-card) !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-badge{position:absolute !important;top:-0.75rem !important;left:1.75rem !important;padding:0.25rem 0.625rem !important;border-radius:9999px !important;background:hsl(var(--coral)) !important;color:hsl(var(--ceramic)) !important;font-size:11px !important;font-weight:600 !important;text-transform:uppercase !important;letter-spacing:0.04em !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-plan-kicker{font-size:11px !important;text-transform:uppercase !important;letter-spacing:0.1em !important;font-weight:600 !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-plan-lite .ts-tp-plan-kicker,:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-plan-ent .ts-tp-plan-kicker{color:hsl(var(--cobalt)) !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-plan-pro .ts-tp-plan-kicker{color:hsl(var(--peach)) !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-plan h3{font-size:1.5rem !important;margin-top:0.75rem !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-plan-desc{font-size:0.875rem !important;margin-top:0.5rem !important;min-height:60px !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-plan-lite .ts-tp-plan-desc,:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-plan-ent .ts-tp-plan-desc,
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-muted{color:hsl(var(--ash)) !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-plan-pro .ts-tp-plan-desc,:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-plan-pro .ts-tp-muted{color:hsl(var(--ceramic) / 0.6) !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-price{display:flex !important;align-items:baseline !important;gap:0.25rem !important;margin-top:1rem !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-price strong{font-size:2.25rem !important;font-weight:500 !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-price span,:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-sub{font-size:0.875rem !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-sub{font-size:0.75rem !important;margin-top:0.25rem !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-features{margin:1.75rem 0 !important;flex:1 1 auto !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-features li{display:flex !important;align-items:flex-start !important;gap:0.5rem !important;font-size:0.875rem !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-features li + li{margin-top:0.625rem !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-features svg{width:16px !important;height:16px !important;margin-top:0.125rem !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-plan-lite .ts-tp-features svg,:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-plan-ent .ts-tp-features svg{color:hsl(var(--cobalt)) !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-plan-pro .ts-tp-features svg{color:hsl(var(--coral)) !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-plan-lite .ts-tp-features span,:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-plan-ent .ts-tp-features span{color:hsl(var(--ink) / 0.8) !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-plan-pro .ts-tp-features span{color:hsl(var(--ceramic) / 0.9) !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-plan .ts-tp-btn{width:100% !important;height:40px !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-note{font-size:0.75rem !important;color:hsl(var(--ash)) !important;text-align:center !important;max-width:42rem !important;margin:1.5rem auto 0 !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-wallet{max-width:64rem !important;margin:2rem auto 0 !important;border-radius:1rem !important;background:hsl(var(--peach) / 0.15) !important;border:1px solid hsl(var(--peach) / 0.4) !important;padding:1.5rem !important;display:flex !important;gap:1rem !important;align-items:flex-start !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-wallet svg{width:20px !important;height:20px !important;color:hsl(var(--coral)) !important;margin-top:0.125rem !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-wallet h3{font-size:1.25rem !important;color:hsl(var(--ink)) !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-wallet p{font-size:0.875rem !important;color:hsl(var(--ash)) !important;margin-top:0.25rem !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-table-wrap{max-width:64rem !important;margin:0 auto !important;border-radius:1rem !important;border:1px solid hsl(var(--ink) / 0.06) !important;background:hsl(var(--card)) !important;overflow-x:auto !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) table{width:100% !important;min-width:680px !important;border-collapse:collapse !important;font-size:0.875rem !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) th,:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) td{padding:1rem !important;text-align:center !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) thead th{background:hsl(var(--peach) / 0.1) !important;font-weight:400 !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) thead th:first-child{text-align:left !important;width:40% !important;font-weight:500 !important;color:hsl(var(--ash)) !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) thead th:not(:first-child){font-size:1.125rem !important;color:hsl(var(--ink)) !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-group td{text-align:left !important;padding-top:1.5rem !important;padding-bottom:0.5rem !important;font-size:11px !important;text-transform:uppercase !important;letter-spacing:0.12em !important;font-weight:600 !important;color:hsl(var(--cobalt)) !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) tbody tr.ts-tp-row{border-top:1px solid hsl(var(--ink) / 0.06) !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) tbody td:first-child{text-align:left !important;color:hsl(var(--ink) / 0.8) !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-yes{color:hsl(var(--cobalt)) !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-no{color:hsl(var(--ink) / 0.2) !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-yes svg,:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-no svg{width:16px !important;height:16px !important;margin:0 auto !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-split{display:grid !important;gap:1rem !important;max-width:64rem !important;margin:0 auto !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-panel{border-radius:1rem !important;padding:1.75rem !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-panel-light{background:hsl(var(--card)) !important;border:1px solid hsl(var(--ink) / 0.06) !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-panel-dark{background:hsl(var(--ink)) !important;color:hsl(var(--ceramic)) !important;box-shadow:var(--shadow-card) !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-field{margin-top:1.5rem !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-field-top{display:flex !important;justify-content:space-between !important;align-items:center !important;margin-bottom:0.75rem !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-field-top span{font-size:0.75rem !important;color:hsl(var(--ash)) !important;font-weight:500 !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-field-top strong{font-size:0.875rem !important;font-weight:500 !important;font-variant-numeric:tabular-nums !important;color:hsl(var(--ink)) !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-slider{position:relative !important;display:flex !important;align-items:center !important;height:20px !important;touch-action:none !important;user-select:none !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-track{position:relative !important;height:8px !important;width:100% !important;overflow:hidden !important;border-radius:9999px !important;background:hsl(var(--secondary)) !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-range{position:absolute !important;left:0 !important;top:0 !important;height:100% !important;background:hsl(var(--primary)) !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-thumb{
   position:absolute !important;top:50% !important;width:20px !important;height:20px !important;margin-left:-10px !important;
   transform:translateY(-50%) !important;border-radius:9999px !important;border:2px solid hsl(var(--primary)) !important;
   background:hsl(var(--background)) !important;box-shadow:var(--shadow-soft) !important;
 }
-#ts-tomi-pricing .ts-tp-slider:focus-visible{outline:2px solid hsl(var(--cobalt)) !important;outline-offset:3px !important;border-radius:9999px !important}
-#ts-tomi-pricing .ts-tp-fine{font-size:0.75rem !important;color:hsl(var(--ash)) !important;margin-top:2rem !important;line-height:1.625 !important}
-#ts-tomi-pricing .ts-tp-hours-label{font-size:0.75rem !important;color:hsl(var(--ceramic) / 0.6) !important}
-#ts-tomi-pricing .ts-tp-hours{font-size:3rem !important;margin-top:0.5rem !important;font-variant-numeric:tabular-nums !important}
-#ts-tomi-pricing .ts-tp-hours span{font-size:1.5rem !important;color:hsl(var(--peach)) !important}
-#ts-tomi-pricing .ts-tp-stats{display:grid !important;grid-template-columns:1fr 1fr !important;gap:1.25rem !important;margin-top:1.5rem !important;padding-top:1.5rem !important;border-top:1px solid hsl(var(--ceramic) / 0.1) !important}
-#ts-tomi-pricing .ts-tp-stats div span{display:block !important;font-size:0.75rem !important;color:hsl(var(--ceramic) / 0.6) !important}
-#ts-tomi-pricing .ts-tp-stats div strong{display:block !important;font-size:1.5rem !important;font-weight:500 !important;margin-top:0.25rem !important;font-variant-numeric:tabular-nums !important}
-#ts-tomi-pricing .ts-tp-panel-dark .ts-tp-fine{color:hsl(var(--ceramic) / 0.5) !important}
-#ts-tomi-pricing .ts-tp-packs{max-width:64rem !important;margin:0 auto !important;display:grid !important;gap:0.75rem !important}
-#ts-tomi-pricing .ts-tp-pack{
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-slider:focus-visible{outline:2px solid hsl(var(--cobalt)) !important;outline-offset:3px !important;border-radius:9999px !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-fine{font-size:0.75rem !important;color:hsl(var(--ash)) !important;margin-top:2rem !important;line-height:1.625 !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-hours-label{font-size:0.75rem !important;color:hsl(var(--ceramic) / 0.6) !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-hours{font-size:3rem !important;margin-top:0.5rem !important;font-variant-numeric:tabular-nums !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-hours span{font-size:1.5rem !important;color:hsl(var(--peach)) !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-stats{display:grid !important;grid-template-columns:1fr 1fr !important;gap:1.25rem !important;margin-top:1.5rem !important;padding-top:1.5rem !important;border-top:1px solid hsl(var(--ceramic) / 0.1) !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-stats div span{display:block !important;font-size:0.75rem !important;color:hsl(var(--ceramic) / 0.6) !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-stats div strong{display:block !important;font-size:1.5rem !important;font-weight:500 !important;margin-top:0.25rem !important;font-variant-numeric:tabular-nums !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-panel-dark .ts-tp-fine{color:hsl(var(--ceramic) / 0.5) !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-packs{max-width:64rem !important;margin:0 auto !important;display:grid !important;gap:0.75rem !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-pack{
   text-align:left !important;border-radius:1rem !important;padding:1.25rem !important;
   border:1px solid hsl(var(--ink) / 0.08) !important;background:hsl(var(--card)) !important;color:hsl(var(--ink)) !important;
   transition:border-color .15s,box-shadow .15s !important;
 }
-#ts-tomi-pricing .ts-tp-pack:hover{border-color:hsl(var(--ink) / 0.2) !important}
-#ts-tomi-pricing .ts-tp-pack.is-on{border-color:hsl(var(--cobalt)) !important;background:hsl(var(--cobalt) / 0.05) !important;box-shadow:var(--shadow-soft) !important}
-#ts-tomi-pricing .ts-tp-pack .ts-tp-pack-name{font-size:0.75rem !important;color:hsl(var(--ash)) !important;font-weight:500 !important}
-#ts-tomi-pricing .ts-tp-pack .ts-tp-pack-n{font-size:1.875rem !important;color:hsl(var(--ink)) !important;margin-top:0.5rem !important}
-#ts-tomi-pricing .ts-tp-pack .ts-tp-pack-unit{font-size:0.75rem !important;color:hsl(var(--ash)) !important}
-#ts-tomi-pricing .ts-tp-pack .ts-tp-pack-price{margin-top:1rem !important;font-size:0.875rem !important;font-weight:500 !important}
-#ts-tomi-pricing .ts-tp-pack-line{font-size:0.875rem !important;color:hsl(var(--ash)) !important;text-align:center !important;margin-top:1rem !important}
-#ts-tomi-pricing .ts-tp-estimate{max-width:64rem !important;margin:2.5rem auto 0 !important}
-#ts-tomi-pricing .ts-tp-panel h3{font-size:1.25rem !important;color:hsl(var(--ink)) !important}
-#ts-tomi-pricing .ts-tp-peach{background:hsl(var(--peach) / 0.15) !important;border:1px solid hsl(var(--peach) / 0.4) !important;display:flex !important;flex-direction:column !important}
-#ts-tomi-pricing .ts-tp-peach svg{width:20px !important;height:20px !important;color:hsl(var(--coral)) !important}
-#ts-tomi-pricing .ts-tp-total{font-size:3rem !important;color:hsl(var(--ink)) !important;margin-top:1rem !important;font-variant-numeric:tabular-nums !important}
-#ts-tomi-pricing .ts-tp-peach p{font-size:0.875rem !important;color:hsl(var(--ash)) !important}
-#ts-tomi-pricing .ts-tp-peach .ts-tp-value{margin-top:1.5rem !important}
-#ts-tomi-pricing .ts-tp-peach .ts-tp-value strong{color:hsl(var(--ink)) !important;font-weight:500 !important}
-#ts-tomi-pricing .ts-tp-peach .ts-tp-fine{margin-top:auto !important;padding-top:1.5rem !important}
-#ts-tomi-pricing .ts-tp-faq{max-width:48rem !important}
-#ts-tomi-pricing .ts-tp-acc{border-radius:1rem !important;border:1px solid hsl(var(--ink) / 0.06) !important;background:hsl(var(--card)) !important;padding:0 1.5rem !important}
-#ts-tomi-pricing .ts-tp-acc-item{border-bottom:1px solid hsl(var(--ink) / 0.08) !important}
-#ts-tomi-pricing .ts-tp-acc-item:last-child{border-bottom:0 !important}
-#ts-tomi-pricing .ts-tp-acc-btn{
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-pack:hover{border-color:hsl(var(--ink) / 0.2) !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-pack.is-on{border-color:hsl(var(--cobalt)) !important;background:hsl(var(--cobalt) / 0.05) !important;box-shadow:var(--shadow-soft) !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-pack .ts-tp-pack-name{font-size:0.75rem !important;color:hsl(var(--ash)) !important;font-weight:500 !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-pack .ts-tp-pack-n{font-size:1.875rem !important;color:hsl(var(--ink)) !important;margin-top:0.5rem !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-pack .ts-tp-pack-unit{font-size:0.75rem !important;color:hsl(var(--ash)) !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-pack .ts-tp-pack-price{margin-top:1rem !important;font-size:0.875rem !important;font-weight:500 !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-pack-line{font-size:0.875rem !important;color:hsl(var(--ash)) !important;text-align:center !important;margin-top:1rem !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-estimate{max-width:64rem !important;margin:2.5rem auto 0 !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-panel h3{font-size:1.25rem !important;color:hsl(var(--ink)) !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-peach{background:hsl(var(--peach) / 0.15) !important;border:1px solid hsl(var(--peach) / 0.4) !important;display:flex !important;flex-direction:column !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-peach svg{width:20px !important;height:20px !important;color:hsl(var(--coral)) !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-total{font-size:3rem !important;color:hsl(var(--ink)) !important;margin-top:1rem !important;font-variant-numeric:tabular-nums !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-peach p{font-size:0.875rem !important;color:hsl(var(--ash)) !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-peach .ts-tp-value{margin-top:1.5rem !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-peach .ts-tp-value strong{color:hsl(var(--ink)) !important;font-weight:500 !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-peach .ts-tp-fine{margin-top:auto !important;padding-top:1.5rem !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-faq{max-width:48rem !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-acc{border-radius:1rem !important;border:1px solid hsl(var(--ink) / 0.06) !important;background:hsl(var(--card)) !important;padding:0 1.5rem !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-acc-item{border-bottom:1px solid hsl(var(--ink) / 0.08) !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-acc-item:last-child{border-bottom:0 !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-acc-btn{
   width:100% !important;display:flex !important;align-items:center !important;justify-content:space-between !important;
   gap:1rem !important;padding:1rem 0 !important;background:transparent !important;border:0 !important;
   text-align:left !important;font-size:1rem !important;font-weight:500 !important;color:hsl(var(--ink)) !important;
 }
-#ts-tomi-pricing .ts-tp-acc-btn svg{width:16px !important;height:16px !important;transition:transform .2s !important}
-#ts-tomi-pricing .ts-tp-acc-item.is-open .ts-tp-acc-btn svg{transform:rotate(180deg) !important}
-#ts-tomi-pricing .ts-tp-acc-panel{display:none !important;padding-bottom:1rem !important;font-size:0.875rem !important;color:hsl(var(--ash)) !important}
-#ts-tomi-pricing .ts-tp-acc-item.is-open .ts-tp-acc-panel{display:block !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-acc-btn svg{width:16px !important;height:16px !important;transition:transform .2s !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-acc-item.is-open .ts-tp-acc-btn svg{transform:rotate(180deg) !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-acc-panel{display:none !important;padding-bottom:1rem !important;font-size:0.875rem !important;color:hsl(var(--ash)) !important}
+:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-acc-item.is-open .ts-tp-acc-panel{display:block !important}
 @media (min-width:640px){
-  #ts-tomi-pricing .ts-tp-hero{padding-top:7rem !important}
-  #ts-tomi-pricing .ts-tp-hero h1{font-size:4.5rem !important}
-  #ts-tomi-pricing .ts-tp-head h2{font-size:3rem !important}
-  #ts-tomi-pricing .ts-tp-packs{grid-template-columns:1fr 1fr !important}
+  :is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-hero{padding-top:7rem !important}
+  :is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-hero h1{font-size:4.5rem !important}
+  :is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-head h2{font-size:3rem !important}
+  :is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-packs{grid-template-columns:1fr 1fr !important}
 }
 @media (min-width:768px){
-  #ts-tomi-pricing .ts-tp-grid3,#ts-tomi-pricing .ts-tp-split,#ts-tomi-pricing .ts-tp-estimate{grid-template-columns:1fr 1fr 1fr !important}
-  #ts-tomi-pricing .ts-tp-split,#ts-tomi-pricing .ts-tp-estimate{grid-template-columns:1fr 1fr !important}
+  :is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-grid3,:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-split,:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-estimate{grid-template-columns:1fr 1fr 1fr !important}
+  :is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-split,:is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-estimate{grid-template-columns:1fr 1fr !important}
 }
 @media (min-width:1024px){
-  #ts-tomi-pricing .ts-tp-packs{grid-template-columns:repeat(4,minmax(0,1fr)) !important}
+  :is(#ts-tomi-pricing,#ts-tomi-pricing-p2) .ts-tp-packs{grid-template-columns:repeat(4,minmax(0,1fr)) !important}
 }
+
+/* Match the homepage's full-width 640px warm hero gradient. */
+#ts-tomi-pricing{background-image:radial-gradient(ellipse at top,hsl(var(--peach) / 0.35),transparent 60%) !important;background-size:100% 640px !important;background-repeat:no-repeat !important;background-position:top center !important;}
 </style>
 
 <main id="ts-tomi-pricing" class="ts-root ts-tp">
