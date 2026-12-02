@@ -17,7 +17,7 @@
      50,000-char limit — paste both, in order; see CLAUDE.md "CSS and JS split freely".
      ══════════════════════════════════════════════════════════════════ -->
 
-<!-- ════════ PART 1 of 5 · CSS · page · 41,050 chars ════════ -->
+<!-- ════════ PART 1 of 5 · CSS · page · 41,276 chars ════════ -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
 <style>
 .ts-tpb,
@@ -261,16 +261,17 @@ p.ts-tpb-hint { margin-top: 28px !important; font-size: 12px !important; color: 
 /* ===================== WHY ===================== */
 .ts-tpb-why { border-top: 1px solid hsl(var(--tpb-foreground) / .15) !important; scroll-margin-top: 56px !important; }
 .ts-tpb-why-grid { display: grid !important; gap: 40px !important; padding: 96px 0 !important; }
-@media (min-width: 1024px) { .ts-tpb-why-grid { grid-template-columns: repeat(12, minmax(0,1fr)) !important; gap: 48px !important; padding: 144px 0 !important; } }
+@media (min-width: 640px) { .ts-tpb-why-grid { grid-template-columns: repeat(12, minmax(0,1fr)) !important; padding: 144px 0 !important; } }
+@media (min-width: 1024px) { .ts-tpb-why-grid { gap: 48px !important; } }
 .ts-tpb-why-grid > .ts-tpb-label { min-width: 0 !important; }
-@media (min-width: 1024px) { .ts-tpb-why-grid > .ts-tpb-label { grid-column: span 3 / span 3 !important; } }
+@media (min-width: 640px) { .ts-tpb-why-grid > .ts-tpb-label { grid-column: span 3 / span 3 !important; } }
 .ts-tpb-why-main { min-width: 0 !important; }
-@media (min-width: 1024px) { .ts-tpb-why-main { grid-column: span 9 / span 9 !important; } }
+@media (min-width: 640px) { .ts-tpb-why-main { grid-column: span 9 / span 9 !important; } }
 h2.ts-tpb-scrollwords { font-family: 'Poppins', system-ui, sans-serif !important; font-weight: 600 !important; font-size: clamp(2.4rem, 7.5vw, 6.5rem) !important; line-height: 0.9 !important; letter-spacing: -0.055em !important; overflow-wrap: break-word !important; }
 .ts-tpb-word { display: inline !important; transition: opacity .5s ease !important; }
 .ts-tpb-word-muted { color: hsl(var(--tpb-muted-foreground) / .6) !important; }
 .ts-tpb-why-copy { margin-top: 64px !important; display: grid !important; gap: 28px !important; font-size: 1.05rem !important; line-height: 1.4 !important; }
-@media (min-width: 1024px) { .ts-tpb-why-copy { grid-template-columns: repeat(2, minmax(0,1fr)) !important; gap: 48px !important; } }
+@media (min-width: 640px) { .ts-tpb-why-copy { grid-template-columns: repeat(2, minmax(0,1fr)) !important; gap: 48px !important; } }
 .ts-tpb-why-copy p:first-child { color: hsl(var(--tpb-muted-foreground)) !important; }
 /* The <ol> below carries .ts-tpb-wrap (for side padding) AND is itself an <ol>, so the
    universal text-element reset "ol { padding: 0 }" (0,1,1 specificity) beats
@@ -294,14 +295,16 @@ li.ts-tpb-list-item { display: grid !important; gap: 12px !important; align-item
 
 /* ===================== WHERE ===================== */
 .ts-tpb-where { border-top: 1px solid hsl(var(--tpb-foreground) / .15) !important; background: hsl(var(--tpb-accent) / .4) !important; }
-.ts-tpb-where-grid { display: grid !important; gap: 56px !important; align-items: center !important; padding: 96px 0 !important; }
-@media (min-width: 1024px) { .ts-tpb-where-grid { grid-template-columns: repeat(12, minmax(0,1fr)) !important; gap: 48px !important; padding: 128px 0 !important; } }
+.ts-tpb-where-grid { display: grid !important; gap: 48px !important; align-items: center !important; padding: 96px 0 !important; }
+@media (min-width: 640px) { .ts-tpb-where-grid { padding: 128px 0 !important; } }
+@media (min-width: 1024px) { .ts-tpb-where-grid { grid-template-columns: repeat(12, minmax(0,1fr)) !important; } }
 .ts-tpb-where-head { min-width: 0 !important; }
 @media (min-width: 1024px) { .ts-tpb-where-head { grid-column: span 4 / span 4 !important; } }
 h2.ts-tpb-where-h2 { margin-top: 24px !important; font-size: 2.25rem !important; font-weight: 600 !important; line-height: 0.95 !important; letter-spacing: -0.05em !important; }
 @media (min-width: 640px) { h2.ts-tpb-where-h2 { font-size: 3rem !important; } }
-.ts-tpb-where-art { display: none !important; width: 192px !important; height: auto !important; margin-top: 40px !important; }
-@media (min-width: 1024px) { .ts-tpb-where-art { display: block !important; } }
+/* Overrule the scoped image reset so category rows lead on compact layouts. */
+.ts-tpb .ts-tpb-where-art { display: none !important; width: 192px !important; height: auto !important; margin-top: 40px !important; }
+@media (min-width: 1024px) { .ts-tpb .ts-tpb-where-art { display: block !important; } }
 .ts-tpb-where-list { min-width: 0 !important; }
 @media (min-width: 1024px) { .ts-tpb-where-list { grid-column: 6 / span 7 !important; } }
 li.ts-tpb-where-item { display: flex !important; flex-direction: column !important; gap: 14px !important; border-top: 1px solid hsl(var(--tpb-foreground) / .15) !important; padding: 28px 0 !important; }
@@ -317,18 +320,19 @@ li.ts-tpb-where-item { display: flex !important; flex-direction: column !importa
 .ts-tpb-explore-wrap { padding-top: 96px !important; padding-bottom: 96px !important; }
 @media (min-width: 640px) { .ts-tpb-explore-wrap { padding-top: 144px !important; padding-bottom: 144px !important; } }
 .ts-tpb-explore-grid { display: grid !important; gap: 40px !important; }
-@media (min-width: 1024px) { .ts-tpb-explore-grid { grid-template-columns: repeat(12, minmax(0,1fr)) !important; gap: 48px !important; } }
+@media (min-width: 640px) { .ts-tpb-explore-grid { grid-template-columns: repeat(12, minmax(0,1fr)) !important; } }
+@media (min-width: 1024px) { .ts-tpb-explore-grid { gap: 48px !important; } }
 .ts-tpb-explore-grid > .ts-tpb-label { color: hsl(var(--tpb-accent)) !important; min-width: 0 !important; }
-@media (min-width: 1024px) { .ts-tpb-explore-grid > .ts-tpb-label { grid-column: span 3 / span 3 !important; } }
+@media (min-width: 640px) { .ts-tpb-explore-grid > .ts-tpb-label { grid-column: span 3 / span 3 !important; } }
 .ts-tpb-explore-main { min-width: 0 !important; }
-@media (min-width: 1024px) { .ts-tpb-explore-main { grid-column: span 9 / span 9 !important; } }
+@media (min-width: 640px) { .ts-tpb-explore-main { grid-column: span 9 / span 9 !important; } }
 h2.ts-tpb-explore-h2 { font-family: 'Poppins', system-ui, sans-serif !important; font-weight: 600 !important; font-size: clamp(2.4rem, 7.5vw, 6.5rem) !important; line-height: 0.9 !important; letter-spacing: -0.055em !important; overflow-wrap: break-word !important; }
 h2.ts-tpb-explore-h2 .ts-tpb-gradient { white-space: nowrap !important; padding-bottom: 0.30em !important; margin-bottom: -0.30em !important; }
 .ts-tpb-explore-break { display: none !important; }
 @media (min-width: 1024px) { .ts-tpb-explore-break { display: block !important; } }
 p.ts-tpb-explore-sub { margin-top: 28px !important; max-width: 26rem !important; color: hsl(var(--tpb-background) / .7) !important; }
 form.ts-tpb-form { margin-top: 80px !important; }
-@media (min-width: 1024px) { form.ts-tpb-form { margin-left: 25% !important; } }
+@media (min-width: 640px) { form.ts-tpb-form { margin-left: 25% !important; } }
 .ts-tpb-field-label { display: block !important; margin-bottom: 12px !important; color: hsl(var(--tpb-accent)) !important; }
 .ts-tpb-field { display: flex !important; align-items: flex-end !important; border-bottom: 1px solid hsl(var(--tpb-background) / .3) !important; transition: border-color .5s ease !important; }
 .ts-tpb-field:focus-within { border-color: hsl(var(--tpb-background)) !important; }
