@@ -38,7 +38,9 @@
      override preventing parallax zoom and opacity changes. Above 2400px, cap
      the hero height and contain the full artwork over a soft image backdrop.
      The native .rich-text-v2.w-richtext remains bound to Rich Text Content;
-     H2 headings generate the contents menu.
+     H2 headings generate the contents menu. Insert native Video elements inside
+     Rich Text Content at the desired article position. No video field is needed.
+     PART 3 adapts those figures using Denis's video treatment; see customer-story-videos.md.
      Native h3.stat-number elements and their following captions remain bound
      to the existing Stats Number / Stats Caption fields. PART 3 shows up to 4 existing non-empty metrics, with responsive columns.
      Keep the native Recommended list (.recommended_posts-list) connected to
@@ -50,7 +52,7 @@
      before Related stories. Publish to staging only unless production is approved.
      ══════════════════════════════════ -->
 
-<!-- ════════ PART 1 of 3 · CSS · 21,020 chars ════════ -->
+<!-- ════════ PART 1 of 3 · CSS · 24,146 chars ════════ -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
 <style>
 .ts-customer-story{--background:0 0% 100%;--foreground:222 23% 13%;--muted:216 30% 97%;--muted-foreground:215 14% 42%;--border:214 22% 88%;--primary:214 96% 65%;--primary-foreground:0 0% 100%;--home-blue:214 96% 65%;--home-ease:cubic-bezier(.16,1,.3,1);--home-card-shadow:0 12px 40px hsl(var(--home-blue) / .1);--story-hero-opacity:1;font-family:Poppins,system-ui,sans-serif !important;letter-spacing:0 !important;background:hsl(var(--background)) !important;color:hsl(var(--foreground)) !important}
@@ -251,6 +253,51 @@ html:lang(en) #ts-customer-story [data-cs-cta] > p.ts-cs-1stdibs-demo-question{f
   #ts-customer-story .ts-cs-prose .ts-cs-structured-quote .ts-cs-structured-quote-text{font-size:22px!important}
 }
 </style>
+<style id="ts-cs-richtext-video-style">
+/* Denis's Lovable CustomerStory.css video treatment, adapted for native CMS rich-text videos. */
+#ts-customer-story .ts-cs-prose [data-cs-body] .ts-cs-story-video{
+  display:block!important;position:relative!important;float:none!important;clear:both!important;
+  width:100%!important;max-width:100%!important;height:auto!important;
+  margin:40px 0 48px!important;padding:0!important;border:0!important;overflow:visible!important;
+}
+#ts-customer-story .ts-cs-prose .ts-cs-story-video-frame{
+  position:relative!important;display:block!important;width:100%!important;max-width:100%!important;
+  height:auto!important;aspect-ratio:16/9!important;padding:0!important;overflow:hidden!important;
+  border-radius:16px!important;border:1px solid hsl(var(--border))!important;background:hsl(var(--foreground))!important;
+}
+#ts-customer-story .ts-cs-prose .ts-cs-story-video-frame > :is(iframe,video,img){
+  display:block!important;position:absolute!important;inset:0!important;
+  width:100%!important;height:100%!important;max-width:100%!important;margin:0!important;
+  padding:0!important;border:0!important;border-radius:0!important;
+}
+#ts-customer-story .ts-cs-prose .ts-cs-story-video-frame > img{object-fit:cover!important}
+#ts-customer-story .ts-cs-prose .ts-cs-story-video-frame > video{object-fit:contain!important}
+#ts-customer-story .ts-cs-prose .ts-cs-story-video-play{
+  position:absolute!important;inset:0!important;display:grid!important;place-items:center!important;
+  width:100%!important;height:100%!important;border:0!important;padding:0!important;margin:0!important;
+  border-radius:0!important;cursor:pointer!important;background:hsl(var(--foreground)/.24)!important;
+  transition:background-color .25s ease!important;
+}
+#ts-customer-story .ts-cs-prose .ts-cs-story-video-play:is(:hover,:focus-visible){background:hsl(var(--foreground)/.34)!important}
+#ts-customer-story .ts-cs-prose .ts-cs-story-video-play-badge{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  width:68px!important;height:68px!important;border-radius:999px!important;
+  background:hsl(var(--home-blue))!important;color:hsl(var(--primary-foreground))!important;transition:transform .25s ease!important;
+}
+#ts-customer-story .ts-cs-prose .ts-cs-story-video-play:is(:hover,:focus-visible) .ts-cs-story-video-play-badge{transform:scale(1.06)!important}
+#ts-customer-story .ts-cs-prose .ts-cs-story-video > figcaption{
+  margin:14px 0 0!important;padding:0!important;font-size:14px!important;line-height:1.6!important;
+  color:hsl(var(--muted-foreground))!important;
+}
+@media(max-width:639px){
+  #ts-customer-story .ts-cs-prose [data-cs-body] .ts-cs-story-video{margin:32px 0 36px!important}
+  #ts-customer-story .ts-cs-prose .ts-cs-story-video-frame{border-radius:12px!important}
+  #ts-customer-story .ts-cs-prose .ts-cs-story-video-play-badge{width:56px!important;height:56px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #ts-customer-story .ts-cs-prose :is(.ts-cs-story-video-play,.ts-cs-story-video-play-badge){transition:none!important}
+}
+</style>
 <!-- ════════ END PART 1 of 3 ════════ -->
 
 <!-- ════════ PART 2 of 3 · HTML · 3,252 chars ════════ -->
@@ -302,7 +349,7 @@ html:lang(en) #ts-customer-story [data-cs-cta] > p.ts-cs-1stdibs-demo-question{f
 </div>
 <!-- ════════ END PART 2 of 3 ════════ -->
 
-<!-- ════════ PART 3 of 3 · JS · 27,595 chars ════════ -->
+<!-- ════════ PART 3 of 3 · JS · 32,086 chars ════════ -->
 <script>
 function __tsCustomerStoryInit(){
 (function(){
@@ -618,6 +665,73 @@ function __tsCustomerStoryInit(){
     toc.hidden=false;
   }
 
+  // BEGIN CUSTOMER STORY RICH TEXT VIDEO
+  function mountCustomerStoryVideos(doc,body){
+    if(!body)return;
+    function youtubeSource(raw){
+      try{
+        var url=new URL(raw,doc.baseURI);
+        if(url.protocol!=="https:"||url.username||url.password)return null;
+        var host=url.hostname.toLowerCase(),parts=url.pathname.split("/").filter(Boolean),id="";
+        if(host==="youtu.be")id=parts[0]||"";
+        else if(["youtube.com","www.youtube.com","m.youtube.com","youtube-nocookie.com","www.youtube-nocookie.com"].indexOf(host)!==-1){
+          if(parts[0]==="watch")id=url.searchParams.get("v")||"";
+          else if(["embed","shorts","live"].indexOf(parts[0])!==-1)id=parts[1]||"";
+        }
+        if(!/^[A-Za-z0-9_-]{11}$/.test(id))return null;
+        var params=new URLSearchParams();
+        ["start","end","cc_load_policy","cc_lang_pref","hl"].forEach(function(key){
+          var val=url.searchParams.get(key);if(val!==null)params.set(key,val);
+        });
+        var t=url.searchParams.get("t")||"";
+        if(!params.has("start")&&/^\d+s?$/.test(t))params.set("start",String(parseInt(t,10)));
+        return {id:id,params:params};
+      }catch(e){return null;}
+    }
+    Array.from(body.querySelectorAll('figure.w-richtext-figure-type-video,figure[data-rt-type="video"]')).forEach(function(figure){
+      if(figure.hasAttribute("data-cs-video-ready")||figure.closest("[hidden],.w-condition-invisible,.w-dyn-bind-empty"))return;
+      var existing=figure.querySelector("iframe,video");
+      var source=[existing&&existing.getAttribute("src"),figure.getAttribute("data-rt-embed-src"),figure.getAttribute("data-rt-url"),figure.getAttribute("data-rt-src")].map(youtubeSource).find(Boolean);
+      // Unrecognized providers retain their existing playable media; never turn ordinary links into videos.
+      if(!source&&!existing)return;
+      var frame=doc.createElement("div");frame.className="ts-cs-story-video-frame";
+      if(source){
+        var title=existing&&existing.getAttribute("title")||"Play video";
+        var poster=doc.createElement("img");
+        poster.alt="";poster.loading="lazy";poster.decoding="async";poster.referrerPolicy="no-referrer";
+        poster.src="https://i.ytimg.com/vi/"+source.id+"/hqdefault.jpg";
+        poster.addEventListener("error",function(){poster.remove();},{once:true});
+        var play=doc.createElement("button");
+        play.type="button";play.className="ts-cs-story-video-play";play.setAttribute("aria-label","Play video");
+        var badge=doc.createElement("span");badge.className="ts-cs-story-video-play-badge";badge.setAttribute("aria-hidden","true");
+        var svg=doc.createElementNS("http://www.w3.org/2000/svg","svg");
+        svg.setAttribute("width","26");svg.setAttribute("height","26");svg.setAttribute("viewBox","0 0 24 24");
+        var triangle=doc.createElementNS("http://www.w3.org/2000/svg","path");triangle.setAttribute("d","M8 5.2v13.6L19 12z");triangle.setAttribute("fill","currentColor");
+        svg.appendChild(triangle);badge.appendChild(svg);play.appendChild(badge);frame.append(poster,play);
+        play.addEventListener("click",function(){
+          var player=doc.createElement("iframe"),params=new URLSearchParams(source.params);
+          params.set("autoplay","1");params.set("playsinline","1");params.set("rel","0");
+          player.title=title==="Play video"?"Customer interview video":title;
+          player.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen";
+          player.allowFullscreen=true;player.referrerPolicy="strict-origin-when-cross-origin";
+          player.src="https://www.youtube-nocookie.com/embed/"+source.id+"?"+params.toString();
+          frame.replaceChildren(player);
+        },{once:true});
+      }
+      // Replace only the media wrapper. Leave caption and all adjacent article content untouched.
+      var media=existing;
+      while(media&&media.parentElement!==figure)media=media.parentElement;
+      if(media)media.replaceWith(frame);else figure.insertBefore(frame,figure.firstChild);
+      if(!source&&existing){
+        if(existing.tagName==="VIDEO"){existing.removeAttribute("autoplay");existing.controls=true;}
+        frame.appendChild(existing);
+      }
+      figure.classList.add("ts-cs-story-video");figure.setAttribute("data-cs-video-ready","");
+    });
+  }
+  // END CUSTOMER STORY RICH TEXT VIDEO
+
+  mountCustomerStoryVideos(doc,bodyHost);
   mountOptionalCaseStudyQuote(doc,bodyHost);
 
   // ---- related stories (optional Collection List) ----
@@ -736,7 +850,7 @@ function __tsCustomerStoryInit(){
   }
 
   // ---- reveals + hero parallax + scroll-spy ----
-  var fadeEls=Array.prototype.slice.call(root.querySelectorAll(".ts-cs-intro > *, .ts-cs-divider, .ts-cs-toc, .ts-cs-prose h2, .ts-cs-prose h3, .ts-cs-prose p, .ts-cs-prose ul, .ts-cs-prose ol, .ts-cs-prose blockquote, .ts-cs-prose img, .ts-cs-metrics, .ts-cs-cta, .ts-cs-related h2, .ts-cs-card")).filter(function(el){return !el.closest("[data-cs-optional-quote]");});
+  var fadeEls=Array.prototype.slice.call(root.querySelectorAll(".ts-cs-intro > *, .ts-cs-divider, .ts-cs-toc, .ts-cs-prose h2, .ts-cs-prose h3, .ts-cs-prose p, .ts-cs-prose ul, .ts-cs-prose ol, .ts-cs-prose blockquote, .ts-cs-prose img, .ts-cs-metrics, .ts-cs-cta, .ts-cs-related h2, .ts-cs-card")).filter(function(el){return !el.closest("[data-cs-optional-quote],.ts-cs-story-video");});
   var io=null;
   if(!reduced.matches&&"IntersectionObserver" in window){
     fadeEls.forEach(function(el){el.classList.add("ts-cs-fade");});
