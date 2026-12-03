@@ -1,0 +1,26 @@
+<!-- Retail Media only: link matching-language story cards while retaining other URLs. -->
+<script id="ts-retail-media-localized-story-links">
+(function () {
+  'use strict';
+  var root = document.documentElement;
+  if (root.getAttribute('data-wf-page') !== '65fdf319a8be02b9051a440c') return;
+  var path = location.pathname.replace(/\/$/, '');
+  var lang = (root.lang || '').toLowerCase().split('-')[0];
+  var group, slugs;
+  if (path === '/pt/retail-media' && lang === 'pt') {
+    group = '.gallery14_slider.pt_content';
+    slugs = ['la-rebaja'];
+  } else if (path === '/es/retail-media' && lang === 'es') {
+    group = '.gallery14_slider.en_content';
+    slugs = ['atida', 'glo-vo'];
+  } else {
+    return;
+  }
+  slugs.forEach(function (slug) {
+    var original = 'https://www.topsort.com/casestudy/' + slug;
+    var selector = group + ' .w-slide a[href="' + original + '"]';
+    var matches = document.querySelectorAll(selector);
+    if (matches.length === 1) matches[0].setAttribute('href', '/' + lang + '/casestudy/' + slug);
+  });
+}());
+</script>
