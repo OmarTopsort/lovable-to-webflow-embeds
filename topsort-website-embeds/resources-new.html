@@ -693,8 +693,9 @@ var cms = (function () {
         loadWrap.append(loadButton);
         storyGrid.after(loadWrap);
         var storyShown = STORY_PAGE;
-        loadButton.addEventListener('click', function () {
+        loadButton.addEventListener('click', function (event) {
           var cards = storyGrid.children;
+          var firstNew = cards[storyShown];
           var target = Math.min(cards.length, storyShown + STORY_PAGE);
           for (var i = storyShown; i < target; i++) {
             cards[i].style.removeProperty('display');
@@ -706,6 +707,10 @@ var cms = (function () {
           }
           storyShown = target;
           if (storyShown >= cards.length) loadWrap.style.display = 'none';
+          if (event.detail === 0 && firstNew) {
+            var firstLink = firstNew.querySelector('a[href],button:not([disabled])');
+            if (firstLink) firstLink.focus();
+          }
         });
       }
     }
@@ -753,7 +758,8 @@ var cms = (function () {
         libButton.textContent = 'Load more resources';
         libMore.append(libButton);
         library.after(libMore);
-        libButton.addEventListener('click', function () {
+        libButton.addEventListener('click', function (event) {
+          var previouslyVisible = new Set(Array.from(library.children).filter(function(card){return card.style.display !== 'none' && !card.hidden;}));
           if (root.__tsLibraryGrow) root.__tsLibraryGrow();
           [...library.children].forEach(function (card) {
             if (card.style.display === 'none') return;
@@ -763,6 +769,11 @@ var cms = (function () {
               el.classList.add(classOf('rv-in'));
             });
           });
+          if (event.detail === 0) {
+            var firstNew = Array.from(library.children).find(function(card){return !previouslyVisible.has(card) && card.style.display !== 'none' && !card.hidden;});
+            var firstLink = firstNew && firstNew.querySelector('a[href],button:not([disabled])');
+            if (firstLink) firstLink.focus();
+          }
         });
       }
     }
