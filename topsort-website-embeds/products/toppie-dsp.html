@@ -26,6 +26,32 @@
 #ts-prd-toppie-dsp-p2 .ts-tt-related-controls button[aria-disabled="true"]{opacity:.45;cursor:default}
 #ts-prd-toppie-dsp-p2 .ts-tt-related-controls button:focus-visible{outline:2px solid #509afb;outline-offset:2px}
 </style>
+<style id="ts-corporate-hero-navbar-overlay">
+/* Denis's approved reference: extend the hero's top color through the
+   reserved navbar area. Keep the existing fixed header, offsets, menu
+   surfaces and scrolled states unchanged. No wordmark or copy changes. */
+body:has(#ts-prd-toppie-dsp){--ts-corporate-hero-top:#FDF6F9}
+body:has(#ts-prd-toppie-dsp) .page-wrapper > :has(#ts-site-nav),
+body:has(#ts-prd-toppie-dsp) [data-wf--nav-banner--variant]:has(#ts-site-nav){
+  background:var(--ts-corporate-hero-top)!important;
+}
+body:has(#ts-prd-toppie-dsp) #ts-site-nav,
+body:has(#ts-prd-toppie-dsp) #ts-site-nav > .ts-nv-55{
+  background:transparent!important;
+}
+body:has(#ts-prd-toppie-dsp) #ts-site-nav [data-ts-navbar][data-scrolled="false"][data-menu-open="false"]{
+  background:transparent!important;
+}
+body:has(#ts-prd-toppie-dsp) #ts-prd-toppie-dsp [data-ts-hero="image"]{
+  background-color:var(--ts-corporate-hero-top)!important;
+}
+/* A scrolled/open navbar retains its own existing opaque/blurred surface.
+   Do not leave a colored bar behind a sticky component if its wrapper sticks. */
+body:has(#ts-prd-toppie-dsp) .page-wrapper > :has(#ts-site-nav [data-scrolled="true"]),
+body:has(#ts-prd-toppie-dsp) [data-wf--nav-banner--variant]:has(#ts-site-nav [data-scrolled="true"]){
+  background:transparent!important;
+}
+</style>
 <!-- ════════ END PART 1 of 4 ════════ -->
 
 <!-- ════════ PART 2 of 4 · HTML (1/2) · 41,519 chars ════════ -->
