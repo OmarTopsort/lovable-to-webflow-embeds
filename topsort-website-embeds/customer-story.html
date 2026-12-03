@@ -191,6 +191,15 @@ html:lang(en) .ts-cs-prose blockquote .ts-cs-quote-credit,html:lang(en) .ts-cs-p
 .ts-cs-metric{min-width:0 !important;overflow-wrap:anywhere}
 @media(max-width:980px){.ts-cs-metrics[data-cs-count="3"],.ts-cs-metrics[data-cs-count="4"]{grid-template-columns:repeat(2,minmax(0,1fr)) !important}}
 @media(max-width:640px){.ts-cs-metrics,.ts-cs-metrics[data-cs-count="3"],.ts-cs-metrics[data-cs-count="4"]{grid-template-columns:minmax(0,1fr) !important}}
+
+/* Scoped 1stDibs related recommendations: reference discovery-section styling. */
+.ts-customer-story .ts-cs-1stdibs-related .ts-cs-related{padding-block:40px!important}
+.ts-customer-story .ts-cs-1stdibs-related .ts-cs-card-copy{padding:20px 16px!important}
+.ts-customer-story .ts-cs-1stdibs-related .ts-cs-card-summary{margin:10px 0 0!important;font-size:14px!important;line-height:1.55!important;color:hsl(var(--muted-foreground))!important;overflow-wrap:anywhere!important}
+.ts-customer-story .ts-cs-1stdibs-related .ts-cs-card h3{overflow-wrap:anywhere!important}
+.ts-customer-story .ts-cs-1stdibs-related .ts-cs-card-arrow:focus-visible{outline:2px solid hsl(var(--home-blue))!important;outline-offset:2px!important}
+@media(min-width:641px) and (max-width:1199px){.ts-customer-story .ts-cs-1stdibs-related .ts-cs-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:640px){.ts-customer-story .ts-cs-1stdibs-related .ts-cs-grid{grid-template-columns:minmax(0,1fr)!important}.ts-customer-story .ts-cs-1stdibs-related .ts-cs-card-media img{height:182px!important}}
 </style>
 <!-- ════════ END PART 1 of 3 ════════ -->
 
@@ -510,6 +519,44 @@ function __tsCustomerStoryInit(){
       if(seen[href])return;seen[href]=1;
       cards.push({title:t,href:href,img:src,industry:(ind||"").trim()});
     });
+    // 1stDibs has a narrowly curated set of four marketplace stories.
+    // These are existing English CMS-published items in the approved Resources
+    // review inventory, with their public URLs, thumbnails and existing copy.
+    // Do not fall back to draft, held, self-referencing or prototype items here.
+    var curatedFirstDibs=here==="/casestudy/auction-infrastructure-1stdibs"&&/^en(?:-|$)/i.test(doc.documentElement.lang||"en");
+    if(curatedFirstDibs){
+      cards=[
+        {
+          "title": "Why Nordic Marketplace Group CDON Chose Modern Commerce Media Infrastructure From Day One",
+          "href": "https://www.topsort.com/casestudy/cdon-modern-commerce-media-infrastructure",
+          "img": "https://cdn.prod.website-files.com/6480e9e0e831edad18801fb3/6a986e43ae4bf994062e55a6_6a5f643f573b4aa30d073edb_CDON-x-Topsort-thumbnail.png",
+          "industry": "Marketplaces",
+          "summary": "See why Nordic marketplace group CDON chose modern, API-first commerce media infrastructure to support sponsored products, offsite activation, and future growth."
+        },
+        {
+          "title": "Poshmark Advertising Case Study: 43% Increase in Seller Sales with Sponsored Listings",
+          "href": "https://www.topsort.com/casestudy/poshmark",
+          "img": "https://cdn.prod.website-files.com/6480e9e0e831edad18801fb3/69e79e26a198786a0a9d06b2_69510a9d6cdd54566b006193_694a8e5582319bfdb75568dd_poshmark%252520thum.png",
+          "industry": "Marketplaces",
+          "summary": "See how Poshmark launched Promoted Closet with Topsort’s API-first sponsored listings infrastructure, helping 1,000+ sellers achieve a 43% increase in sales, 3.8x ROAS, and 80% higher ad engagement."
+        },
+        {
+          "title": "Wolf & Badger Empowers 800+ Independent Brands via Retail Media",
+          "href": "https://www.topsort.com/casestudy/wolf-badger-empowers-800-independent-brands-via-retail-media",
+          "img": "https://cdn.prod.website-files.com/6480e9e0e831edad18801fb3/699c95af05be97564f8ed786_Wolf%20and%20Badger%20thum.png",
+          "industry": "Marketplaces",
+          "summary": "Wolf & Badger used Topsort retail media to help 800+ independent fashion brands increase visibility and sales during peak shopping season."
+        },
+        {
+          "title": "Falabella Turns to Topsort to Scale Fmedia Across Latin America",
+          "href": "https://www.topsort.com/casestudy/falabella-story",
+          "img": "https://cdn.prod.website-files.com/6480e9e0e831edad18801fb3/6a2881826f046650dbc34795_Falabella2.png",
+          "industry": "Marketplaces",
+          "summary": "Latin America's Falabella migrated its Fmedia retail media unit to Topsort’s AI-native, auction-based platform, delivering double-digit ROAS/CTR improvements and up to 5x ad revenue over a legacy provider."
+        }
+      ];
+      if(afterEl)afterEl.classList.add("ts-cs-1stdibs-related");
+    }
     cards.slice(0,4).forEach(function(c){
       var art=doc.createElement("article");art.className="ts-cs-card";
       var media=doc.createElement("span");media.className="ts-cs-card-media";
@@ -520,11 +567,16 @@ function __tsCustomerStoryInit(){
       var copy=doc.createElement("div");copy.className="ts-cs-card-copy";
       if(c.industry){var k=doc.createElement("p");k.className="ts-cs-card-kicker";k.textContent=c.industry;copy.appendChild(k);}
       var h=doc.createElement("h3");h.textContent=c.title;copy.appendChild(h);
+      if(curatedFirstDibs&&c.summary){var description=doc.createElement("p");description.className="ts-cs-card-summary";description.textContent=c.summary;copy.appendChild(description);}
       art.appendChild(media);art.appendChild(copy);
       art.style.cursor="pointer";
       relatedGrid.appendChild(art);
     });
-    if(relatedGrid.children.length&&afterEl)afterEl.hidden=false;
+    if(relatedGrid.children.length&&afterEl){
+      afterEl.hidden=false;
+      // Match the reference sequence: article, related stories, existing demo CTA.
+      if(curatedFirstDibs){var existingCTA=pick("[data-cs-cta]");if(existingCTA&&existingCTA.parentNode===afterEl.parentNode)afterEl.parentNode.insertBefore(afterEl,existingCTA);}
+    }
   }
   // Once the article and related cards have been transferred, collapse the
   // entire original source wrapper, not just its inner content. The outer
