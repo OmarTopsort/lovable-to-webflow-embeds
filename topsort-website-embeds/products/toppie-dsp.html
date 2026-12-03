@@ -42,6 +42,9 @@ body:has(#ts-prd-toppie-dsp) #ts-site-nav > .ts-nv-55{
 body:has(#ts-prd-toppie-dsp) #ts-site-nav [data-ts-navbar][data-scrolled="false"][data-menu-open="false"]{
   background:transparent!important;
 }
+/* The product root itself paints the band above the hero via the shared
+   .ts-core background. Override its paint only; keep inherited theme variables. */
+body:has(#ts-prd-toppie-dsp) #ts-prd-toppie-dsp,
 body:has(#ts-prd-toppie-dsp) #ts-prd-toppie-dsp [data-ts-hero="image"]{
   background-color:var(--ts-corporate-hero-top)!important;
 }
