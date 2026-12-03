@@ -41,6 +41,25 @@
 .ts-home .ts-hm-3n .ts-hm-1d .ts-hm-hero-grid strong{font-size:18px!important}
 }
 @media(prefers-reduced-motion:reduce){.ts-home .ts-hm-3n .ts-hm-1d .ts-hm-hero-grid a,.ts-home .ts-hm-3n .ts-hm-1d .ts-hm-hero-grid .ts-hm-hero-action svg{transition:none!important}}
+
+/* Homepage Opportunity: match the reference paragraph only, preserving the scroll stack. */
+.ts-home .ts-hm-3n #opportunity .ts-hm-2r > p.ts-hm-1i{font-family:'Poppins',system-ui,sans-serif!important;font-weight:400!important;letter-spacing:0!important;font-size:23px!important;line-height:1.45!important;max-width:560px!important;margin:40px auto 0!important}
+@media(max-width:1100px){.ts-home .ts-hm-3n #opportunity .ts-hm-2r > p.ts-hm-1i{font-size:18px!important}}
+@media(max-width:767px){.ts-home .ts-hm-3n #opportunity .ts-hm-2r > p.ts-hm-1i{font-size:16px!important;margin-top:24px!important}}
+/* English homepage only: the shared footer markup, legal links and badge assets stay untouched.
+   The wordmark is readable even when the intersection reveal is delayed or unavailable. */
+html:lang(en):has(#ts-home) #ts-site-footer .ts-ft-logo-box{height:20px!important;width:auto!important;flex:none!important}
+html:lang(en):has(#ts-home) #ts-site-footer .ts-ft-logo-box img{height:20px!important;width:auto!important;max-width:100%!important;object-fit:contain!important}
+html:lang(en):has(#ts-home) #ts-site-footer .ts-ft-welcome{display:block!important;visibility:visible!important;opacity:1!important;font-family:'Poppins',system-ui,sans-serif!important;font-size:24px!important;font-weight:400!important;line-height:1.3!important;color:#6c93b3!important;margin:0!important}
+html:lang(en):has(#ts-home) #ts-site-footer .ts-ft-welcome>span{display:inline-block!important}
+html:lang(en):has(#ts-home) #ts-site-footer .ts-ft-letter{opacity:1!important;visibility:visible!important;transform:none!important;filter:none!important;transition-delay:0s!important}
+html:lang(en):has(#ts-home) #ts-site-footer .ts-ft-grad .ts-ft-letter{color:#529bfb!important;-webkit-text-fill-color:transparent!important;background-clip:text!important;-webkit-background-clip:text!important}
+@media(max-width:767px){html:lang(en):has(#ts-home) #ts-site-footer .ts-ft-welcome{font-size:20px!important;white-space:normal!important}}
+@media(prefers-reduced-motion:no-preference){
+ html:lang(en):has(#ts-home) #ts-site-footer.ts-ft-in .ts-ft-letter{animation:ts-hm-footer-wordmark-enter .5s cubic-bezier(.16,1,.3,1) calc(.15s + var(--i)*18ms) both!important}
+ html:lang(en):has(#ts-home) #ts-site-footer.ts-ft-in .ts-ft-grad .ts-ft-letter{animation:ts-hm-footer-wordmark-enter .5s cubic-bezier(.16,1,.3,1) calc(.15s + var(--i)*18ms) both,ts-ft-footer-gradient-drift 8s linear infinite!important}
+}
+@keyframes ts-hm-footer-wordmark-enter{from{opacity:.65;transform:translateY(3px)}to{opacity:1;transform:none}}
 </style>
 <!-- ════════ END PART 2 of 4 ════════ -->
 
