@@ -1,4 +1,11 @@
 <!-- Active /resources archive: existing index/render/interaction embed (not the separate /resources-new review page). Replace Webflow HTML Embed 977d802c-bc2f-a68b-cf20-b0d98aa157eb with the script below. -->
+<style>
+/* Keep the sticky filter track one scrollable row. Inset the keyboard
+   outline so the overflow clip cannot cut its top, bottom or end edges. */
+.ts-rv [data-rv-track]{min-width:0!important;flex-wrap:nowrap!important;scroll-padding-inline:6px!important}
+.ts-rv [data-rv-track]>:is([data-rv-filter],[data-rv-jump]){flex-shrink:0!important}
+.ts-rv [data-rv-track]>:is([data-rv-filter],[data-rv-jump]):focus-visible{outline:2px solid #529bfb!important;outline-offset:-3px!important}
+</style>
 <script>
 (function () {
 var run = function () {
@@ -234,6 +241,26 @@ var count = one('[data-rv-count]'), forLabel = one('[data-rv-for]'), inLabel = o
 var filters = one('[data-rv-filters]'), track = one('[data-rv-track]'), indicator = one('[data-rv-indicator]'), popular = one('[data-rv-popular]');
 var filterStates = statesOf(filters).button;
 var active = 'All';
+// Reveal the complete focused chip without scrolling the page or selecting a filter.
+if (track) {
+  function revealFilterFocus() {
+    var chip = document.activeElement;
+    if (!chip || chip.parentElement !== track || !chip.matches('[data-rv-filter],[data-rv-jump]') || !chip.matches(':focus-visible')) return;
+    if (track.scrollWidth <= track.clientWidth) return;
+    var row = track.getBoundingClientRect();
+    var rect = chip.getBoundingClientRect();
+    var left = row.left + track.clientLeft, right = left + track.clientWidth;
+    var gutter = 6;
+    var delta = rect.left < left + gutter ? rect.left - left - gutter :
+      rect.right > right - gutter ? rect.right - right + gutter : 0;
+    if (delta) track.scrollTo({left:track.scrollLeft + delta,behavior:'instant'});
+  }
+  track.addEventListener('focusin', function () {
+    revealFilterFocus();
+    requestAnimationFrame(revealFilterFocus);
+  });
+  window.addEventListener('resize', revealFilterFocus);
+}
 function moveIndicator() {
   var button = one('[data-rv-filter="' + active + '"]');
   if (!indicator || !button) return;
