@@ -181,6 +181,10 @@
 /* Quotes keep the original CMS text, inline formatting, and attribution. */
 .ts-cs-prose .ts-cs-inline-quote,.ts-cs-prose q{font-weight:700 !important}
 .ts-cs-prose blockquote .ts-cs-quote-credit,.ts-cs-prose .ts-cs-quote-credit-line{font-size:16px !important;line-height:1.55 !important;font-weight:500 !important;color:hsl(var(--muted-foreground)) !important}
+/* English case-study pull quotes: distinguish the quote without overwhelming body copy. */
+html:lang(en) .ts-cs-prose blockquote,html:lang(en) .ts-cs-prose blockquote p{font-size:clamp(19px,2.2vw,22px) !important;line-height:1.6 !important;font-weight:500 !important}
+html:lang(en) .ts-cs-prose blockquote strong{font-weight:500 !important}
+html:lang(en) .ts-cs-prose blockquote .ts-cs-quote-credit,html:lang(en) .ts-cs-prose .ts-cs-quote-credit-line{font-size:16px !important;line-height:1.55 !important;font-weight:500 !important}
 .ts-cs-prose .ts-cs-quote-credit-line{margin-top:-24px !important;margin-bottom:32px !important}
 .ts-cs-metrics{grid-template-columns:repeat(var(--ts-cs-metric-count,3),minmax(0,1fr)) !important}
 .ts-cs-metrics[data-cs-count="4"]{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
