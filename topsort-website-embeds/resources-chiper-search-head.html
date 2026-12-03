@@ -1,0 +1,20 @@
+<!-- Canonical Resources page head. Exclude only the unavailable Chiper case study before the search inventory is built. -->
+<script id="ts-resources-chiper-search-guard">
+(function () {
+  function omitUnavailableChiper() {
+    document.querySelectorAll('.cms-customers .cms-item .cms-field-link[href]').forEach(function (link) {
+      var url;
+      try { url = new URL(link.getAttribute('href'), location.href); } catch (error) { return; }
+      if (url.origin !== location.origin && url.origin !== 'https://www.topsort.com' && url.origin !== 'https://topsort.com') return;
+      if (url.pathname.replace(/\/$/, '') !== '/casestudy/chiper') return;
+      var item = link.closest('.cms-item');
+      if (item) item.remove();
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', omitUnavailableChiper, { once: true });
+  } else {
+    omitUnavailableChiper();
+  }
+})();
+</script>
