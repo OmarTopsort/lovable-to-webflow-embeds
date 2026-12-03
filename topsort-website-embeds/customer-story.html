@@ -182,7 +182,7 @@
 .ts-cs-prose .ts-cs-inline-quote,.ts-cs-prose q{font-weight:700 !important}
 .ts-cs-prose blockquote .ts-cs-quote-credit,.ts-cs-prose .ts-cs-quote-credit-line{font-size:16px !important;line-height:1.55 !important;font-weight:500 !important;color:hsl(var(--muted-foreground)) !important}
 /* English case-study pull quotes: distinguish the quote without overwhelming body copy. */
-html:lang(en) .ts-cs-prose blockquote,html:lang(en) .ts-cs-prose blockquote p{font-size:clamp(19px,2.2vw,22px) !important;line-height:1.6 !important;font-weight:500 !important}
+html:lang(en) .ts-cs-prose blockquote,html:lang(en) .ts-cs-prose blockquote p{font-size:clamp(18px,1.65vw,20px) !important;line-height:1.65 !important;font-weight:400 !important}
 html:lang(en) .ts-cs-prose blockquote strong{font-weight:500 !important}
 html:lang(en) .ts-cs-prose blockquote .ts-cs-quote-credit,html:lang(en) .ts-cs-prose .ts-cs-quote-credit-line{font-size:16px !important;line-height:1.55 !important;font-weight:500 !important}
 .ts-cs-prose .ts-cs-quote-credit-line{margin-top:-24px !important;margin-bottom:32px !important}
@@ -200,6 +200,17 @@ html:lang(en) .ts-cs-prose blockquote .ts-cs-quote-credit,html:lang(en) .ts-cs-p
 .ts-customer-story .ts-cs-1stdibs-related .ts-cs-card-arrow:focus-visible{outline:2px solid hsl(var(--home-blue))!important;outline-offset:2px!important}
 @media(min-width:641px) and (max-width:1199px){.ts-customer-story .ts-cs-1stdibs-related .ts-cs-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:640px){.ts-customer-story .ts-cs-1stdibs-related .ts-cs-grid{grid-template-columns:minmax(0,1fr)!important}.ts-customer-story .ts-cs-1stdibs-related .ts-cs-card-media img{height:182px!important}}
+
+/* English detail template only. Preserve existing CMS copy and images. */
+html:lang(en) .ts-customer-story .ts-cs-intro h1 + [data-cs-deck]:not([hidden]){margin-top:64px!important}
+html:lang(en) .ts-customer-story [data-cs-metrics][hidden],
+html:lang(en) .ts-customer-story [data-cs-metrics]:empty{display:none!important;margin:0!important;padding:0!important;border:0!important}
+html:lang(en) .ts-customer-story .ts-cs-cta{box-sizing:border-box!important;border:1px solid #d4e5fa!important;border-radius:20px!important;background:#edf4fc!important;padding:32px!important;margin-top:56px!important;margin-bottom:24px!important}
+html:lang(en) .ts-customer-story .ts-cs-cta a{background:#3751F6!important;color:white!important;min-height:48px!important;text-align:center!important;white-space:normal!important}
+html:lang(en) .ts-customer-story .ts-cs-cta a:is(:hover,:focus-visible){background:#293ecc!important}
+html:lang(en) .ts-customer-story .ts-cs-cta a:focus-visible{outline:2px solid #3751F6!important;outline-offset:4px!important}
+@media(max-width:1023px){html:lang(en) .ts-customer-story .ts-cs-intro h1 + [data-cs-deck]:not([hidden]){margin-top:48px!important}}
+@media(max-width:640px){html:lang(en) .ts-customer-story .ts-cs-intro h1 + [data-cs-deck]:not([hidden]){margin-top:36px!important}html:lang(en) .ts-customer-story .ts-cs-cta{padding:24px 20px!important;gap:20px!important}html:lang(en) .ts-customer-story .ts-cs-cta a{width:100%!important}}
 </style>
 <!-- ════════ END PART 1 of 3 ════════ -->
 
@@ -346,6 +357,7 @@ function __tsCustomerStoryInit(){
     if(!metric){
       doc.querySelectorAll("h3.stat-number").forEach(function(sn){
         if(sn.closest(".w-embed, #ts-customer-story"))return;
+        if(/^en(?:-|$)/i.test(doc.documentElement.lang||"en")&&sn.closest(".w-dyn-bind-empty,.w-condition-invisible"))return;
         var cap=sn.nextElementSibling;
         pairs.push({value:(sn.textContent||"").trim(),label:cap?(cap.textContent||"").trim():""});
       });
@@ -354,7 +366,20 @@ function __tsCustomerStoryInit(){
     var ls=metricLabel?metricLabel.split(/\s*[|;]\s*|\s{2,}/):[];
     if(metric&&!ms.length)ms=[metric];
     for(var i=0;i<ms.length;i++){pairs.push({value:ms[i],label:ls[i]||""});}
-    pairs=pairs.filter(function(p){return (p.value||"").trim()!=="";}).slice(0,4);
+    var englishMetrics=/^en(?:-|$)/i.test(doc.documentElement.lang||"en");
+    pairs=pairs.filter(function(p){
+      var value=(p.value||"").trim();
+      if(!value)return false;
+      if(!englishMetrics)return true;
+      // Empty dynamic bindings or template placeholders are never metrics.
+      return !/\{\{|^this is some text inside of a div block\.?$|^[-–—]+$|^n\/?a$|^null$|^undefined$/i.test(value);
+    }).slice(0,4);
+    if(englishMetrics){
+      metricsEl.hidden=true;
+      metricsEl.replaceChildren();
+      metricsEl.removeAttribute("data-cs-count");
+      metricsEl.style.removeProperty("--ts-cs-metric-count");
+    }
     if(pairs.length){
       pairs.forEach(function(p){
         var cell=doc.createElement("div");cell.className="ts-cs-metric";
@@ -365,7 +390,7 @@ function __tsCustomerStoryInit(){
       metricsEl.setAttribute("data-cs-count",String(pairs.length));
       metricsEl.style.setProperty("--ts-cs-metric-count",String(pairs.length));
       metricsEl.hidden=false;
-    }
+    }else if(englishMetrics){metricsEl.hidden=true;metricsEl.setAttribute("data-cs-count","0");}
   }
 
   // ---- body prose + auto TOC ----
