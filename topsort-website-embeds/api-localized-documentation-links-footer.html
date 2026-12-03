@@ -1,0 +1,34 @@
+<!-- API landing: keep both responsive cards pointed to current localized documentation. -->
+<script>
+(function () {
+  function updateDocumentationLinks() {
+    if (document.documentElement.getAttribute('data-wf-page') !== '65fdf319a8be02b9051a4375') return;
+    var route = window.location.pathname.match(/^\/(?:(es|pt)\/)?api\/?$/);
+    if (!route) return;
+    var locale = route[1] || 'en';
+    var replacement = {
+      '/api-reference/audience-api/[beta]-get-audiences': 'segments-api',
+      '/api-reference/billing-api/get-marketplace-credit-limit': 'billing'
+    };
+    var byPath = Object.create(null);
+    document.querySelectorAll('a[href^="https://api.docs.topsort.com/api-reference/"]').forEach(function (link) {
+      var old = new URL(link.href);
+      if (old.origin !== 'https://api.docs.topsort.com' || old.search || old.hash) return;
+      var path = old.pathname.replace(/%5b/ig, '[').replace(/%5d/ig, ']');
+      if (!Object.prototype.hasOwnProperty.call(replacement, path)) return;
+      (byPath[path] = byPath[path] || []).push(link);
+    });
+    Object.keys(replacement).forEach(function (path) {
+      var cards = byPath[path] || [];
+      if (cards.length !== 2) return;
+      var destination = 'https://docs.topsort.com/' + locale + '/ad-server/additional-apis/' + replacement[path];
+      cards.forEach(function (link) { link.setAttribute('href', destination); });
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', updateDocumentationLinks, { once: true });
+  } else {
+    updateDocumentationLinks();
+  }
+})();
+</script>
