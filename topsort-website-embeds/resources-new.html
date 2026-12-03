@@ -19,6 +19,18 @@
 .ts-resources-home #resource-search [data-discovery-search]{min-width:0!important;max-width:100%!important}
 .ts-resources-home #resource-search [data-discovery-search]>:is(input,select){min-width:0!important;max-width:100%!important}
 .ts-resources-home #resource-search [data-discovery-search]>:is(input,select):focus-visible{outline:2px solid #529bfb!important;outline-offset:-3px!important;border-radius:6px!important}
+
+/* More customer stories: no empty fourth slot when exactly three approved cards are present.
+   Keep the existing card treatment and 24px gap, and leave the buyer-guide grid alone. */
+@media(min-width:1200px){
+ #ts-resources-home #customer-stories .ts-rh-u:has(> article:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+@media(min-width:640px) and (max-width:1199px){
+ #ts-resources-home #customer-stories .ts-rh-u:has(> article:nth-child(3):last-child){grid-template-columns:repeat(4,minmax(0,1fr))!important}
+ #ts-resources-home #customer-stories .ts-rh-u:has(> article:nth-child(3):last-child)>article{grid-column:span 2!important;min-width:0!important}
+ #ts-resources-home #customer-stories .ts-rh-u:has(> article:nth-child(3):last-child)>article:last-child{grid-column:2 / span 2!important}
+}
+@media(max-width:639px){#ts-resources-home #customer-stories .ts-rh-u:has(> article:nth-child(3):last-child){grid-template-columns:minmax(0,1fr)!important}}
 </style>
 <!-- END PART 2 -->
 
