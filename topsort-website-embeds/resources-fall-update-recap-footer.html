@@ -5,11 +5,20 @@
     var card = document.querySelector('#ts-rv-events a[href="https://www.topsort.com/fall-update-2026"], #ts-rv-events a[href="/fall-update-2026"]');
     if (!card) return;
     var labels = Array.from(card.querySelectorAll('span'));
-    var status = labels.find(function (node) { return node.childElementCount === 0 && node.textContent.trim() === 'UPCOMING EVENT'; });
-    var cta = labels.find(function (node) { return node.childElementCount === 0 && node.textContent.trim() === 'Pre-register for the event'; });
+    function textOf(value) {
+      for (var i = 0; i < labels.length; i++) {
+        var node = Array.from(labels[i].childNodes).find(function (child) {
+          return child.nodeType === 3 && child.nodeValue.trim().toLowerCase() === value;
+        });
+        if (node) return node;
+      }
+      return null;
+    }
+    var status = textOf('upcoming event');
+    var cta = textOf('pre-register for the event');
     if (!status || !cta) return;
-    status.textContent = 'EVENT RECAP';
-    cta.textContent = 'Read the event recap';
+    status.nodeValue = 'Event recap';
+    cta.nodeValue = 'Read the event recap ';
     card.href = 'https://www.topsort.com/newsroom/topsort-fall-update-2026-recap';
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pointFallUpdateToRecap, { once: true });
