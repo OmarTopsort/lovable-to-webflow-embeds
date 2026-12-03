@@ -14,6 +14,7 @@ import os
 from playwright.sync_api import sync_playwright, expect
 
 source = (Path(__file__).resolve().parent.parent / 'resources-new.html').read_text()
+polish = re.search(r'<style id="ts-rn-library-polish">([\s\S]*?)</style>', source)[1]
 module = re.search(r'<script id="ts-rn-inventory">([\s\S]*?)</script>', source)[1]
 start = source.index('var cms = (function () {')
 curator = source[start:source.index('  // Keep the static templates', start)]
@@ -75,7 +76,7 @@ def markup(url, missing=False):
             nxt[param] = str(page+1)
             content += '<div class="w-pagination-wrapper"><a class="w-pagination-next" href="?'+escape(urlencode(nxt),quote=True)+'">Next</a></div>'
         wrappers.append(f'<div class="w-dyn-list hide" data-rn-feed="{name}">{content}</div>')
-    return '''<!doctype html><html><head><style>.hide{display:none}.ts-rh-2g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.ts-rh-2g article{border:1px solid #aaa;padding:12px}.ts-rh-2f{grid-column:span 2}[hidden]{display:none!important}</style></head><body>'''+''.join(wrappers)+'''<div id="ts-resources-home"><section id="library"><form data-discovery-search><input aria-label="Search resources" type="search"><select aria-label="Filter by resource type"><option value="All">All resource types</option><option>Customer story</option><option>Buyer guide</option></select><select aria-label="Filter by industry" data-discovery-industry-select><option value="All">All industries</option></select><button type="reset">Reset fixture</button></form><div class="ts-rh-2g"><article class="ts-rh-2f"><div class="ts-rh-p"><p class="ts-rh-20">Template</p><h3>Static template</h3></div><span><a href="/old-template">Open</a></span></article><article><div class="ts-rh-p"><p class="ts-rh-20">Template</p><h3>Static template</h3></div><span><a href="/old-template">Open</a></span></article></div></section></div></body></html>'''
+    return '''<!doctype html><html><head><style>.hide{display:none}.ts-rh-2g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.ts-rh-2g article{border:1px solid #aaa;padding:12px}.ts-rh-2f{grid-column:span 2}.ts-rh-41{filter:blur(6px)!important}.ts-rh-41.ts-rh-42{filter:none!important}input:focus{outline:2px solid blue!important}[hidden]{display:none!important}</style></head><body>'''+''.join(wrappers)+'''<div id="ts-resources-home"><section id="library"><div id="resource-search"><form data-discovery-search><input aria-label="Search resources" type="search"><select aria-label="Filter by resource type"><option value="All">All resource types</option><option>Customer story</option><option>Buyer guide</option></select><select aria-label="Filter by industry" data-discovery-industry-select><option value="All">All industries</option></select><button type="reset">Reset fixture</button></form></div><div class="ts-rh-2g"><article class="ts-rh-2f"><div class="ts-rh-p"><p class="ts-rh-20 ts-rh-41" style="--rv-delay:220ms">Template</p><h3 class="ts-rh-41" style="--rv-delay:110ms">Static template</h3></div><span><a href="/old-template">Open</a></span></article><article><div class="ts-rh-p"><p class="ts-rh-20 ts-rh-41" style="--rv-delay:220ms">Template</p><h3 class="ts-rh-41" style="--rv-delay:110ms">Static template</h3></div><span><a href="/old-template">Open</a></span></article></div></section></div></body></html>'''
 
 checks = []
 def checked(name):
@@ -96,6 +97,7 @@ with sync_playwright() as p:
     def initialize(url=FIXTURE+'/resources-new#library'):
         # Entirely in-memory browser pages; fetch is replaced with the fixture response.
         page.set_content(markup(url,failure['missing']))
+        page.add_style_tag(content=polish)
         page.add_script_tag(content=module+'\nvar inventoryAPI=window.__tsResourceInventory;\n'+curator)
         urls = {}
         for name, records in feeds.items():
@@ -106,7 +108,7 @@ with sync_playwright() as p:
         clean = url.split('#')[0]
         urls[clean] = markup(clean,failure['missing'])
         page.evaluate("""pages=>{window.fixtureRequests=[];window.fetch=async url=>{const key=String(url);fixtureRequests.push(key);if(!(key in pages))throw Error('Unexpected fixture fetch '+key);return {ok:true,status:200,url:key,text:async()=>pages[key]};};}""",urls)
-        stats = page.evaluate("""async ([snapshot,url])=>{const live=await inventoryAPI.fetchAll(document,url);const records=inventoryAPI.merge(live,snapshot);const data=cms.curated(records);window.fixtureData=data;const root=document.getElementById('ts-resources-home');const classes={'library-grid':'ts-rh-2g','library-card-wide':'ts-rh-2f','home-kicker':'ts-rh-20','discovery-copy':'ts-rh-p'};cms.render(root,name=>classes[name]||name,data);return {raw:live.length,eligible:data.library.length};}""",[snapshot,url])
+        stats = page.evaluate("""async ([snapshot,url])=>{const live=await inventoryAPI.fetchAll(document,url);const records=inventoryAPI.merge(live,snapshot);const data=cms.curated(records);window.fixtureData=data;const root=document.getElementById('ts-resources-home');const classes={'library-grid':'ts-rh-2g','library-card-wide':'ts-rh-2f','home-kicker':'ts-rh-20','discovery-copy':'ts-rh-p','rv':'ts-rh-41','rv-in':'ts-rh-42'};cms.render(root,name=>classes[name]||name,data);return {raw:live.length,eligible:data.library.length};}""",[snapshot,url])
         requested.extend(page.evaluate('fixtureRequests'))
         return stats
 
@@ -119,7 +121,17 @@ with sync_playwright() as p:
     type_filter = page.get_by_label('Filter by resource type')
     industry = page.get_by_label('Filter by industry')
     more = page.get_by_role('button',name='Load more resources')
-    expect(cards).to_have_count(8); more.click(); expect(cards).to_have_count(16)
+    expect(cards).to_have_count(8)
+    search.click()
+    assert search.evaluate("(el)=>getComputedStyle(el).outlineStyle") == "none"
+    assert search.evaluate("(el)=>getComputedStyle(el).boxShadow") == "none"
+    assert search.evaluate("(el)=>getComputedStyle(el.closest('form')).boxShadow") == "none"
+    assert cards.evaluate_all("(els)=>els.every(el=>!el.classList.contains('ts-rh-2f')&&[el,...el.querySelectorAll('p,h3')].every(n=>!n.classList.contains('ts-rh-41')&&getComputedStyle(n).filter==='none'))")
+    assert len(set(cards.evaluate_all("(els)=>els.map(el=>Math.round(el.getBoundingClientRect().top))"))) == 2
+    checked('Search has no blue focus ring; eight sharp cards fill exactly two four-column desktop rows')
+    more.click(); expect(cards).to_have_count(16)
+    assert len(set(cards.evaluate_all("(els)=>els.map(el=>Math.round(el.getBoundingClientRect().top))"))) == 4
+    assert cards.evaluate_all("(els)=>els.every(el=>[el,...el.querySelectorAll('p,h3')].every(n=>getComputedStyle(n).filter==='none'))")
     checked('Browse and Load more append eight cards, not the entire inventory')
     search.fill('Just Eat Takeaways'); expect(cards).to_have_count(1); expect(cards.locator('h3')).to_have_text(JET_TITLE)
     search.fill('Just Eat Takeaway'); expect(cards).to_have_count(1); expect(cards.locator('h3')).to_have_text(JET_TITLE)

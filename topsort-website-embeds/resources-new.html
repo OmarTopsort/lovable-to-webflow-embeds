@@ -14,11 +14,10 @@
 .ts-resources-home .ts-rh-3w main .ts-rh-n .ts-rh-p p:not(.ts-rh-20){font-size:13px !important;line-height:1.55 !important;color:hsl(var(--muted-foreground)) !important;margin-top:8px !important}
 .ts-resources-home .ts-rh-3w main .ts-rh-n .ts-rh-p p:not(.ts-rh-20):not([style*="none"]){display:-webkit-box !important;-webkit-box-orient:vertical !important;-webkit-line-clamp:3 !important;overflow:hidden !important}
 
-/* Review page uses a search field and native dropdowns, not the legacy chip rail.
-   Keep visible controls and their individual keyboard focus outlines within the form. */
+/* Review page uses a search field and native dropdowns, not the legacy chip rail. */
 .ts-resources-home #resource-search [data-discovery-search]{min-width:0!important;max-width:100%!important}
 .ts-resources-home #resource-search [data-discovery-search]>:is(input,select){min-width:0!important;max-width:100%!important}
-.ts-resources-home #resource-search [data-discovery-search]>:is(input,select):focus-visible{outline:2px solid #529bfb!important;outline-offset:-3px!important;border-radius:6px!important}
+.ts-resources-home #resource-search [data-discovery-search]>select:focus-visible{outline:2px solid #529bfb!important;outline-offset:-3px!important;border-radius:6px!important}
 
 /* More customer stories: no empty fourth slot when exactly three approved cards are present.
    Keep the existing card treatment and 24px gap, and leave the buyer-guide grid alone. */
@@ -33,6 +32,15 @@
 @media(max-width:639px){#ts-resources-home #customer-stories .ts-rh-u:has(> article:nth-child(3):last-child){grid-template-columns:minmax(0,1fr)!important}}
 </style>
 <style id="ts-rn-inventory-state">#ts-resources-home:not([data-resource-inventory-ready]) :is(.ts-rh-s,#customer-stories .ts-rh-u,#buyer-guides .ts-rh-u,#library .ts-rh-2g){display:none!important}#ts-resources-home [data-resource-status]{margin:24px 0!important;text-align:center!important}</style>
+<style id="ts-rn-library-polish">
+/* Keep the search shell neutral in every focus state; dropdown indicators are unchanged. */
+#ts-resources-home #resource-search [data-discovery-search],
+#ts-resources-home #resource-search [data-discovery-search]:focus-within{border-color:hsl(var(--border,214 22% 88%))!important;box-shadow:none!important}
+#ts-resources-home #resource-search [data-discovery-search] > input[type="search"],
+#ts-resources-home #resource-search [data-discovery-search] > input[type="search"]:is(:focus,:focus-visible){outline:none!important;box-shadow:none!important;border:0!important;background:transparent!important}
+/* Dynamic library cards are rendered already visible, never with a cloned entrance blur. */
+#ts-resources-home #library .ts-rh-2g :is(article,h3,p){filter:none!important;opacity:1!important;transform:none!important}
+</style>
 <!-- END PART 2 -->
 
 <!-- PART 3 of 10 -->
@@ -625,10 +633,9 @@ window.__tsResourceInventory = (function resourceInventory() {
     const input=form.querySelector('input[type="search"]'),selects=form.querySelectorAll("select");
     const wideClass=classOf("library-card-wide");
     const original=Array.from(grid.children);
-    const wide=(original.find(c=>c.classList.contains(wideClass))||original[0]);
-    const normal=(original.find(c=>!c.classList.contains(wideClass))||wide);
+    const normal=original.find(c=>!c.classList.contains(wideClass));
     if(!normal)throw Error("Missing resource card template");
-    const templates={wide:wide.cloneNode(true),normal:normal.cloneNode(true)};
+    const template=normal.cloneNode(true);
     const empty=doc.createElement("p");
     empty.setAttribute("data-discovery-empty","");empty.setAttribute("role","status");
     empty.textContent="No resources match these filters. Try another search or industry.";
@@ -638,11 +645,16 @@ window.__tsResourceInventory = (function resourceInventory() {
     const button=doc.createElement("button");button.type="button";button.className=buttonClass;button.textContent="Load more resources";
     more.append(button);empty.after(more);
     const model=controller(entries);
-    function makeCard(entry,index,isWide){
-      const card=templates[isWide?"wide":"normal"].cloneNode(true);
-      card.classList.remove(classOf("rv"),classOf("rv-in"));card.classList.toggle(wideClass,isWide);
-      if(isWide)card.setAttribute("data-discovery-wide","");else card.removeAttribute("data-discovery-wide");
-      card.style.removeProperty("display");card.style.removeProperty("--rv-delay");
+    function makeCard(entry,index){
+      const card=template.cloneNode(true);
+      card.classList.remove(wideClass);
+      card.removeAttribute("data-discovery-wide");
+      const reveal=classOf("rv"),revealed=classOf("rv-in");
+      [card,...card.querySelectorAll("."+reveal+",."+revealed)].forEach(el=>{
+        el.classList.remove(reveal,revealed);
+        el.style.removeProperty("--rv-delay");
+      });
+      card.style.removeProperty("display");
       card.hidden=false;
       fillCard(card,entry,(entry.kind==="story"?"Customer story":entry.label)+(entry.industry?" · "+entry.industry:""));
       card.setAttribute("data-library-index",String(index));
@@ -653,7 +665,7 @@ window.__tsResourceInventory = (function resourceInventory() {
       const count=append?grid.children.length:0;
       if(!append)grid.replaceChildren();
       const fragment=doc.createDocumentFragment();
-      state.entries.slice(count).forEach((entry,i)=>fragment.append(makeCard(entry,count+i,!state.filtering&&count+i===0)));
+      state.entries.slice(count).forEach((entry,i)=>fragment.append(makeCard(entry,count+i)));
       grid.append(fragment);empty.hidden=state.total>0;more.style.display=state.hasMore?"flex":"none";
       return state;
     }
@@ -701,7 +713,7 @@ window.__tsResourceInventory = (function resourceInventory() {
   var revealSel = ".hero-products li, .hero-signals li, main section h2, main section h3, main section .home-body, main section .home-kicker, main section p, .home-trust h2, .home-trust .home-body, main section li, main section article, .outcome-card, .insight-card, .industry-card, .story-card, .home-footer";
   var mapped = revealSel.split(',').map(function(part){return part.trim().split(/\s+/).map(function(token){return token.charAt(0)==='.' ? '.'+{"-left-12":"ts-rh-0","-ml-4":"ts-rh-1","-right-12":"ts-rh-2","-translate-y-1/2":"ts-rh-3","[&>span]:line-clamp-1":"ts-rh-4","[&_svg]:pointer-events-none":"ts-rh-5","[&_svg]:shrink-0":"ts-rh-6","[&_svg]:size-4":"ts-rh-7","absolute":"ts-rh-8","basis-full":"ts-rh-9","bg-background":"ts-rh-a","bg-cta":"ts-rh-b","bg-primary":"ts-rh-c","bg-secondary":"ts-rh-d","border":"ts-rh-e","border-input":"ts-rh-f","closing-arcs":"ts-rh-g","desktop-break":"ts-rh-h","disabled:cursor-not-allowed":"ts-rh-i","disabled:opacity-50":"ts-rh-j","disabled:pointer-events-none":"ts-rh-k","discovery-arrow":"ts-rh-l","discovery-brand-first":"ts-rh-m","discovery-card":"ts-rh-n","discovery-compact":"ts-rh-o","discovery-copy":"ts-rh-p","discovery-feature-grid":"ts-rh-q","discovery-feature-section":"ts-rh-r","discovery-featured":"ts-rh-s","discovery-filter":"ts-rh-t","discovery-four-grid":"ts-rh-u","discovery-library-search":"ts-rh-v","discovery-search":"ts-rh-w","discovery-section":"ts-rh-x","discovery-story-photo":"ts-rh-y","enterprise-home":"ts-rh-z","flex":"ts-rh-10","focus-visible:outline-none":"ts-rh-11","focus-visible:ring-2":"ts-rh-12","focus-visible:ring-offset-2":"ts-rh-13","focus-visible:ring-ring":"ts-rh-14","focus:outline-none":"ts-rh-15","focus:ring-2":"ts-rh-16","focus:ring-offset-2":"ts-rh-17","focus:ring-ring":"ts-rh-18","font-medium":"ts-rh-19","font-semibold":"ts-rh-1a","footer-divider":"ts-rh-1b","footer-gradient":"ts-rh-1c","footer-in":"ts-rh-1d","footer-letter":"ts-rh-1e","footer-logo":"ts-rh-1f","gap-2":"ts-rh-1g","greeting-playing":"ts-rh-1h","grow-0":"ts-rh-1i","h-10":"ts-rh-1j","h-11":"ts-rh-1k","h-4":"ts-rh-1l","h-5":"ts-rh-1m","h-8":"ts-rh-1n","hero-copy":"ts-rh-1o","hero-media-ready":"ts-rh-1p","home-actions":"ts-rh-1q","home-body":"ts-rh-1r","home-container":"ts-rh-1s","home-dark":"ts-rh-1t","home-final":"ts-rh-1u","home-footer":"ts-rh-1v","home-gradient":"ts-rh-1w","home-h1":"ts-rh-1x","home-h2":"ts-rh-1y","home-hero":"ts-rh-1z","home-kicker":"ts-rh-20","home-opening":"ts-rh-21","home-section":"ts-rh-22","hover:bg-accent":"ts-rh-23","hover:bg-cta/90":"ts-rh-24","hover:bg-secondary/80":"ts-rh-25","hover:text-accent-foreground":"ts-rh-26","hover:underline":"ts-rh-27","inline-flex":"ts-rh-28","insight-card":"ts-rh-29","items-center":"ts-rh-2a","justify-between":"ts-rh-2b","justify-center":"ts-rh-2c","leading-none":"ts-rh-2d","library-card":"ts-rh-2e","library-card-wide":"ts-rh-2f","library-grid":"ts-rh-2g","library-mask":"ts-rh-2h","library-search":"ts-rh-2i","library-section":"ts-rh-2j","library-sentinel":"ts-rh-2k","logo-shimmer":"ts-rh-2l","logo-shimmer-fill":"ts-rh-2m","lucide":"ts-rh-2n","lucide-arrow-left":"ts-rh-2o","lucide-arrow-right":"ts-rh-2p","lucide-chevron-right":"ts-rh-2q","lucide-search":"ts-rh-2r","media-mask":"ts-rh-2s","min-w-0":"ts-rh-2t","mr-2":"ts-rh-2u","no-reveal":"ts-rh-2v","overflow-hidden":"ts-rh-2w","pl-4":"ts-rh-2x","placeholder:text-muted-foreground":"ts-rh-2y","product-background-playing":"ts-rh-2z","product-media-ready":"ts-rh-30","px-1.5":"ts-rh-31","px-3":"ts-rh-32","px-6":"ts-rh-33","py-0.5":"ts-rh-34","py-2":"ts-rh-35","reference-footer":"ts-rh-36","reference-home":"ts-rh-37","relative":"ts-rh-38","research-actions":"ts-rh-39","research-feature":"ts-rh-3a","research-feature-copy":"ts-rh-3b","research-feature-sky":"ts-rh-3c","resource-card-arrow":"ts-rh-3d","resource-frost":"ts-rh-3e","resource-frost-grain":"ts-rh-3f","resource-shortcut-link":"ts-rh-3g","resource-shortcuts":"ts-rh-3h","resources-event-action":"ts-rh-3i","resources-event-card":"ts-rh-3j","resources-event-carousel":"ts-rh-3k","resources-event-control":"ts-rh-3l","resources-event-controls":"ts-rh-3m","resources-event-heading":"ts-rh-3n","resources-event-link":"ts-rh-3o","resources-event-poster":"ts-rh-3p","resources-event-slide":"ts-rh-3q","resources-event-track":"ts-rh-3r","resources-event-window":"ts-rh-3s","resources-events":"ts-rh-3t","resources-hero":"ts-rh-3u","resources-hero-layout":"ts-rh-3v","resources-home":"ts-rh-3w","ring-offset-background":"ts-rh-3x","rounded":"ts-rh-3y","rounded-full":"ts-rh-3z","rounded-md":"ts-rh-40","rv":"ts-rh-41","rv-in":"ts-rh-42","shrink-0":"ts-rh-43","site-button":"ts-rh-44","site-button-icon":"ts-rh-45","site-button-outline":"ts-rh-46","site-button-primary":"ts-rh-47","site-button-secondary":"ts-rh-48","site-button-standard":"ts-rh-49","sr-only":"ts-rh-4a","stack-static":"ts-rh-4b","text-[10px]":"ts-rh-4c","text-cta-foreground":"ts-rh-4d","text-foreground":"ts-rh-4e","text-primary":"ts-rh-4f","text-primary-foreground":"ts-rh-4g","text-secondary-foreground":"ts-rh-4h","text-sm":"ts-rh-4i","top-1/2":"ts-rh-4j","transition-colors":"ts-rh-4k","underline-offset-4":"ts-rh-4l","w-10":"ts-rh-4m","w-4":"ts-rh-4n","w-8":"ts-rh-4o","w-auto":"ts-rh-4p","w-full":"ts-rh-4q","whitespace-nowrap":"ts-rh-4r"}[token.slice(1)] : token;}).join(' ');}).join(',');
   if (!reduced.matches && 'IntersectionObserver' in window) {
-    var skip = [".ts-rh-1o",".ts-rh-2v"].join(',');
+    var skip = [".ts-rh-1o",".ts-rh-2v","#library .ts-rh-2g"].join(',');
     var els = all(mapped).filter(function(el){return !el.closest(skip) && !el.classList.contains(rvIn);});
     els.forEach(function(el){
       var sib = Array.from(el.parentElement ? el.parentElement.children : []).filter(function(c){return els.indexOf(c)>=0;});
