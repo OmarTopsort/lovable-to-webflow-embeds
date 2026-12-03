@@ -32,6 +32,7 @@
 }
 @media(max-width:639px){#ts-resources-home #customer-stories .ts-rh-u:has(> article:nth-child(3):last-child){grid-template-columns:minmax(0,1fr)!important}}
 </style>
+<style id="ts-rn-inventory-state">#ts-resources-home:not([data-resource-inventory-ready]) :is(.ts-rh-s,#customer-stories .ts-rh-u,#buyer-guides .ts-rh-u,#library .ts-rh-2g){display:none!important}#ts-resources-home [data-resource-status]{margin:24px 0!important;text-align:center!important}</style>
 <!-- END PART 2 -->
 
 <!-- PART 3 of 10 -->
@@ -472,6 +473,198 @@ body > .ts-rn-select-menu[hidden]{display:none!important}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
 </script>
+<script id="ts-rn-inventory">
+window.__tsResourceInventory = (function resourceInventory() {
+  const FEEDS=[
+    {id:"customers",selector:"cms-customers",category:"Customers"},
+    {id:"opinions",selector:"cms-opinions",category:"Opinion"},
+    {id:"updates",selector:"cms-updates",category:"Product Updates"},
+    {id:"press",selector:"cms-press",category:"Press Room"},
+    {id:"research",selector:"cms-research",category:"Research"},
+    {id:"experts",selector:"cms-experts",category:"Expert Insights"}
+  ];
+  // Existing explicit editorial holds, not a whitelist. JET was separately approved and published.
+  const HOLDS=new Set(["/casestudy/chiper","/casestudy/coles-360-topsort-retail-media","/casestudy/avolta-travel-retail-commerce-media","/casestudy/how-obi-improved-retail-media-performance-with-topsort"]);
+  const PAGE_SIZE=8;
+  function key(value) {
+    const href=String(value||"").trim();
+    const internalPath=p=>(p||"/").replace(/\/+$/,"")||"/";
+    if(/^\/(?!\/)/.test(href))return internalPath(href.split(/[?#]/)[0]);
+    const m=href.match(/^https?:\/\/([^/?#]+)([^?#]*)(\?[^#]*)?(#.*)?$/i);
+    if(!m||m[1].includes("@"))return "";
+    const host=m[1].toLowerCase();
+    if(["www.topsort.com","topsort.com","topsort.webflow.io"].includes(host))return internalPath(m[2]);
+    // Do not merge different external resources (e.g. two YouTube video IDs).
+    const query=(m[3]||"").slice(1).split("&").filter(x=>x&&!/^(utm_[^=]*|gclid|fbclid|msclkid)=/i.test(x)).sort().join("&");
+    return "external:"+host+internalPath(m[2])+(query?"?"+query:"");
+  }
+  function held(k){return HOLDS.has(String(k).toLowerCase());}
+  function present(v){return v!==undefined&&v!==null&&v!==""&&(!Array.isArray(v)||v.length>0);}
+  function field(node,name,image=false) {
+    const n=node.querySelector((image?"img":"")+".cms-field-"+name);
+    return n&&!n.closest(".w-condition-invisible,.w-dyn-bind-empty")?(image?n.getAttribute("src")||"":n.textContent.trim()):"";
+  }
+  function readPage(doc,feed) {
+    const list=doc.querySelector("."+feed.selector);
+    const wrapper=doc.querySelector('[data-rn-feed="'+feed.id+'"]')||(list&&list.closest(".w-dyn-list"));
+    if(!wrapper)throw Error("Missing resource collection: "+feed.id);
+    if(!list&&!wrapper.querySelector(".w-dyn-empty"))throw Error("Missing collection rows: "+feed.id);
+    const rows=list?Array.from(list.children).filter(n=>n.matches(".w-dyn-item,[role=listitem],.cms-item")):[];
+    const records=rows.map(el=>{
+      const links=Array.from(el.querySelectorAll(".cms-field-link"));
+      const link=links.find(n=>!n.closest(".w-condition-invisible,.w-dyn-bind-empty")&&key(n.getAttribute("href")||n.textContent.trim()));
+      const companyNews=Array.from(el.querySelectorAll(".cms-field-company-news")).some(n=>!n.closest(".w-condition-invisible,.w-dyn-bind-empty"));
+      const tags=Array.from(el.querySelectorAll(".cms-field-tag")).filter(n=>!n.closest(".w-condition-invisible,.w-dyn-bind-empty")).map(n=>n.textContent.trim().replace(/\s*\*$/,"")).filter(Boolean);
+      const rawTag=field(el,"card-tag");
+      let category=companyNews?"News":feed.category;
+      if(category==="Opinion"&&[rawTag,...tags].some(t=>["product updates","new feature","product deep dive","integration"].includes(t.toLowerCase())))category="Product Updates";
+      return {category,companyNews,title:field(el,"title"),summary:field(el,"summary"),date:field(el,"date"),tags,tag:rawTag.replace(/\s*\*$/,"")||tags[0]||(companyNews?"Company News":category),company:field(el,"company"),industry:field(el,"industry"),region:field(el,"region"),metric:field(el,"metric"),metricLabel:field(el,"metric-label"),image:field(el,"thumbnail",true)||field(el,"outlet",true),hero:field(el,"hero",true),logo:field(el,"logo",true),href:link?(link.getAttribute("href")||link.textContent.trim()):"",featured:rawTag.endsWith("*")};
+    }).filter(r=>r.title&&key(r.href));
+    const next=wrapper.querySelector("a.w-pagination-next[href]");
+    return {records,next:next&&!next.closest(".w-condition-invisible,.w-dyn-bind-empty")?next.getAttribute("href"):""};
+  }
+  // Follow each list's own generated pagination link, never guess Webflow page parameter IDs.
+  async function walkFeed(initial,feed,read,fetchPage,resolveNext) {
+    let page=initial,records=[],visited=new Set();
+    while(page) {
+      if(visited.has(page.url))throw Error("Repeated resource pagination URL: "+feed.id);
+      visited.add(page.url);
+      const result=read(page.document,feed);
+      records.push(...result.records);
+      if(!result.next)break;
+      page=await fetchPage(resolveNext(result.next,page.url));
+    }
+    return records;
+  }
+  async function fetchAll(doc,locationHref) {
+    const current=new URL(locationHref);
+    current.hash="";
+    const origin=current.origin,path=current.pathname.replace(/\/+$/,"")||"/";
+    const pages=new Map();
+    function resolveNext(href,from) {
+      const url=new URL(href,from);
+      url.hash="";
+      if(url.origin!==origin||(url.pathname.replace(/\/+$/,"")||"/")!==path)throw Error("Unexpected resource pagination destination");
+      return url.href;
+    }
+    function fetchPage(url) {
+      if(!pages.has(url))pages.set(url,(async()=>{
+        const controller=new AbortController();
+        const timer=setTimeout(()=>controller.abort(),15000);
+        try {
+          const response=await fetch(url,{credentials:"same-origin",signal:controller.signal,cache:"no-store"});
+          if(!response.ok)throw Error("Resource page HTTP "+response.status);
+          const redirected=resolveNext(response.url||url,url);
+          if(redirected!==url)throw Error("Unexpected resource pagination redirect");
+          const html=await response.text();
+          const page=new DOMParser().parseFromString(html,"text/html");
+          if(!page.getElementById("ts-resources-home"))throw Error("Unexpected resource page markup");
+          return {document:page,url};
+        }finally{clearTimeout(timer);}
+      })());
+      return pages.get(url);
+    }
+    // A visitor landing on a native pagination URL still needs the whole catalog.
+    const first=new URL(current.href);
+    for(const param of Array.from(first.searchParams.keys()))if(/_page$/i.test(param))first.searchParams.delete(param);
+    const initial=first.href===current.href?{document:doc,url:current.href}:await fetchPage(first.href);
+    const groups=await Promise.all(FEEDS.map(feed=>walkFeed(initial,feed,readPage,fetchPage,resolveNext)));
+    return groups.flat();
+  }
+  function merge(live,snapshot,artwork={},descriptions={}) {
+    const published=new Map(),metadata=new Map();
+    for(const r of live) {
+      const k=key(r.href);
+      if(!k||held(k)||!r.title||r.isDraft===true||r.isArchived===true||r.lastPublished===null)continue;
+      const existing=published.get(k);
+      if(!existing){published.set(k,{...r});continue;}
+      for(const [field,value] of Object.entries(r))if(!present(existing[field])&&present(value))existing[field]=value;
+      existing.tags=Array.from(new Set([...(existing.tags||[]),...(r.tags||[])]));
+    }
+    for(const r of snapshot) {
+      const k=key(r.href);
+      if(k&&published.has(k))metadata.set(k,r);
+    }
+    // Preserve the reviewed ordering and artwork for matching live records; newly published records append automatically.
+    const order=Array.from(new Set([...metadata.keys(),...published.keys()]));
+    return order.map(k=>{
+      const raw=published.get(k),r={...(metadata.get(k)||{})};
+      for(const [field,value] of Object.entries(raw)) {
+        if(!present(value))continue;
+        if(!present(r[field])||["title","summary","date","image","hero","logo","metric","metricLabel","href"].includes(field))r[field]=value;
+      }
+      r.href=raw.href; // Metadata can never substitute or redirect the live CMS link.
+      if(raw.tags?.length)r.tags=Array.from(new Set([...(r.tags||[]),...raw.tags]));
+      if(artwork[k]){if(artwork[k].thumbnail)r.thumbnail=artwork[k].thumbnail;if(artwork[k].hero)r.hero=artwork[k].hero;}
+      if(!r.summary&&descriptions[k])r.summary=descriptions[k];
+      return r;
+    });
+  }
+  const normalize=value=>String(value||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+  function filterEntries(entries,filters) {
+    const terms=normalize(filters.query).split(" ").filter(Boolean);
+    return entries.filter(entry=>{
+      const type=entry.kind==="story"?"Customer story":"Buyer guide";
+      const haystack=normalize([entry.title,entry.brand,entry.description,entry.industry,entry.label,entry.searchText,entry.href].join(" "));
+      return (filters.type==="All"||type===filters.type)&&(filters.industry==="All"||entry.industry===filters.industry)&&terms.every(term=>haystack.includes(term));
+    });
+  }
+  function controller(entries) {
+    let filters={query:"",type:"All",industry:"All"},limit=PAGE_SIZE;
+    function state(){const matched=filterEntries(entries,filters);return {entries:matched.slice(0,limit),total:matched.length,hasMore:matched.length>limit,filtering:!!normalize(filters.query)||filters.type!=="All"||filters.industry!=="All"};}
+    function set(next){const value={query:next.query||"",type:next.type||"All",industry:next.industry||"All"};if(JSON.stringify(value)!==JSON.stringify(filters))limit=PAGE_SIZE;filters=value;return state();}
+    return {state,set,grow(){limit+=PAGE_SIZE;return state();},reset(){filters={query:"",type:"All",industry:"All"};limit=PAGE_SIZE;return state();}};
+  }
+  function mountLibrary(root,grid,entries,classOf,fillCard,buttonClass) {
+    const doc=root.ownerDocument;
+    const form=root.querySelector("[data-discovery-search]");
+    if(!form)throw Error("Missing library search form");
+    const input=form.querySelector('input[type="search"]'),selects=form.querySelectorAll("select");
+    const wideClass=classOf("library-card-wide");
+    const original=Array.from(grid.children);
+    const wide=(original.find(c=>c.classList.contains(wideClass))||original[0]);
+    const normal=(original.find(c=>!c.classList.contains(wideClass))||wide);
+    if(!normal)throw Error("Missing resource card template");
+    const templates={wide:wide.cloneNode(true),normal:normal.cloneNode(true)};
+    const empty=doc.createElement("p");
+    empty.setAttribute("data-discovery-empty","");empty.setAttribute("role","status");
+    empty.textContent="No resources match these filters. Try another search or industry.";
+    grid.after(empty);
+    const more=doc.createElement("div");more.setAttribute("data-library-more","");
+    more.style.cssText="display:flex;justify-content:center;margin-top:32px";
+    const button=doc.createElement("button");button.type="button";button.className=buttonClass;button.textContent="Load more resources";
+    more.append(button);empty.after(more);
+    const model=controller(entries);
+    function makeCard(entry,index,isWide){
+      const card=templates[isWide?"wide":"normal"].cloneNode(true);
+      card.classList.remove(classOf("rv"),classOf("rv-in"));card.classList.toggle(wideClass,isWide);
+      if(isWide)card.setAttribute("data-discovery-wide","");else card.removeAttribute("data-discovery-wide");
+      card.style.removeProperty("display");card.style.removeProperty("--rv-delay");
+      card.hidden=false;
+      fillCard(card,entry,(entry.kind==="story"?"Customer story":entry.label)+(entry.industry?" · "+entry.industry:""));
+      card.setAttribute("data-library-index",String(index));
+      [card,...card.querySelectorAll("h3,p")].forEach(el=>{el.style.setProperty("opacity","1","important");el.style.setProperty("transform","none","important");});
+      return card;
+    }
+    function draw(state,append=false) {
+      const count=append?grid.children.length:0;
+      if(!append)grid.replaceChildren();
+      const fragment=doc.createDocumentFragment();
+      state.entries.slice(count).forEach((entry,i)=>fragment.append(makeCard(entry,count+i,!state.filtering&&count+i===0)));
+      grid.append(fragment);empty.hidden=state.total>0;more.style.display=state.hasMore?"flex":"none";
+      return state;
+    }
+    function apply(){return draw(model.set({query:input?.value||"",type:selects[0]?.value||"All",industry:selects[1]?.value||"All"}));}
+    root.__tsLibraryApply=apply;
+    form.addEventListener("input",apply);form.addEventListener("change",apply);
+    form.addEventListener("reset",()=>setTimeout(()=>{model.reset();apply();},0));
+    form.addEventListener("submit",event=>{event.preventDefault();grid.closest("section")?.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});});
+    button.addEventListener("click",event=>{const first=grid.children.length;draw(model.grow(),true);if(event.detail===0)grid.children[first]?.querySelector("a[href],button:not([disabled])")?.focus();});
+    apply();
+  }
+  return {FEEDS,key,held,readPage,walkFeed,fetchAll,merge,filterEntries,controller,mountLibrary};
+})();
+</script>
 <!-- END PART 4 -->
 
 <!-- PART 5 of 10 -->
@@ -696,40 +889,7 @@ body > .ts-rn-select-menu[hidden]{display:none!important}
     card.addEventListener('focusout', reset);
   });
   var classOf = {"-left-12":"ts-rh-0","-ml-4":"ts-rh-1","-right-12":"ts-rh-2","-translate-y-1/2":"ts-rh-3","[&>span]:line-clamp-1":"ts-rh-4","[&_svg]:pointer-events-none":"ts-rh-5","[&_svg]:shrink-0":"ts-rh-6","[&_svg]:size-4":"ts-rh-7","absolute":"ts-rh-8","basis-full":"ts-rh-9","bg-background":"ts-rh-a","bg-cta":"ts-rh-b","bg-primary":"ts-rh-c","bg-secondary":"ts-rh-d","border":"ts-rh-e","border-input":"ts-rh-f","closing-arcs":"ts-rh-g","desktop-break":"ts-rh-h","disabled:cursor-not-allowed":"ts-rh-i","disabled:opacity-50":"ts-rh-j","disabled:pointer-events-none":"ts-rh-k","discovery-arrow":"ts-rh-l","discovery-brand-first":"ts-rh-m","discovery-card":"ts-rh-n","discovery-compact":"ts-rh-o","discovery-copy":"ts-rh-p","discovery-feature-grid":"ts-rh-q","discovery-feature-section":"ts-rh-r","discovery-featured":"ts-rh-s","discovery-filter":"ts-rh-t","discovery-four-grid":"ts-rh-u","discovery-library-search":"ts-rh-v","discovery-search":"ts-rh-w","discovery-section":"ts-rh-x","discovery-story-photo":"ts-rh-y","enterprise-home":"ts-rh-z","flex":"ts-rh-10","focus-visible:outline-none":"ts-rh-11","focus-visible:ring-2":"ts-rh-12","focus-visible:ring-offset-2":"ts-rh-13","focus-visible:ring-ring":"ts-rh-14","focus:outline-none":"ts-rh-15","focus:ring-2":"ts-rh-16","focus:ring-offset-2":"ts-rh-17","focus:ring-ring":"ts-rh-18","font-medium":"ts-rh-19","font-semibold":"ts-rh-1a","footer-divider":"ts-rh-1b","footer-gradient":"ts-rh-1c","footer-in":"ts-rh-1d","footer-letter":"ts-rh-1e","footer-logo":"ts-rh-1f","gap-2":"ts-rh-1g","greeting-playing":"ts-rh-1h","grow-0":"ts-rh-1i","h-10":"ts-rh-1j","h-11":"ts-rh-1k","h-4":"ts-rh-1l","h-5":"ts-rh-1m","h-8":"ts-rh-1n","hero-copy":"ts-rh-1o","hero-media-ready":"ts-rh-1p","home-actions":"ts-rh-1q","home-body":"ts-rh-1r","home-container":"ts-rh-1s","home-dark":"ts-rh-1t","home-final":"ts-rh-1u","home-footer":"ts-rh-1v","home-gradient":"ts-rh-1w","home-h1":"ts-rh-1x","home-h2":"ts-rh-1y","home-hero":"ts-rh-1z","home-kicker":"ts-rh-20","home-opening":"ts-rh-21","home-section":"ts-rh-22","hover:bg-accent":"ts-rh-23","hover:bg-cta/90":"ts-rh-24","hover:bg-secondary/80":"ts-rh-25","hover:text-accent-foreground":"ts-rh-26","hover:underline":"ts-rh-27","inline-flex":"ts-rh-28","insight-card":"ts-rh-29","items-center":"ts-rh-2a","justify-between":"ts-rh-2b","justify-center":"ts-rh-2c","leading-none":"ts-rh-2d","library-card":"ts-rh-2e","library-card-wide":"ts-rh-2f","library-grid":"ts-rh-2g","library-mask":"ts-rh-2h","library-search":"ts-rh-2i","library-section":"ts-rh-2j","library-sentinel":"ts-rh-2k","logo-shimmer":"ts-rh-2l","logo-shimmer-fill":"ts-rh-2m","lucide":"ts-rh-2n","lucide-arrow-left":"ts-rh-2o","lucide-arrow-right":"ts-rh-2p","lucide-chevron-right":"ts-rh-2q","lucide-search":"ts-rh-2r","media-mask":"ts-rh-2s","min-w-0":"ts-rh-2t","mr-2":"ts-rh-2u","no-reveal":"ts-rh-2v","overflow-hidden":"ts-rh-2w","pl-4":"ts-rh-2x","placeholder:text-muted-foreground":"ts-rh-2y","product-background-playing":"ts-rh-2z","product-media-ready":"ts-rh-30","px-1.5":"ts-rh-31","px-3":"ts-rh-32","px-6":"ts-rh-33","py-0.5":"ts-rh-34","py-2":"ts-rh-35","reference-footer":"ts-rh-36","reference-home":"ts-rh-37","relative":"ts-rh-38","research-actions":"ts-rh-39","research-feature":"ts-rh-3a","research-feature-copy":"ts-rh-3b","research-feature-sky":"ts-rh-3c","resource-card-arrow":"ts-rh-3d","resource-frost":"ts-rh-3e","resource-frost-grain":"ts-rh-3f","resource-shortcut-link":"ts-rh-3g","resource-shortcuts":"ts-rh-3h","resources-event-action":"ts-rh-3i","resources-event-card":"ts-rh-3j","resources-event-carousel":"ts-rh-3k","resources-event-control":"ts-rh-3l","resources-event-controls":"ts-rh-3m","resources-event-heading":"ts-rh-3n","resources-event-link":"ts-rh-3o","resources-event-poster":"ts-rh-3p","resources-event-slide":"ts-rh-3q","resources-event-track":"ts-rh-3r","resources-event-window":"ts-rh-3s","resources-events":"ts-rh-3t","resources-hero":"ts-rh-3u","resources-hero-layout":"ts-rh-3v","resources-home":"ts-rh-3w","ring-offset-background":"ts-rh-3x","rounded":"ts-rh-3y","rounded-full":"ts-rh-3z","rounded-md":"ts-rh-40","rv":"ts-rh-41","rv-in":"ts-rh-42","shrink-0":"ts-rh-43","site-button":"ts-rh-44","site-button-icon":"ts-rh-45","site-button-outline":"ts-rh-46","site-button-primary":"ts-rh-47","site-button-secondary":"ts-rh-48","site-button-standard":"ts-rh-49","sr-only":"ts-rh-4a","stack-static":"ts-rh-4b","text-[10px]":"ts-rh-4c","text-cta-foreground":"ts-rh-4d","text-foreground":"ts-rh-4e","text-primary":"ts-rh-4f","text-primary-foreground":"ts-rh-4g","text-secondary-foreground":"ts-rh-4h","text-sm":"ts-rh-4i","top-1/2":"ts-rh-4j","transition-colors":"ts-rh-4k","underline-offset-4":"ts-rh-4l","w-10":"ts-rh-4m","w-4":"ts-rh-4n","w-8":"ts-rh-4o","w-auto":"ts-rh-4p","w-full":"ts-rh-4q","whitespace-nowrap":"ts-rh-4r"};
-  function sortResourceUpdates(entries) {
-  const timestamp=entry=>{
-    const date=String(entry.date||'').trim();
-    const value=/\b\d{4}\b/.test(date)?Date.parse(date):NaN;
-    return Number.isFinite(value)?value:-Infinity;
-  };
-  const updates=entries.filter(entry=>entry.category==='Product Updates').sort((a,b)=>{
-    const left=timestamp(a),right=timestamp(b);
-    return left===right?0:left>right?-1:1;
-  });
-  let index=0;
-  return entries.map(entry=>entry.category==='Product Updates'?updates[index++]:entry);
-}
-
-function readResourceCMS(document) {
-  const text=(el,name)=>{const n=el.querySelector('.cms-field-'+name);return n&&!n.classList.contains('w-dyn-bind-empty')?n.textContent.trim():'';};
-  const image=(el,name)=>{const n=el.querySelector('img.cms-field-'+name);return n&&!n.classList.contains('w-dyn-bind-empty')?n.getAttribute('src')||'':'';};
-  const read=(selector,category)=>Array.from(document.querySelectorAll(selector)).map((el,i)=>{
-    const link=Array.from(el.querySelectorAll('.cms-field-link')).find(n=>{const v=(n.getAttribute('href')||n.textContent||'').trim();return /^(https?:\/\/|\/(?!\/))/.test(v)&&!n.classList.contains('w-dyn-bind-empty')&&!n.classList.contains('w-condition-invisible');});
-    const companyNews=Array.from(el.querySelectorAll('.cms-field-company-news')).some(n=>!n.classList.contains('w-condition-invisible')&&!n.classList.contains('w-dyn-bind-empty'));
-    const tags=Array.from(el.querySelectorAll('.cms-field-tag:not(.w-dyn-bind-empty)')).map(tag=>tag.textContent.trim().replace(/\s*\*$/,'')).filter(Boolean);
-    return {id:category+'-'+i,category:companyNews?'News':category,companyNews,title:text(el,'title'),summary:text(el,'summary'),date:text(el,'date'),tags,tag:text(el,'card-tag')||tags[0]||(companyNews?'Company News':category),meta:[text(el,'company'),text(el,'industry'),text(el,'region')].filter(Boolean).join(' · '),company:text(el,'company'),industry:text(el,'industry'),region:text(el,'region'),metric:text(el,'metric'),metricLabel:text(el,'metric-label'),image:image(el,'thumbnail')||image(el,'outlet'),hero:image(el,'hero'),logo:image(el,'logo'),href:link?.getAttribute('href')||link?.textContent.trim()||'',featured:text(el,'card-tag').endsWith('*')};
-  }).filter(e=>e.title).map(e=>({...e,tag:e.tag.replace(/\s*\*$/,'')}));
-  const customers=read('.cms-customers .cms-item','Customers');
-  const opinions=read('.cms-opinions > [role="listitem"]','Opinion');
-  const updates=read('.cms-updates > [role="listitem"]','Product Updates');
-  const press=read('.cms-press > [role="listitem"]','Press Room');
-  const research=read('.cms-research > [role="listitem"]','Research');
-  const videos=read('.cms-videos > [role="listitem"],.cms-videos .cms-item','Videos');
-  const events=read('.cms-events > [role="listitem"],.cms-events .cms-item','Events');
-  const news=read('.cms-news > [role="listitem"],.cms-news .cms-item','Opinion');
-  opinions.forEach(e=>{if(!e.companyNews&&[e.tag,...e.tags].some(tag=>['product updates','new feature','product deep dive','integration'].includes(tag.toLowerCase())))e.category='Product Updates';});
-  return sortResourceUpdates([...customers,...opinions,...updates,...research,...press,...videos,...events,...news]);
-}
+  var inventoryAPI = window.__tsResourceInventory;
 
 var cms = (function () {
   var HOST = 'https://www.topsort.com';
@@ -760,7 +920,7 @@ var cms = (function () {
   function storyDescription(entry, brand, title) {
     var summary = String(entry.summary || '').trim();
     if (summary) return summary;
-    var known = STORY_SUMMARIES[String(entry.href || '').split(/[?#]/)[0]];
+    var known = STORY_SUMMARIES[inventoryAPI.key(entry.href)];
     if (known) return known;
     var company = String(entry.company || '').trim();
     var norm = function (v) { return v.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); };
@@ -777,21 +937,21 @@ var cms = (function () {
 
   function curated(records) {
     var sp=["/casestudy/despegar","/casestudy/concha-y-toro-topsort-mindgruve","/casestudy/falabella"], gp=["/post/build-vs-buy-retail-media-infrastructure-the-true-5-year-cost","/post/how-to-build-a-retail-media-network","/post/migrate-from-legacy-ad-server-to-topsort","/post/marketplace-advertiser-activation-retention"], sm={"liverpool":["Liverpool","Retailers"],"heb":["H-E-B","Retailers"],"magalu":["Magalu","Retailers"],"cencosud":["Cencosud","Retailers"],"farmatodo":["Farmatodo","Retailers"],"la-rebaja":["La Rebaja","Retailers"],"atida":["Atida","Retailers"],"falabella":["Falabella","Marketplaces"],"falabella-story":["Falabella","Marketplaces"],"sodimac1":["Sodimac","Marketplaces"],"baby-tuto":["Babytuto","Marketplaces"],"poshmark":["Poshmark","Marketplaces"],"how-1stdibs-scaled-retail-media-with-topsort":["1stDibs","Marketplaces"],"auction-infrastructure-1stdibs":["1stDibs","Marketplaces"],"cdon-modern-commerce-media-infrastructure":["CDON","Marketplaces"],"garmentory":["Garmentory","Marketplaces"],"wolf-badger-empowers-800-independent-brands-via-retail-media":["Wolf & Badger","Marketplaces"],"weee":["Weee!","Delivery Apps"],"doordash":["DoorDash","Delivery Apps"],"glo-vo":["Glovo","Delivery Apps"],"daki":["Daki","Delivery Apps"],"elgrocer":["ElGrocer","Delivery Apps"],"bees":["BEES","B2B Commerce"],"chiper":["Chiper","B2B Commerce"],"despegar":["Despegar","Travel & Events"],"youtravel":["YouTravel","Travel & Events"],"hersheys-topsort-mindgruve":["Hershey’s","Brands & Advertisers"],"concha-y-toro-topsort-mindgruve":["Concha y Toro","Brands & Advertisers"]};
-    function pathOf(h){return String(h||'').replace(/^https?:\/\/(?:www\.)?topsort\.com/i,'').split(/[?#]/)[0].replace(/\/$/,'');}
+    function pathOf(h){return inventoryAPI.key(h);}
     function pick(a,p){return p.map(function(k){return a.find(function(x){return pathOf(x.href)===k;});}).filter(Boolean);}
     var launchStories = window.__tsResourceLaunchStories || {};
     var guideCopy = window.__tsResourceGuideCopy || {};
-    var s=[],g=[],seen=new Set();
-    records.forEach(function(e){var p=pathOf(e.href);if(!p||p==='/casestudy/chiper'||heldReviewPath(p)||!e.title||seen.has(p))return;seen.add(p);var x;
+    var s=[],g=[];
+    records.forEach(function(e){var p=pathOf(e.href);if(!p||!e.title)return;var x;
       var launch = launchStories[p];
       if (launch || e.category === 'Customers' || p.indexOf('/casestudy/') === 0) {
         x = storyFrom(e);
         var brand = launch || sm[p.split('/').pop()];
         x.brand = brand ? brand[0] : e.company || x.brand;
         x.industry = brand ? brand[1] : e.industry || '';
-        if (x.href) s.push(x);
+        x.searchText=[e.company,e.summary,e.tag,e.region,(e.tags||[]).join(' ')].join(' '); if (x.href) s.push(x);
       }
-      else{x=guideFrom(e);if(x.href)g.push(x);}
+      else{x=guideFrom(e);x.searchText=[e.category,e.company,e.summary,e.tag,(e.tags||[]).join(' ')].join(' ');if(x.href)g.push(x);}
     });
     var featured=s.find(function(x){return pathOf(x.href)==='/casestudy/wolf-badger-empowers-800-independent-brands-via-retail-media';})||s[0]||null;
     var st = pick(s, sp), gu = pick(g, gp);
@@ -848,6 +1008,7 @@ var cms = (function () {
       card.setAttribute('data-discovery-text', [entry.title, entry.brand, entry.description, entry.industry, entry.label].join(' ').toLowerCase());
     }
     var featured = find('.discovery-featured');
+    if (featured && !data.featured) featured.hidden = true;
     if (featured && data.featured) {
       var story = data.featured;
       var featuredCopy = window.__tsResourceFeaturedStory;
@@ -914,62 +1075,7 @@ var cms = (function () {
       fillCard(card, entry, entry.label);
     });
     var library = find('#library .library-grid');
-    if (library) {
-      var libTemplate = null;
-      [...library.children].forEach(function (card) {
-        if (!libTemplate && !card.classList.contains(classOf('library-card-wide'))) libTemplate = card;
-      });
-      libTemplate = libTemplate || library.lastElementChild;
-      while (libTemplate && library.children.length < data.library.length) {
-        var libClone = libTemplate.cloneNode(true);
-        libClone.classList.remove(classOf('rv'), classOf('rv-in'), classOf('library-card-wide'));
-        libClone.removeAttribute('data-discovery-wide');
-        libClone.style.removeProperty('--rv-delay');
-        library.append(libClone);
-      }
-      var LIB_PAGE = 8;
-      [...library.children].forEach(function (card, index) {
-        var entry = data.library[index];
-        if (!entry) { card.remove(); return; }
-        var wide = index === 0;
-        card.classList.toggle(classOf('library-card-wide'), wide);
-        if (wide) card.setAttribute('data-discovery-wide', ''); else card.removeAttribute('data-discovery-wide');
-        var typeLabel = entry.kind === 'story' ? 'Customer story' : entry.label;
-        fillCard(card, entry, typeLabel + (entry.industry ? ' · ' + entry.industry : ''));
-        if (index >= LIB_PAGE) card.style.setProperty('display', 'none', 'important');
-        card.setAttribute('data-library-index', String(index));
-      });
-      var libSection = library.closest('section');
-      var libMore = libSection ? libSection.querySelector('[data-library-more]') : null;
-      if (libSection && !libMore && data.library.length > LIB_PAGE) {
-        libMore = libSection.ownerDocument.createElement('div');
-        libMore.setAttribute('data-library-more', '');
-        libMore.style.cssText = 'display:flex;justify-content:center;margin-top:32px';
-        var libButton = libSection.ownerDocument.createElement('button');
-        libButton.type = 'button';
-        libButton.className = 'ts-rh-44 ts-rh-28 ts-rh-2a ts-rh-2c ts-rh-1g ts-rh-4r ts-rh-3z ts-rh-4i ts-rh-19 ts-rh-3x ts-rh-4k ts-rh-11 ts-rh-12 ts-rh-14 ts-rh-13 ts-rh-k ts-rh-j ts-rh-5 ts-rh-7 ts-rh-6 ts-rh-48 ts-rh-d ts-rh-4h ts-rh-25 ts-rh-49 ts-rh-1k ts-rh-33 ts-rh-35';
-        libButton.textContent = 'Load more resources';
-        libMore.append(libButton);
-        library.after(libMore);
-        libButton.addEventListener('click', function (event) {
-          var previouslyVisible = new Set(Array.from(library.children).filter(function(card){return card.style.display !== 'none' && !card.hidden;}));
-          if (root.__tsLibraryGrow) root.__tsLibraryGrow();
-          [...library.children].forEach(function (card) {
-            if (card.style.display === 'none') return;
-            var revealEls = [card].concat(Array.prototype.slice.call(card.querySelectorAll('h3, p')));
-            revealEls.forEach(function (el) {
-              el.classList.remove(classOf('rv'));
-              el.classList.add(classOf('rv-in'));
-            });
-          });
-          if (event.detail === 0) {
-            var firstNew = Array.from(library.children).find(function(card){return !previouslyVisible.has(card) && card.style.display !== 'none' && !card.hidden;});
-            var firstLink = firstNew && firstNew.querySelector('a[href],button:not([disabled])');
-            if (firstLink) firstLink.focus();
-          }
-        });
-      }
-    }
+    if (library) inventoryAPI.mountLibrary(root,library,data.library,classOf,fillCard,"ts-rh-44 ts-rh-28 ts-rh-2a ts-rh-2c ts-rh-1g ts-rh-4r ts-rh-3z ts-rh-4i ts-rh-19 ts-rh-3x ts-rh-4k ts-rh-11 ts-rh-12 ts-rh-14 ts-rh-13 ts-rh-k ts-rh-j ts-rh-5 ts-rh-7 ts-rh-6 ts-rh-48 ts-rh-d ts-rh-4h ts-rh-25 ts-rh-49 ts-rh-1k ts-rh-33 ts-rh-35");
     if (data.research && /monetization index/i.test(data.research.title)) {
       var research = find('.research-feature');
       if (research) {
@@ -1004,30 +1110,30 @@ var cms = (function () {
   return {curated: curated, render: render};
 })();
 
-  // Exact held case-study paths only; newsroom announcements remain eligible.
-  function heldReviewPath(path){return ["/casestudy/just-eat-takeaway-commerce-ai","/casestudy/coles-360-topsort-retail-media","/casestudy/avolta-travel-retail-commerce-media","/casestudy/how-obi-improved-retail-media-performance-with-topsort"].indexOf(path.toLowerCase())!==-1;}
-  var snapshot = (window.__tsResourceSupplement || []).concat(window.__tsResourceSnapshot || []);
-  var records = [];
-  try { records = readResourceCMS(document); } catch (e) { records = []; }
-  var inventory=new Map();
-  // Page-scoped visual overrides: populate only with verified Webflow hosted asset URLs. Existing CMS articles stay unchanged.
-  var resourceImageOverrides=window.__tsResourceImageOverrides||{};
-  function inventoryKey(h){return String(h||'').replace(/^https?:\/\/(?:www\.)?topsort\.com/i,'').split(/[?#]/)[0].replace(/\/$/,'');}
-  snapshot.forEach(function(r){var k=inventoryKey(r.href);if(k&&!heldReviewPath(k))inventory.set(k,r);});
-  records.forEach(function(r){var k=inventoryKey(r.href);if(!k||k==='/casestudy/chiper'||heldReviewPath(k))return;var p=inventory.get(k);if(p){['title','summary','date','image','hero','logo','metric','metricLabel'].forEach(function(f){if(r[f])p[f]=r[f];});}else if(r.title)inventory.set(k,r);});
-  records=Array.from(inventory.values());
-  var storyDescriptions = window.__tsResourceStoryDescriptions || {};
-  records.forEach(function (record) {
-    var key = inventoryKey(record.href);
-    var artwork = resourceImageOverrides[key];
-    if (artwork) {
-      record.thumbnail = artwork.thumbnail;
-      record.hero = artwork.hero;
+  // Keep the static templates hidden until all native, published collection pages have loaded.
+  (async function initResourceInventory(){
+    var status = document.createElement('p');
+    status.setAttribute('data-resource-status','');
+    status.setAttribute('role','status');
+    status.textContent = 'Loading resources…';
+    var library = document.querySelector('#ts-resources-home #library .ts-rh-2g');
+    if (library) library.before(status);
+    try {
+      if (!inventoryAPI) throw Error('Missing resource inventory module');
+      var live = await inventoryAPI.fetchAll(document,location.href);
+      var snapshot = (window.__tsResourceSupplement || []).concat(window.__tsResourceSnapshot || []);
+      var records = inventoryAPI.merge(live,snapshot,window.__tsResourceImageOverrides || {},window.__tsResourceStoryDescriptions || {});
+      roots.forEach(function(root){
+        cms.render(root,function(name){return classOf[name] || name;},cms.curated(records));
+        root.setAttribute('data-resource-inventory-ready','');
+      });
+      status.remove();
+      if (window.__tsRevealRegister) all('#customer-stories article').forEach(function(card){window.__tsRevealRegister([card]);});
+    } catch (error) {
+      console.error('Resources inventory could not be loaded',error);
+      status.textContent = 'Resources could not be loaded. Please refresh to try again.';
     }
-    if (!record.summary && storyDescriptions[key]) record.summary = storyDescriptions[key];
-  });
-  roots.forEach(function(root){ cms.render(root, function(name){ return classOf[name] || name; }, cms.curated(records)); });
-  if (window.__tsRevealRegister) all('#customer-stories article').forEach(function(card){ window.__tsRevealRegister([card]); });
+  })();
   roots.forEach(function(root){
     root.addEventListener('click', function(event){
       var target = event.target;
@@ -1039,50 +1145,6 @@ var cms = (function () {
       if (event.metaKey || event.ctrlKey || event.shiftKey) { window.open(link.href, '_blank', 'noopener'); return; }
       link.click();
     });
-  });
-  all('[data-discovery-search]').forEach(function(form){
-    var root = form.closest('[id^="ts-resources-home"]') || document;
-    var input = form.querySelector('input[type="search"]');
-    var selects = form.querySelectorAll('select');
-    var cards = root.querySelectorAll('[data-discovery-text]');
-    var grid = root.querySelector('#library .ts-rh-2g');
-    var wideClass = "ts-rh-2f";
-    var empty = root.querySelector('[data-discovery-empty]');
-    if (!empty && grid) {
-      empty = document.createElement('p');
-      empty.className = undefined;
-      empty.setAttribute('data-discovery-empty', '');
-      empty.hidden = true;
-      empty.textContent = 'No resources match these filters. Try another search or industry.';
-      grid.after(empty);
-    }
-    var libMoreWrap = root.querySelector('[data-library-more]');
-    var LIB_PAGE = 8;
-    var libLimit = LIB_PAGE;
-    function apply(){
-      var query = (input.value || '').trim().toLowerCase();
-      var type = selects[0] ? selects[0].value : 'All';
-      var industry = selects[1] ? selects[1].value : 'All';
-      var filtering = query || type !== 'All' || industry !== 'All';
-      var matched = 0;
-      cards.forEach(function(card){
-        var inLibrary = !!(grid && grid.contains(card));
-        var match = (!query || (card.getAttribute('data-discovery-text') || '').indexOf(query) !== -1)
-          && (type === 'All' || card.getAttribute('data-discovery-type') === type)
-          && (industry === 'All' || card.getAttribute('data-discovery-industry') === industry);
-        if (inLibrary && match) matched++;
-        var hide = inLibrary ? (!match || (!filtering && matched > libLimit)) : false;
-        card.style.setProperty('display', hide ? 'none' : '', 'important'); if(inLibrary&&!hide){[card].concat(Array.from(card.querySelectorAll('h3,p'))).forEach(function(el){el.style.setProperty('opacity','1','important');el.style.setProperty('transform','none','important');});}
-        if (inLibrary) card.classList.toggle(wideClass, !filtering && card.hasAttribute('data-discovery-wide'));
-      });
-      if (libMoreWrap) libMoreWrap.style.display = (!filtering && matched > libLimit) ? 'flex' : 'none';
-      if (empty) empty.hidden = matched > 0;
-    }
-    root.__tsLibraryApply = apply;
-    root.__tsLibraryGrow = function(){ libLimit += LIB_PAGE; apply(); };
-    form.addEventListener('input', apply);
-    form.addEventListener('change', apply);
-    form.addEventListener('submit', function(event){ event.preventDefault(); var library = document.getElementById('library'); if (library) library.scrollIntoView({behavior: reduced.matches ? 'auto' : 'smooth'}); });
   });
   all('[data-event-track]').forEach(function(track){
     var section = track.closest('section') || track.parentElement;
