@@ -13,6 +13,12 @@
 .ts-resources-home .ts-rh-3w [data-story-more] button{border:1px solid hsl(var(--border)) !important}
 .ts-resources-home .ts-rh-3w main .ts-rh-n .ts-rh-p p:not(.ts-rh-20){font-size:13px !important;line-height:1.55 !important;color:hsl(var(--muted-foreground)) !important;margin-top:8px !important}
 .ts-resources-home .ts-rh-3w main .ts-rh-n .ts-rh-p p:not(.ts-rh-20):not([style*="none"]){display:-webkit-box !important;-webkit-box-orient:vertical !important;-webkit-line-clamp:3 !important;overflow:hidden !important}
+
+/* Review page uses a search field and native dropdowns, not the legacy chip rail.
+   Keep visible controls and their individual keyboard focus outlines within the form. */
+.ts-resources-home #resource-search [data-discovery-search]{min-width:0!important;max-width:100%!important}
+.ts-resources-home #resource-search [data-discovery-search]>:is(input,select){min-width:0!important;max-width:100%!important}
+.ts-resources-home #resource-search [data-discovery-search]>:is(input,select):focus-visible{outline:2px solid #529bfb!important;outline-offset:-3px!important;border-radius:6px!important}
 </style>
 <!-- END PART 2 -->
 
