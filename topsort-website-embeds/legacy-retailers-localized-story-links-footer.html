@@ -1,0 +1,24 @@
+<!-- Legacy Retailers page: retain each card's existing language context. -->
+<script id="ts-legacy-retailers-localized-story-links">
+(function () {
+  'use strict';
+  var root = document.documentElement;
+  if (root.getAttribute('data-wf-page') !== '674e184b3254b2808d812ae7') return;
+  var lang = (root.lang || '').toLowerCase().split('-')[0];
+  var path = location.pathname.replace(/\/$/, '');
+  if (path !== '/' + lang + '/by-industry/retailers-1p-and-omni') return;
+  var card, slug;
+  if (lang === 'pt') {
+    card = '20bc4446-692c-c6db-481c-bbc9c235bd9e';
+    slug = 'la-rebaja';
+  } else if (lang === 'es') {
+    card = 'b10c4085-83dd-7f2f-b1f2-b3858a9c2bea';
+    slug = 'atida';
+  } else {
+    return;
+  }
+  var original = 'https://www.topsort.com/casestudy/' + slug;
+  var matches = document.querySelectorAll('.w-slide[data-w-id="' + card + '"] a[href="' + original + '"]');
+  if (matches.length === 1) matches[0].setAttribute('href', '/' + lang + '/casestudy/' + slug);
+}());
+</script>
