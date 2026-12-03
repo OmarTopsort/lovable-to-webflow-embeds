@@ -251,7 +251,16 @@ nav[aria-label="Breadcrumb" i]{display:none!important}
     clearTimeout(closeTimer);
     setOpen(null);
   }, true);
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(null); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    setOpen(null);
+    if (mobileOpen && burger && drawer) {
+      e.preventDefault();
+      setMobile(false);
+      setSection(null);
+      burger.focus({preventScroll:true});
+    }
+  });
 
   // Mobile drawer: the section list, then one section at a time.
   var burger = one('[data-ts-burger]'), drawer = one('[data-ts-drawer]'), mobileOpen = false;
