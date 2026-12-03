@@ -35,11 +35,12 @@ html[data-wf-page="65fdf319a8be02b9051a440c"] .logo-loop-wrap:has(> .logo-loop-2
   html[data-wf-page="65fdf319a8be02b9051a440c"] .logo-loop-wrap:has(> .logo-loop-2 > .logo_list-4) { overflow: visible !important; }
   html[data-wf-page="65fdf319a8be02b9051a440c"] .logo-loop-wrap:has(> .logo-loop-2 > .logo_list-4) > .logo-loop-2 { width: 100% !important; }
   html[data-wf-page="65fdf319a8be02b9051a440c"] .logo-loop-wrap:has(> .logo-loop-2 > .logo_list-4) > .logo-loop-2 > .logo_list-4 {
-    display: grid !important;
+    display: flex !important;
     width: 100% !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    flex-wrap: wrap !important;
+    gap: 24px !important;
   }
   html[data-wf-page="65fdf319a8be02b9051a440c"] .logo-loop-wrap:has(> .logo-loop-2 > .logo_list-4) > .logo-loop-2 > .logo_list-4 ~ .logo_list-4 { display: none !important; }
-  html[data-wf-page="65fdf319a8be02b9051a440c"] .logo-loop-wrap:has(> .logo-loop-2 > .logo_list-4) .logo_list-4 > a { inline-size: auto !important; }
+  html[data-wf-page="65fdf319a8be02b9051a440c"] .logo-loop-wrap:has(> .logo-loop-2 > .logo_list-4) .logo_list-4 > a { flex: 0 0 calc((100% - 24px) / 2) !important; inline-size: calc((100% - 24px) / 2) !important; }
 }
 </style>
