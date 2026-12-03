@@ -1,0 +1,11 @@
+<!-- Temporary Webflow footer bridge for the checked-in Book a Demo embed link. -->
+<script id="ts-book-demo-customer-proof-link">
+(function () {
+  function updateCustomerProofLink() {
+    var link = document.querySelector('#ts-page-book-a-demo a[href="https://www.topsort.com/casestudy/how-obi-improved-retail-media-performance-with-topsort"]');
+    if (link && link.textContent.trim() === 'See customer proof') link.href = 'https://www.topsort.com/resources#ts-rv-customers';
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', updateCustomerProofLink, { once: true });
+  else updateCustomerProofLink();
+})();
+</script>
