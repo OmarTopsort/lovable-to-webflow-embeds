@@ -1,0 +1,415 @@
+<!-- Active /resources archive: existing index/render/interaction embed (not the separate /resources-new review page). Replace Webflow HTML Embed 977d802c-bc2f-a68b-cf20-b0d98aa157eb with the script below. -->
+<script>
+(function () {
+var run = function () {
+'use strict';
+function sortResourceUpdates(entries) {
+  const timestamp=entry=>{
+    const date=String(entry.date||'').trim();
+    const value=/\b\d{4}\b/.test(date)?Date.parse(date):NaN;
+    return Number.isFinite(value)?value:-Infinity;
+  };
+  const updates=entries.filter(entry=>entry.category==='Product Updates').sort((a,b)=>{
+    const left=timestamp(a),right=timestamp(b);
+    return left===right?0:left>right?-1:1;
+  });
+  let index=0;
+  return entries.map(entry=>entry.category==='Product Updates'?updates[index++]:entry);
+}
+
+function readResourceCMS(document) {
+  const text=(el,name)=>{const n=el.querySelector('.cms-field-'+name);return n&&!n.classList.contains('w-dyn-bind-empty')?n.textContent.trim():'';};
+  const image=(el,name)=>{const n=el.querySelector('img.cms-field-'+name);return n&&!n.classList.contains('w-dyn-bind-empty')?n.getAttribute('src')||'':'';};
+  const read=(selector,category)=>Array.from(document.querySelectorAll(selector)).map((el,i)=>{
+    const link=el.querySelector('.cms-field-link');
+    const companyNews=!!el.querySelector('.cms-field-company-news');
+    const tags=Array.from(el.querySelectorAll('.cms-field-tag:not(.w-dyn-bind-empty)')).map(tag=>tag.textContent.trim().replace(/\s*\*$/,'')).filter(Boolean);
+    return {id:category+'-'+i,category:companyNews?'News':category,companyNews,title:text(el,'title'),summary:text(el,'summary'),date:text(el,'date'),tags,tag:text(el,'card-tag')||tags[0]||(companyNews?'Company News':category),meta:[text(el,'company'),text(el,'industry'),text(el,'region')].filter(Boolean).join(' · '),company:text(el,'company'),industry:text(el,'industry'),region:text(el,'region'),metric:text(el,'metric'),metricLabel:text(el,'metric-label'),image:image(el,'thumbnail'),logo:image(el,'logo'),href:link?.getAttribute('href')||link?.textContent.trim()||'',featured:text(el,'card-tag').endsWith('*')};
+  }).filter(e=>e.title).map(e=>({...e,tag:e.tag.replace(/\s*\*$/,'')}));
+  const customers=read('.cms-customers .cms-item','Customers');
+  const opinions=read('.cms-opinions > [role="listitem"]','Opinion');
+  const updates=read('.cms-updates > [role="listitem"]','Product Updates');
+  const press=read('.cms-press > [role="listitem"]','Press Room');
+  const research=read('.cms-research > [role="listitem"]','Research');
+  const videos=read('.cms-videos > [role="listitem"],.cms-videos .cms-item','Videos');
+  const events=read('.cms-events > [role="listitem"],.cms-events .cms-item','Events');
+  const news=read('.cms-news > [role="listitem"],.cms-news .cms-item','Opinion');
+  opinions.forEach(e=>{if(!e.companyNews&&[e.tag,...e.tags].some(tag=>['product updates','new feature','product deep dive','integration'].includes(tag.toLowerCase())))e.category='Product Updates';});
+  return sortResourceUpdates([...customers,...opinions,...updates,...research,...press,...videos,...events,...news]);
+}
+
+var storyLogos = {"weee":"https://cdn.prod.website-files.com/6480e9e0e831edad18801fb3/69e7a14232a2ae01becf393c_Weee!.svg","falabella":"https://topsort-nav-palette.lovable.app/__l5e/assets-v1/9f83b936-ef00-4647-bb52-380e6adcfb44/falabella.svg","liverpool":"https://cdn.prod.website-files.com/6480e9e0e831edad18801fb3/69e7a1516956fd34c1e548e5_Liverpool.svg","heb":"https://cdn.prod.website-files.com/6480e9e0e831edad18801fb3/69eff01efc65a14b0a311772_heb.svg","logo_core":"https://topsort-nav-palette.lovable.app/__l5e/assets-v1/d9d08add-a65d-4c36-8288-6a0155472812/logo_core.svg","logo_tomi":"https://topsort-nav-palette.lovable.app/__l5e/assets-v1/05478424-054c-4328-a6d0-fd6f6cee4f5e/logo_tomi.svg","logo_toppie":"https://topsort-nav-palette.lovable.app/__l5e/assets-v1/888a9f53-1199-4522-bd75-7dc4492f4438/logo_toppie.svg","logo_t_brain":"https://topsort-nav-palette.lovable.app/__l5e/assets-v1/3640934d-e25d-46b5-8881-4b63458485a9/logo_t_brain.svg","poshmark":"https://topsort-nav-palette.lovable.app/__l5e/assets-v1/b42f532f-f368-4ea6-8ed3-69e1a5bd0f2f/poshmark.png","obi":"https://topsort-nav-palette.lovable.app/__l5e/assets-v1/67520053-c266-4bc4-b05f-b384f2ae679d/obi.svg","breuninger":"https://topsort-nav-palette.lovable.app/__l5e/assets-v1/701bb507-fddc-4275-8d3d-eeee12027eb0/breuninger.svg","doordash":"https://topsort-nav-palette.lovable.app/__l5e/assets-v1/594dc825-5ca1-4783-866b-aee81352198d/doordash.svg","coles":"https://cdn.prod.website-files.com/64761186cb9c6205851bddcb/6984df008f0bb2553d5ee2bb_Coles-Logo.svg","justeat":"https://cdn.prod.website-files.com/64761186cb9c6205851bddcb/69bd8efe473295e7d95c3ec9_J.svg","cencosud":"https://cdn.prod.website-files.com/64761186cb9c6205851bddcb/6477ab3a5bd7b15d6d663cd5_cencosud.svg","magalu":"https://cdn.prod.website-files.com/6480e9e0e831edad18801fb3/69510a9c8c89c7d8e1524010_693b14d59d53c7d2b04bc503_magalu%2520logo.avif","avolta":"https://topsort-nav-palette.lovable.app/__l5e/assets-v1/fc5fd799-9222-4c85-b73d-66b11164ba66/avolta.svg","eng-a":"https://cdn.prod.website-files.com/64761186cb9c6205851bddcb/69bd8efecba278b0a2f49c26_A.svg","cust-u":"https://cdn.prod.website-files.com/64761186cb9c6205851bddcb/69bd8cd1576990bf8fe98694_U.svg","cust-s":"https://cdn.prod.website-files.com/64761186cb9c6205851bddcb/69bd8cd1c5ed57556c052dc7_S.svg","eng-h":"https://cdn.prod.website-files.com/64761186cb9c6205851bddcb/69bd8efea63f19f47e37d1e8_H.svg","eng-j":"https://cdn.prod.website-files.com/64761186cb9c6205851bddcb/69bd8efe473295e7d95c3ec9_J.svg","eng-d":"https://cdn.prod.website-files.com/64761186cb9c6205851bddcb/69bd8efe79e6002265cb839c_D.svg","eng-l":"https://cdn.prod.website-files.com/64761186cb9c6205851bddcb/69bd8efe3a95afc92546b0ae_L.svg","eng-c":"https://cdn.prod.website-files.com/64761186cb9c6205851bddcb/69bd8efefc117ffa1c1dce2c_C.svg","eng-w":"https://cdn.prod.website-files.com/64761186cb9c6205851bddcb/69bd8efecde9c54119c7e11d_W.svg","cust-c":"https://cdn.prod.website-files.com/64761186cb9c6205851bddcb/69bd8cd13dcbce50799aaba9_C.svg","cust-m":"https://cdn.prod.website-files.com/64761186cb9c6205851bddcb/69bd8cd146b19f422a889080_M.svg","cust-h":"https://cdn.prod.website-files.com/64761186cb9c6205851bddcb/69bd8cd289168e7fd6a55800_H.svg","cust-g":"https://cdn.prod.website-files.com/64761186cb9c6205851bddcb/69bd8cd1b21a787e5c70939b_G.svg","cust-a":"https://cdn.prod.website-files.com/64761186cb9c6205851bddcb/69bd8cd1198c66c8e3a2b844_A.svg","elgrocer":"https://topsort-nav-palette.lovable.app/__l5e/assets-v1/d00816a2-b3a2-430f-bf3d-1fac0ba6eebc/elgrocer.png","snoonu":"https://topsort-nav-palette.lovable.app/__l5e/assets-v1/8e8f53e8-1ae7-48ce-a3f4-8c95a622efb8/snoonu.svg","bigw":"https://topsort-nav-palette.lovable.app/__l5e/assets-v1/9b453106-b1b5-41b7-b99e-c51557e031d4/bigw.png","glovo":"https://topsort-nav-palette.lovable.app/__l5e/assets-v1/339cb4c4-0592-417f-a897-ad61b7338d3b/glovo.svg","cdon":"https://cdn.prod.website-files.com/6480e9e0e831edad18801fb3/6a986df0238544fef35457d4_cdon_logo.jpg","breadfast":"https://topsort-nav-palette.lovable.app/__l5e/assets-v1/883d7389-ede3-4441-b747-c4a152c0ea10/breadfast.svg","staples":"https://topsort-nav-palette.lovable.app/__l5e/assets-v1/c77968f6-60f1-458a-9614-7963f3e239d0/staples.svg","trademe":"https://topsort-nav-palette.lovable.app/__l5e/assets-v1/51dc7e2f-5d46-439c-aa4c-5727fe2e5784/trademe.svg","jahez":"https://topsort-nav-palette.lovable.app/__l5e/assets-v1/e1226f7e-166e-44e3-b6b3-bd346f30c61b/jahez.svg","rdsaude":"https://topsort-nav-palette.lovable.app/__l5e/assets-v1/7bb96710-1c40-4c7d-b1a3-042f7b6c39a8/rdsaude.svg","pharmacyonline":"https://topsort-nav-palette.lovable.app/__l5e/assets-v1/0e5a84b2-61e6-4281-89e5-c7f85678f2bf/pharmacyonline.png","1stdibs":"https://topsort-nav-palette.lovable.app/__l5e/assets-v1/ad536cd4-3737-487a-8e0d-7d01d3946aeb/1stdibs.png","atida":"https://topsort-nav-palette.lovable.app/__l5e/assets-v1/aeeb4538-2a58-4796-ae28-0f03a985a66c/atida.png","youtravel":"https://topsort-nav-palette.lovable.app/__l5e/assets-v1/b06a6832-8cfb-48de-a767-7ca9645d1704/youtravel.svg","fravega":"https://topsort-nav-palette.lovable.app/__l5e/assets-v1/b13a5211-166a-46cb-b83a-d80650f22fb5/fravega.png"};
+var fallback = [{"category":"Customers","tag":"Launch Story","title":"Why Nordic Marketplace Group CDON Chose Modern Commerce Media Infrastructure From Day One","company":"Why CDON Chose Modern Commerce Media Infrastructure","image":"https://cdn.prod.website-files.com/6480e9e0e831edad18801fb3/6a986e43ae4bf994062e55a6_6a5f643f573b4aa30d073edb_CDON-x-Topsort-thumbnail.png","href":"/casestudy/cdon-modern-commerce-media-infrastructure"},{"category":"Customers","tag":"Case Study","title":"How Europe’s Home Improvement Giant OBI Improved ROAS by 93% with AI-Powered Auctions","company":"How OBI Improved Retail Media Performance with Topsort","industry":"Home & Garden","image":"https://cdn.prod.website-files.com/6480e9e0e831edad18801fb3/6a9208f59fb00797e7078eac_obi-thumbnail-4a-1200x900.png","href":"/casestudy/how-obi-improved-retail-media-performance-with-topsort"},{"category":"Customers","tag":"Launch Story","title":"How Topsort Designs Auction Infrastructure for One-of-a-Kind Marketplaces","company":"Engineering Auction Infrastructure for One-of-a-Kind Marketplaces: A 1stDibs Case Study","image":"https://cdn.prod.website-files.com/6480e9e0e831edad18801fb3/6a8c9b82aa9c08f7480f91ce_1_thumbnail%20Lunch%201stDibs-%2020%20May%2026.png","href":"/casestudy/auction-infrastructure-1stdibs"},{"category":"Customers","tag":"Launch Story","title":"How Leading Luxury Marketplace 1stDibs Modernized Retail Media for the AI Commerce Era with Topsort","company":"How 1stDibs Scaled Retail Media with Topsort","image":"https://cdn.prod.website-files.com/6480e9e0e831edad18801fb3/6a8862521316be1505bb302a_2_Header%20thumbnail%20Lunch%201stDibs%20-%2020%20May%2026.png","href":"/casestudy/how-1stdibs-scaled-retail-media-with-topsort"},{"category":"Customers","tag":"Launch Story","title":"Falabella Turns to Topsort to Scale Fmedia Across Latin America","company":"Falabella Story","image":"https://cdn.prod.website-files.com/6480e9e0e831edad18801fb3/6a2881826f046650dbc34795_Falabella2.png","href":"/casestudy/falabella-story"},{"category":"Customers","tag":"Case Study","title":"How a Major Supermarket Chain Grew Ad Spend 82.6% While Cutting Cost Per Click by 30%","company":"HEB","image":"https://cdn.prod.website-files.com/6480e9e0e831edad18801fb3/69efe9fbf331fe8176c1fc1a_thumbnail%20Partnership%20Heb%2027%20Apr%2026.png","href":"/casestudy/heb"},{"category":"Customers","tag":"Launch Story","title":"Weee! Partners with Topsort to Boost Retail Media","company":"Weee!","image":"https://cdn.prod.website-files.com/6480e9e0e831edad18801fb3/69e170a5d632f1932bdecfb8_694a90372cd4cffe11c8344c_weee%2520thum.png","href":"/casestudy/weee"},{"category":"Customers","tag":"Launch Story","title":"Liverpool Launches Retail Media Network","company":"Liverpool","image":"https://cdn.prod.website-files.com/6480e9e0e831edad18801fb3/69e170a1d632f1932bdecf47_694a9056fa7ea2133be32483_Liverpool%2520thum.png","href":"/casestudy/liverpool"},{"category":"Customers","tag":"Case Study","title":"Garmentory Integrates Retail Media in One Weekend","company":"Garmentory","image":"https://cdn.prod.website-files.com/6480e9e0e831edad18801fb3/69e1709fd632f1932bdecf26_674f332f948d5cb499e9f82e_673f8405e6dc3be863423d30_garmentory_share_1-6cdc141ec2b36d5a9333eb0cbc540bc9.jpeg","href":"/casestudy/garmentory"},{"category":"Customers","tag":"Case Study","title":"Farmatodo: First Pharmacy with Retail Media in Colombia","company":"Farmatodo","image":"https://cdn.prod.website-files.com/6480e9e0e831edad18801fb3/69e1709fd632f1932bdecf12_694a901d263792f625f2afbd_Farmatodo%2520thum.png","href":"/casestudy/farmatodo"},{"category":"Customers","tag":"Case Study","title":"ElGrocer Scales Ad Revenue 3x with Topsort","company":"ElGrocer","image":"https://cdn.prod.website-files.com/6480e9e0e831edad18801fb3/69e1709dd632f1932bdecef8_674d97bf112301c9c889bf3a_674d96f6112301c9c8892c15_frame_20_4x.jpeg","href":"/casestudy/elgrocer"},{"category":"Customers","tag":"Launch Story","title":"Topsort and DoorDash Redefine Retail Media Advertising","company":"DoorDash","image":"https://cdn.prod.website-files.com/6480e9e0e831edad18801fb3/69e1709cd632f1932bdecedd_694a8fdacf17e04109f76de9_doordahs%2520thum.png","href":"/casestudy/doordash"},{"category":"Opinion","tag":"Industry Insight","title":"It’s Not Enough to Have LLMs. Commerce Needs LCMs.","summary":"Discover why Large Language Models aren't enough for online retail and how Large Commerce Models (LCMs) like Topsort's Theo power real-time commerce decisions and agentic retail.","date":"October 8, 2026","image":"https://cdn.prod.website-files.com/6480e9e0e831edad18801fb3/6ac69cb84e73b9149ca38647_LCM%20Isometric%20Tech%20Pipeline.png","href":"/post/it-not-enough-to-have-llms-commerce-needs-lcms"},{"category":"Opinion","tag":"Retail Media 101","title":"Retail Media Infrastructure vs. Retail Media Network: What’s the Difference?","summary":"Learn the difference between a retail media network and retail media infrastructure, and why the technology behind the network determines how well it scales.","date":"September 18, 2026","image":"https://cdn.prod.website-files.com/6480e9e0e831edad18801fb3/6aad6c147341131251d9bb38_ChatGPT%20Image%20Sep%2017%2C%202026%2C%2003_37_20%20PM%20(2).png","href":"/post/retail-media-infrastructure-vs-retail-media-network"},{"category":"Opinion","tag":"Industry Insights","title":"‍How a Classified Marketplace, a Collectible Marketplace, and a Retail Marketplace, all scale Commerce Media with Topsort‍","summary":"The world’s marketplaces do not all work the same way. Their monetization infrastructure should not either.","date":"September 10, 2026","image":"https://cdn.prod.website-files.com/6480e9e0e831edad18801fb3/6aa2fff00993ce8f098cff8a_de0d2a39-9548-4a33-9ba0-65310154174f.png","href":"/post/topsort-marketplace-monetization-infrastructure"},{"category":"Opinion","tag":"Retail Media 101","title":"What Is Retail Media Infrastructure? The Complete Guide for Retailers and Marketplaces","summary":"Learn what retail media infrastructure is, how it works, what it includes, and how it differs from retail media networks, ad servers, DSPs, and other technologies.","date":"August 27, 2026","image":"https://cdn.prod.website-files.com/6480e9e0e831edad18801fb3/6a9206c924938988df83c62d_Retail%20Media%20Infrastructure%20Cover%201596x992%20(1).png","href":"/post/what-is-retail-media-infrastructure"},{"category":"Opinion","tag":"Retail Media 101","title":"Build vs Buy: The True Five-Year Cost of Retail Media Infrastructure","summary":"Compare the true five-year cost of building vs buying retail media infrastructure, including engineering, maintenance, operations, opportunity cost, and execution risk.","date":"August 18, 2026","image":"https://cdn.prod.website-files.com/6480e9e0e831edad18801fb3/6a8484231ba2de89e1028a8e_ChatGPT%20Image%20Aug%2018%2C%202026%2C%2010_32_26%20AM.png","href":"/post/build-vs-buy-retail-media-infrastructure-the-true-5-year-cost"},{"category":"Opinion","tag":"Retail Media 101","title":"Preserve the Business, Modernize the Stack: What We Learned From 15+ Retail Media Migrations","summary":"Learn six lessons from 15+ retail media platform migrations, including campaign continuity, historical data, validation, rollback, and controlled cutover.","date":"August 13, 2026","image":"https://cdn.prod.website-files.com/6480e9e0e831edad18801fb3/6a7e132dc2923a545c748353_6_Thumbnail%20The%20Shift%20from%20Ad%20Serving%20to%20AI%20Infrastructure-%20apr%2039.png","href":"/post/retail-media-platform-migration-6-lessons-from-15-migrations-topsort"},{"category":"Product Updates","tag":"Product Deep Dive","title":"T-Brain: A Large Commerce Model Built for Every Commerce Decision","summary":"Discover T-Brain by Topsort, an enterprise-grade AI platform built on a Large Commerce Model to optimize search, recommendations, advertising, and personalization.","date":"October 6, 2026","image":"https://cdn.prod.website-files.com/6480e9e0e831edad18801fb3/6ac56a7e133e6c952599507a_T-brain%20Commerce%20Orbital%20Poster.png","href":"/post/t-brain-large-commerce-model"},{"category":"Product Updates","tag":"New Feature","title":"Meet Universal Ads: Expand Commerce Media Across CTV, Streaming, and Digital Video","summary":"Discover Topsort Universal Ads, a new offsite channel that enables vendors to launch video campaigns across CTV, streaming, and digital inventory with a unified workflow.","date":"September 16, 2026","image":"https://cdn.prod.website-files.com/6480e9e0e831edad18801fb3/6aaaa0f39806294b5efd083b_Universal_Ads_update.png","href":"/post/universal-ads"},{"category":"Product Updates","tag":"New Feature","title":"OpenAI Ads Are Now Available Through Topsort","summary":"Extend your commerce media strategy into AI-powered discovery. Learn how marketplaces can enable OpenAI Ads through Topsort to reach shoppers in ChatGPT, without building new infrastructure.","date":"September 8, 2026","image":"https://cdn.prod.website-files.com/6480e9e0e831edad18801fb3/6aa005f8664d7e3c48e3fb92_Black%20and%20White%20Modern%20AI%20Chat%20Instagram%20Post%20(Presentation%20(43)).png","href":"/post/openai-ads-integration"},{"category":"Product Updates","tag":"New Feature","title":"A Smarter, More Self-Service Marketplace Admin","summary":"Discover the latest updates to the Topsort marketplace admin, including a refreshed interface, the new Catalog Health feature, and AI-powered Data Genie analytics.","date":"September 4, 2026","image":"https://cdn.prod.website-files.com/6480e9e0e831edad18801fb3/6a9ab0f25722b8734d802564_9_Thumbnail%20Retailer%20operations%20reality%20apr%2042.png","href":"/post/smarter-marketplace-admin-updates"},{"category":"Product Updates","tag":"New Feature","title":"What’s New at Topsort: In-Store Planning, Offsite Geotargeting, and Easier Ad Reporting","summary":"Explore Topsort’s latest product updates, including In-Store campaign forecasting, scalable Offsite geotargeting, and Render Events for more accurate ad reporting","date":"August 31, 2026","image":"https://cdn.prod.website-files.com/6480e9e0e831edad18801fb3/6a948635f6de01d0605aca26_new-features-thumbnail.png","href":"/post/whats-new-at-topsort-in-store-planning-offsite-geotargeting-and-easier-ad-reporting"},{"category":"Product Updates","tag":"Product Deep Dive","title":"How Topsort Built AI Insights: Agentic AI for Retail Media Analytics","summary":"Go behind the scenes of Topsort's AI Insights. Learn how our autonomous AI agent uses structured data and frontier models to provide trustworthy, actionable retail media analytics.","date":"June 17, 2026","image":"https://cdn.prod.website-files.com/6480e9e0e831edad18801fb3/6a32d02250e38fc14de8a4a7_Insights%20Thumbnail%20400x250.svg","href":"/post/how-topsort-built-ai-insights-agentic-ai-for-retail-media-analytics"},{"category":"News","companyNews":true,"tag":"Company News","title":"Topsort Fall Update 2026 Recap: From Agentic Commerce Control to Large Commerce Model","date":"October 2, 2026","href":"/newsroom/topsort-fall-update-2026-recap"},{"category":"Research","tag":"Research","title":"Budget Pacing for Targeted Online Advertisements at LinkedIn","image":"https://cdn.prod.website-files.com/6480e9e0e831edad18801fb3/69d7a72be41a16f8c9d09e25_69677f9d64bf254576971249_paper4%20(1).avif","href":"http://www0.cs.ucl.ac.uk/staff/w.zhang/rtb-papers/linkedin-pacing.pdf"},{"category":"Research","tag":"Research","title":"Multiplicative Pacing Equilibria in Auction Markets","image":"https://cdn.prod.website-files.com/6480e9e0e831edad18801fb3/69d7a6cb6b1fc02fe460a9b3_69677f9de519b8a103c8b99d_paper3.avif","href":"https://arxiv.org/pdf/1706.07151"},{"category":"Research","tag":"Research","title":"Towards Efficient Auctions in an Auto-bidding World","image":"https://cdn.prod.website-files.com/6480e9e0e831edad18801fb3/69d7a681c7c5e574bb72a836_69677f9d437736e7269a82a7_paper2.avif","href":"https://arxiv.org/pdf/2103.13356"},{"category":"Research","tag":"Research","title":"Internet advertising and the generalized second price auction","image":"https://cdn.prod.website-files.com/6480e9e0e831edad18801fb3/69d7a5883a82821d194564df_69677f9cb9d0cb5452d522e7_paper1.avif","href":"https://www.nber.org/system/files/working_papers/w11765/w11765.pdf"},{"category":"Press Room","tag":"Press Room","title":"Topsort Introduces T‑Brain, an Enterprise Agentic Commerce Platform Powered by a Large Commerce Model","date":"September 30, 2026","href":"#"},{"category":"Press Room","tag":"Press Room","title":"Fall Update Expand / Launch: Topsort Brings Global Commerce Leaders Together in Boston for Its Annual Product Gathering","date":"September 28, 2026","href":"/resources"},{"category":"Press Room","tag":"Press Room","title":"Topsort Brings AI-Native Intelligence Across the Commerce Journey","date":"September 24, 2026","href":"/resources"},{"category":"Press Room","tag":"Press Room","title":"Topsort Expands Beyond Retail Media With Enterprise Commerce AI","date":"September 22, 2026","href":"/resources"},{"category":"Press Room","tag":"Press Room","title":"Product update-Universal Ads","date":"September 16, 2026","href":"/resources"},{"category":"Press Room","tag":"Press Room","title":"Fall Update / NEXT 2026 First Announcement","date":"September 15, 2026","href":"/resources"},{"category":"Press Room","tag":"Press Room","title":"Topsort Brings Retailer and Marketplace Advertiser Programs to ChatGPT","date":"September 8, 2026","href":"#"},{"category":"Press Room","tag":"Press Room","title":"Topsort Partners with CDON to Power Marketplace-Native Retail Media Across the NordicsShare","date":"September 2, 2026","href":"/resources"},{"category":"Press Room","tag":"Press Room","title":"Topsort Partners with 1stDibs to Advance Commerce Media Infrastructure for Luxury Ecommerce","date":"August 24, 2026","href":"/resources"},{"category":"Press Room","tag":"Press Room","title":"Advendio (possible)","date":"August 17, 2026","href":"#"},{"category":"Press Room","tag":"Press Room","title":"Insights","date":"June 16, 2026","href":"#"},{"category":"Press Room","tag":"Press Room","title":"Analytics redesigned","date":"June 8, 2026","href":"#"}];
+// Renders the page's real content (Webflow CMS Collection Lists, or the
+// published snapshot in `fallback` when a list is absent) into card templates
+// captured from the v3 source. Runs in the browser and, once, at build time so
+// the shipped HTML already carries published content. Needs readResourceCMS,
+// sortResourceUpdates and `fallback` in scope.
+var roots = ["ts-resources","ts-resources-p2"].map(function (id) { return document.getElementById(id); }).filter(Boolean);
+if (!roots.length) return;
+var one = function (selector) { for (var i = 0; i < roots.length; i++) { var el = roots[i].querySelector(selector); if (el) return el; } return null; };
+var all = function (selector) { var list = []; roots.forEach(function (root) { list.push.apply(list, root.querySelectorAll(selector)); }); return list; };
+var HOST = 'https://www.topsort.com';
+function absolute(href) {
+  if (!href || !String(href).trim() || href === '#') return '';
+  try { var u = new URL(String(href).trim(), HOST + '/'); return /^https?:$/.test(u.protocol) ? u.href : ''; } catch (e) { return ''; }
+}
+function isExternal(href) { return href !== HOST && href.indexOf(HOST + '/') !== 0; }
+function time(e) { var d = String(e.date || '').trim(); var t = /\b\d{4}\b/.test(d) ? Date.parse(d) : NaN; return isFinite(t) ? t : -Infinity; }
+function swap(el, states, on) {
+  if (!el || !states) return;
+  (on ? states[1] : states[0]).forEach(function (c) { el.classList.remove(c); });
+  (on ? states[0] : states[1]).forEach(function (c) { el.classList.add(c); });
+}
+var statesOf = function (el) { return el ? JSON.parse(el.getAttribute('data-ts-states') || '{}') : {}; };
+
+// Content: every CMS list present on the page wins over the snapshot.
+var hosted = readResourceCMS(document);
+var categories = ['Customers', 'Opinion', 'Product Updates', 'Research', 'Press Room', 'News'];
+var hasNewsCMS = !!document.querySelector('.cms-customers,.cms-opinions,.cms-updates,.cms-press,.cms-research,.cms-news,.cms-videos,.cms-events');
+var entries = [];
+categories.forEach(function (category) {
+  var live = hosted.filter(function (e) { return e.category === category; });
+  entries.push.apply(entries, live.length || (category === 'News' && hasNewsCMS) ? live : fallback.filter(function (e) { return e.category === category && (category !== 'News' || e.companyNews); }));
+});
+// Events have no CMS collection: they are the event cards on the page.
+all('[data-rv-event]').forEach(function (el, i) {
+  var eventEntry = {id: 'Events-' + i, category: 'Events', tag: el.getAttribute('data-rv-event-tag') || 'Event', title: el.getAttribute('data-rv-event'), summary: el.getAttribute('data-rv-event-summary') || '', date: el.getAttribute('data-rv-event-date') || '', meta: el.getAttribute('data-rv-event-place') || '', href: el.getAttribute('href')};
+  // The main event card is corrected by the page footer after this index is built.
+  if (eventEntry.title === 'Topsort Fall Update 2026' && /^(?:https:\/\/(?:www\.)?topsort\.com)?\/fall-update-2026\/?$/.test(eventEntry.href || '')) {
+    eventEntry.tag = 'Event recap';
+    eventEntry.href = 'https://www.topsort.com/newsroom/topsort-fall-update-2026-recap';
+  }
+  entries.push(eventEntry);
+});
+var verifiedPressLinks = {"Topsort Brings Retailer and Marketplace Advertiser Programs to ChatGPT":"/post/openai-ads-integration","Insights":"/post/introducing-insights-ai-powered-analytics-for-marketplace-performance","Analytics redesigned":"/post/introducing-redesigned-analytics-reports-in-topsort","Topsort Introduces T‑Brain, an Enterprise Agentic Commerce Platform Powered by a Large Commerce Model":"https://www.prweb.com/releases/topsort-unveils-tbrain-a-commerce-specific-foundation-model-for-enterprise-decision-making-302893991.html","Topsort Fall Update 2026 Recap: From Agentic Commerce Control to Large Commerce Model": "/newsroom/topsort-fall-update-2026-recap", "Topsort Brings AI-Native Intelligence Across the Commerce Journey": "https://www.accessnewswire.com/newsroom/en/computers-technology-and-internet/topsort-brings-ai-native-intelligence-across-the-commerce-journey-1226076", "Topsort Expands Beyond Retail Media With Enterprise Commerce AI": "https://www.accessnewswire.com/newsroom/en/computers-technology-and-internet/topsort-expands-beyond-retail-media-with-enterprise-commerce-ai-1225099", "Product update-Universal Ads": "https://www.prweb.com/releases/topsort-expands-commerce-media-beyond-owned-surfaces-with-universal-ads-302880394.html", "Fall Update Expand / Launch: Topsort Brings Global Commerce Leaders Together in Boston for Its Annual Product Gathering": "https://www.businesswire.com/news/home/20260928051697/en/", "Fall Update / NEXT 2026 First Announcement": "https://www.businesswire.com/news/home/20260915636147/en/Topsort-Brings-Global-Commerce-Leaders-Together-in-Boston-for-Its-Annual-Product-Gathering", "Topsort Partners with CDON to Power Marketplace-Native Retail Media Across the NordicsShare": "https://www.businesswire.com/news/home/20260902129510/en/Topsort-Partners-with-CDON-to-Power-Marketplace-Native-Retail-Media-Across-the-Nordics", "Topsort Partners with 1stDibs to Advance Commerce Media Infrastructure for Luxury Ecommerce": "http://martech-pulse.com/news/topsort-partners-with-1stdibs-to-advance-commerce-media-infrastructure-for-luxury-ecommerce/"};
+var unique = new Map();
+entries.forEach(function (e) {
+  var href = absolute(e.href), key = e.category + '|' + e.title;
+  if (href === HOST + '/resources' || href === HOST + '/resources/') href = '';
+  if (!href && verifiedPressLinks[e.title]) href = absolute(verifiedPressLinks[e.title]);
+  // A placeholder CMS URL can use the verified URL of the same news record.
+  // Valid CMS links always win; never guess a URL from the title.
+  if (!href && e.companyNews) {
+    var published = fallback.find(function (record) { return record.companyNews && record.title === e.title && absolute(record.href); });
+    if (published) href = absolute(published.href);
+  }
+  if (e.title && (href || e.companyNews) && !unique.has(key)) unique.set(key, Object.assign({}, e, {href: href}));
+});
+entries=sortResourceUpdates(Array.from(unique.values()));
+var byCategory = function (category) { return entries.filter(function (e) { return e.category === category; }); };
+
+// Templates: one captured card of each kind, with data-rv-f field hooks.
+var templates = {};
+all('[data-rv-template]').forEach(function (t) { templates[t.getAttribute('data-rv-template')] = t; });
+function outlet(e) { try { return new URL(e.href).hostname.replace(/^www\./, ''); } catch (err) { return ''; } }
+function display(e, field) {
+  if (field === 'outlet') return outlet(e);
+  if (field === 'meta' && e.category === 'Customers') return [e.industry, e.region].filter(Boolean).join(' · ');
+  return e[field] || '';
+}
+function fill(name, e, index) {
+  var node = templates[name].cloneNode(true);
+  node.removeAttribute('data-rv-template');
+  if (node.hasAttribute('data-rv-reveal')) {
+    node.removeAttribute('data-rv-reveal');
+    if (index !== undefined) node.setAttribute('data-ts-reveal', String(Math.min(index, 5) * 60));
+  }
+  var link = node.matches('a') ? node : node.querySelector('a');
+  if (link && e.href) {
+    link.setAttribute('href', e.href);
+    if (isExternal(e.href)) { link.setAttribute('target', '_blank'); link.setAttribute('rel', 'noopener noreferrer'); }
+    else { link.removeAttribute('target'); link.removeAttribute('rel'); }
+  }
+  node.querySelectorAll('[data-rv-f]').forEach(function (el) {
+    var field = el.getAttribute('data-rv-f'), value = display(e, field);
+    el.removeAttribute('data-rv-f');
+    if (field === 'image') {
+      var src = absolute(value);
+      if (src) { el.setAttribute('src', src); el.setAttribute('alt', el.hasAttribute('data-rv-alt') ? e.title : ''); el.removeAttribute('data-rv-alt'); node.querySelectorAll('[data-rv-without-image]').forEach(function (x) { x.remove(); }); }
+      else { node.querySelectorAll('[data-rv-with-image]').forEach(function (x) { x.remove(); }); var frame = el.parentElement; if (frame && frame.children.length === 1) frame.remove(); else el.remove(); }
+    } else if (!value && el.hasAttribute('data-rv-optional')) el.remove();
+    else { el.textContent = value; el.removeAttribute('data-rv-optional'); }
+  });
+  if (name === 'story') {
+    var company = e.company || e.tag || e.title;
+    var words = ' ' + [e.company,e.title,e.href].join(' ').toLowerCase().replace(/[^a-z0-9]+/g,' ') + ' ';
+    var labels = {cdon:'CDON',obi:'OBI','1stdibs':'1stDibs',falabella:'Falabella',heb:'H-E-B',weee:'Weee!',liverpool:'Liverpool',doordash:'DoorDash',coles:'Coles',cencosud:'Cencosud',poshmark:'Poshmark',magalu:'Magalu',elgrocer:'ElGrocer',justeat:'Just Eat Takeaway',ambev:'Ambev'};
+    var key = Object.keys(labels).find(function(k){return words.indexOf(' '+k+' ')>=0;}) || company.toLowerCase().replace(/[^a-z0-9]/g,'');
+    if (/\bjust eat\b/.test(words)) key='justeat';
+    if (/\bh e b\b/.test(words)) key='heb';
+    if (labels[key]) company=labels[key];
+    var logo = node.querySelector('[data-rv-logo]'), brand = node.querySelector('[data-rv-brand]');
+    var src = key === 'ambev' ? '' : storyLogos[key];
+    brand.textContent = company;
+    if (src) { logo.src = src; logo.alt = company; brand.hidden = true; logo.onerror = function () { logo.hidden = true; brand.hidden = false; }; }
+    else logo.hidden = true;
+  }
+  node.querySelectorAll('[data-rv-with-image],[data-rv-without-image]').forEach(function (x) { x.removeAttribute('data-rv-with-image'); x.removeAttribute('data-rv-without-image'); });
+  if (link && !e.href) {
+    node.querySelectorAll('[data-rv-news-arrow]').forEach(function (el) { el.remove(); });
+    if (link === node) {
+      var plain = document.createElement('div');
+      Array.from(node.attributes).forEach(function (a) { if (!['href','target','rel'].includes(a.name)) plain.setAttribute(a.name,a.value); });
+      plain.append.apply(plain, Array.from(node.childNodes)); node = plain;
+      var title = node.querySelector('h3');
+      if (title) { var tail = node.lastElementChild; if (tail !== title && tail.querySelector('svg')) tail.remove(); }
+    } else link.replaceWith.apply(link, Array.from(link.childNodes));
+  }
+  return node;
+}
+function place(container, nodes) { if (!container) return; container.replaceChildren.apply(container, nodes); }
+var view = {vertical: 'All verticals', customers: 6, opinion: 3, press: 6};
+var PAGE = {customers: 6, opinion: 3, opinionMax: 6, press: 6};
+
+function customerList() {
+  return byCategory('Customers').filter(function (e) { return view.vertical === 'All verticals' || e.industry === view.vertical; });
+}
+function renderVerticals() {
+  var box = one('[data-rv-verticals]');
+  if (!box) return;
+  var counts = {};
+  byCategory('Customers').forEach(function (e) { if (e.industry) counts[e.industry] = (counts[e.industry] || 0) + 1; });
+  var names = ['All verticals'].concat(Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a] || a.localeCompare(b); }));
+  if (names.indexOf(view.vertical) < 0) view.vertical = 'All verticals';
+  var states = statesOf(box);
+  place(box, names.map(function (name) {
+    var b = templates.pill.cloneNode(true);
+    b.removeAttribute('data-rv-template');
+    b.textContent = name;
+    b.setAttribute('data-rv-vertical', name);
+    b.setAttribute('aria-pressed', String(name === view.vertical));
+    swap(b, states.pill, name === view.vertical);
+    return b;
+  }));
+}
+function setMore(name, visible, expanded, label) {
+  var button = one('[data-rv-more="' + name + '"]');
+  if (!button) return;
+  button.parentElement.hidden = !visible;
+  button.setAttribute('aria-expanded', String(expanded));
+  var text = button.querySelector('[data-rv-more-label]');
+  if (text) text.textContent = label;
+  var arrow = button.querySelector('svg');
+  if (arrow) arrow.style.setProperty('transform', expanded ? 'rotate(-90deg)' : 'rotate(90deg)', 'important');
+}
+function renderCustomers() {
+  var list = customerList();
+  place(one('[data-rv-customer-grid]'), list.length ? list.slice(0, view.customers).map(function (e, i) { return fill('story', e, i); }) : [fill('customers-empty', {})]);
+  var everything = view.customers >= list.length;
+  setMore('customers', list.length > PAGE.customers, everything, everything ? 'Show less' : 'See all customer stories');
+}
+function renderOpinion() {
+  var list = byCategory('Opinion').slice(0, PAGE.opinionMax);
+  place(one('[data-rv-opinion-grid]'), list.map(function (e, i) { var card = fill('opinion', e); card.hidden = i >= view.opinion; return card; }));
+  var open = view.opinion > PAGE.opinion;
+  setMore('opinion', list.length > PAGE.opinion, open, open ? 'Show less' : 'See all industry insights');
+}
+function renderPress() {
+  var list = byCategory('Press Room');
+  place(one('[data-rv-press-list]'), list.slice(0, view.press).map(function (e) { return fill('press', e); }));
+  setMore('press', list.length > view.press, false, 'Show more coverage');
+}
+function renderNews() {
+  var list = byCategory('News').filter(function (e) { return e.companyNews; }).sort(function (a,b) { var x=time(a),y=time(b);return x===y?0:x>y?-1:1; });
+  place(one('[data-rv-news-list]'), list.map(function (e) { return fill('news',e); }));
+  var empty = one('[data-rv-news-empty]'); if (empty) empty.hidden = list.length > 0;
+}
+function renderUpdates() { place(one('[data-rv-updates-list]'), byCategory('Product Updates').map(function(e,i){return fill('opinion',e,i);})); }
+function renderAll() { renderVerticals(); renderCustomers(); renderOpinion(); renderUpdates(); renderNews(); renderPress(); }
+renderAll();
+
+// Interactions for the /resources embed, mirroring source/src/pages/Resources.tsx:
+// search and category filters, rotating popular searches, the customer
+// vertical filter, "see all" toggles, the past-event carousel, the section
+// rail and the hero aurora. Runs after render.js in the same scope.
+var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+var section = function (name) { return one('[data-rv-section="' + name + '"]'); };
+var goTo = function (name) { var el = section(name); if (el) el.scrollIntoView({behavior: reduced.matches ? 'auto' : 'smooth', block: 'start'}); };
+
+// Search and filters: while either is active the editorial sections give way
+// to one results grid, as in the source.
+var query = one('[data-rv-search]'), results = one('[data-rv-results]'), grid = one('[data-rv-results-grid]');
+var count = one('[data-rv-count]'), forLabel = one('[data-rv-for]'), inLabel = one('[data-rv-in]'), empty = one('[data-rv-empty]'), clear = one('[data-rv-clear]');
+var filters = one('[data-rv-filters]'), track = one('[data-rv-track]'), indicator = one('[data-rv-indicator]'), popular = one('[data-rv-popular]');
+var filterStates = statesOf(filters).button;
+var active = 'All';
+function moveIndicator() {
+  var button = one('[data-rv-filter="' + active + '"]');
+  if (!indicator || !button) return;
+  indicator.style.setProperty('left', button.offsetLeft + 'px', 'important');
+  indicator.style.setProperty('width', button.offsetWidth + 'px', 'important');
+  indicator.style.setProperty('opacity', '1', 'important');
+}
+function search() {
+  var raw = query.value.trim(), q = raw.toLocaleLowerCase(), searching = q.length > 0 || active !== 'All';
+  all('[data-rv-editorial]').forEach(function (el) { el.hidden = searching; });
+  results.hidden = !searching;
+  clear.hidden = !searching;
+  all('[data-rv-filter]').forEach(function (b) {
+    var on = b.getAttribute('data-rv-filter') === active;
+    b.setAttribute('aria-pressed', String(on));
+    swap(b, filterStates, on);
+  });
+  moveIndicator();
+  if (popular) popular.hidden = !!raw || document.activeElement === query;
+  if (!searching) return;
+  var matches = entries.filter(function (e) {
+    return (active === 'All' || e.category === active) && [e.title, e.summary, e.company, e.tag, e.meta, e.category].join(' ').toLocaleLowerCase().indexOf(q) >= 0;
+  });
+  count.textContent = matches.length + ' ' + (matches.length === 1 ? 'result' : 'results');
+  forLabel.hidden = !q; forLabel.textContent = 'for “' + raw + '”';
+  inLabel.hidden = active === 'All'; inLabel.textContent = 'in ' + active;
+  place(grid, matches.map(function (e) { return fill(e.metric ? 'entry-metric' : 'entry', e); }));
+  grid.hidden = !matches.length;
+  empty.hidden = matches.length > 0;
+}
+query.addEventListener('input', search);
+query.addEventListener('focus', function () { if (popular) popular.hidden = true; });
+query.addEventListener('blur', function () { if (popular) popular.hidden = !!query.value.trim(); });
+all('[data-rv-filter]').forEach(function (b) { b.addEventListener('click', function () { active = b.getAttribute('data-rv-filter'); search(); }); });
+clear.addEventListener('click', function () { query.value = ''; active = 'All'; search(); query.focus(); });
+all('[data-rv-jump]').forEach(function (b) {
+  b.addEventListener('click', function (event) {
+    if (b.matches('a') && (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0)) return;
+    event.preventDefault();
+    var target = b.getAttribute('data-rv-jump');
+    if (active !== 'All' || query.value) { active = 'All'; query.value = ''; search(); }
+    if (target === 'news' && location.hash !== '#news') history.pushState(null, '', '#news');
+    goTo(target);
+  });
+});
+window.addEventListener('resize', moveIndicator);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(moveIndicator);
+
+// Popular searches rotate three at a time; the category-like terms open that
+// category instead of a literal text search.
+// Suggestions come from the records actually searchable on this page.
+var terms = ["DoorDash", "Cannes", "Build vs Buy", "OpenAI Ads", "Commerce media", "Migrations", "Developer Day", "Attribution", "Coles"];
+var aliases = {};
+var termIndex = 0, chipBox = one('[data-rv-terms]');
+all('[data-rv-term]').forEach(function (b, i) { b.textContent = terms[i % terms.length] || ''; b.hidden = !terms.length; });
+all('[data-rv-term]').forEach(function (b) {
+  b.addEventListener('mousedown', function (ev) { ev.preventDefault(); });
+  b.addEventListener('click', function () {
+    var term = b.textContent.trim();
+    if (aliases[term]) { active = aliases[term]; query.value = ''; } else query.value = term;
+    search();
+  });
+});
+setInterval(function () {
+  if (document.hidden || reduced.matches || !chipBox || !terms.length) return;
+  chipBox.style.setProperty('opacity', '0', 'important');
+  setTimeout(function () {
+    termIndex = (termIndex + 3) % terms.length;
+    all('[data-rv-term]').forEach(function (b, i) { b.textContent = terms[(termIndex + i) % terms.length]; });
+    chipBox.style.setProperty('opacity', '1', 'important');
+  }, 320);
+}, 2880);
+
+// Customer vertical filter and the "see all" toggles.
+var verticals = one('[data-rv-verticals]');
+if (verticals) verticals.addEventListener('click', function (ev) {
+  var b = ev.target.closest('[data-rv-vertical]');
+  if (!b) return;
+  view.vertical = b.getAttribute('data-rv-vertical'); view.customers = PAGE.customers;
+  renderVerticals(); renderCustomers();
+});
+all('[data-rv-more]').forEach(function (b) {
+  b.addEventListener('click', function (event) {
+    var name = b.getAttribute('data-rv-more');
+    var keyboard = event.detail === 0;
+    var selectors = {customers:'[data-rv-customer-grid]',opinion:'[data-rv-opinion-grid]',press:'[data-rv-press-list]'};
+    var grid = one(selectors[name] || '[data-rv-more-nonexistent]');
+    var oldCount = grid ? Array.from(grid.children).filter(function(card){return !card.hidden;}).length : 0;
+    var collapsing = false;
+    if (name === 'customers') { collapsing = view.customers >= customerList().length; view.customers = collapsing ? PAGE.customers : customerList().length; renderCustomers(); if (collapsing && !keyboard) goTo('customers'); }
+    if (name === 'opinion') { collapsing = view.opinion > PAGE.opinion; view.opinion = collapsing ? PAGE.opinion : PAGE.opinionMax; renderOpinion(); }
+    if (name === 'press') { view.press += PAGE.press; renderPress(); }
+    if (!keyboard) return;
+    if (collapsing) { b.focus(); return; }
+    if (grid) {
+      var card = Array.from(grid.children).filter(function(child){return !child.hidden;})[oldCount];
+      var selector = 'a[href],button:not([disabled]),[tabindex="0"]';
+      var target = card && (card.matches(selector) ? card : card.querySelector(selector));
+      if (target) target.focus();
+    }
+  });
+});
+
+// Past events: cross-fade every six seconds, dots jump to a slide.
+var slides = all('[data-rv-slide]'), dots = all('[data-rv-dot]'), dotStates = statesOf(one('[data-rv-carousel]')).dot, slide = 0;
+function showSlide(i) {
+  slide = i;
+  slides.forEach(function (s, k) {
+    var on = k === i;
+    s.style.setProperty('opacity', on ? '1' : '0', 'important');
+    s.style.setProperty('pointer-events', on ? 'auto' : 'none', 'important');
+    s.setAttribute('aria-hidden', String(!on));
+    if (on) s.removeAttribute('tabindex'); else s.setAttribute('tabindex', '-1');
+  });
+  dots.forEach(function (d, k) { swap(d, dotStates, k === i); d.setAttribute('aria-pressed', String(k === i)); });
+}
+dots.forEach(function (d, k) { d.addEventListener('click', function () { showSlide(k); }); });
+if (slides.length > 1) {
+  showSlide(0);
+  setInterval(function () { if (!document.hidden && !reduced.matches) showSlide((slide + 1) % slides.length); }, 6000);
+}
+
+// Section rail: highlight the section under the upper third of the screen,
+// and step aside while the page content is out of view (host footer).
+var rail = one('[data-rv-rail]'), railStates = statesOf(rail);
+var railButtons = all('[data-rv-rail] [data-rv-jump]');
+var aurora = one('[data-rv-aurora]'), hero = one('[data-ts-hero]');
+var frame = 0;
+function onScroll() {
+  frame = 0;
+  var vh = window.innerHeight;
+  if (rail) {
+    var current = railButtons[0] && railButtons[0].getAttribute('data-rv-jump');
+    railButtons.forEach(function (b) { var s = section(b.getAttribute('data-rv-jump')); if (s && s.getBoundingClientRect().top <= vh * 0.35) current = b.getAttribute('data-rv-jump'); });
+    railButtons.forEach(function (b) {
+      var on = b.getAttribute('data-rv-jump') === current;
+      swap(b.children[0], railStates.line, on); swap(b.children[1], railStates.label, on);
+      if (on) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+    });
+    var first = roots[0].getBoundingClientRect(), last = roots[roots.length - 1].getBoundingClientRect(), box = rail.getBoundingClientRect();
+    rail.toggleAttribute('data-rv-away', first.top > box.top || last.bottom < box.bottom + 24);
+  }
+  // ScrollAurora: drift up and grow while the hero scrolls away.
+  if (aurora && hero) {
+    if (reduced.matches) { ['transform', 'opacity'].forEach(function (p) { aurora.style.removeProperty(p); }); }
+    else {
+      var r = hero.getBoundingClientRect(), p = Math.min(1, Math.max(0, -r.top / r.height));
+      aurora.style.setProperty('transform', 'translateY(' + (-28 * p) + '%) scale(' + (1 + 0.3 * p) + ')', 'important');
+      aurora.style.setProperty('opacity', String(p <= 0.85 ? 1 - (0.45 / 0.85) * p : 0.55 - 0.3 * ((p - 0.85) / 0.15)), 'important');
+    }
+  }
+}
+window.addEventListener('scroll', function () { if (!frame) frame = requestAnimationFrame(onScroll); }, {passive: true});
+window.addEventListener('resize', function () { if (!frame) frame = requestAnimationFrame(onScroll); });
+search();
+onScroll();
+// Menu/footer deep links work on load and after changing filters on this page.
+function followSectionHash() {
+  var name = location.hash.slice(1);
+  if (!section(name)) return;
+  active = 'All'; query.value = ''; search(); goTo(name);
+}
+window.addEventListener('hashchange', followSectionHash);
+window.addEventListener('load', followSectionHash, {once:true});
+document.addEventListener('click', function (event) {
+  if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+  var link = event.target.closest('a[href]');
+  if (!link) return;
+  var url = new URL(link.href, location.href);
+  if (url.pathname !== location.pathname || !url.hash || !section(url.hash.slice(1))) return;
+  if (url.origin !== location.origin && !['topsort.com','www.topsort.com'].includes(url.hostname)) return;
+  event.preventDefault();
+  history.pushState(null, '', url.hash); followSectionHash();
+});
+if (location.hash) requestAnimationFrame(followSectionHash);
+};
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run, {once: true}); else run();
+})();
+</script>
