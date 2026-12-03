@@ -18,8 +18,11 @@
 @media(min-width:768px){#ts-prd-tomi [data-ts-hero="image"] [data-ts-reveal="0"]{padding-top:43px!important}}
 @media(min-width:1024px){#ts-prd-tomi [data-ts-hero="image"] [data-ts-reveal="0"]{padding-top:105px!important}}
 
-/* English corporate desktop: align the settled navbar-to-H1 gap with the 153px reference. */
-@media(min-width:1024px){html:lang(en) #ts-prd-tomi [data-ts-hero="image"] [data-ts-reveal="0"]{padding-top:116px!important}}
+/* English corporate desktop: center the complete copy group within the hero's available height, retaining existing navbar clearance and artwork. */
+@media(min-width:1024px){
+  html:lang(en) #ts-prd-tomi [data-ts-hero="image"]{align-items:center!important}
+  html:lang(en) #ts-prd-tomi [data-ts-hero="image"] [data-ts-reveal="0"]{padding-top:0!important;text-align:left!important}
+}
 </style>
 <style id="ts-tomi-related-products-navigation">
 #ts-prd-tomi-p2 [data-ts-carousel]{overflow-x:auto!important;scroll-snap-type:x proximity;overscroll-behavior-x:contain;scrollbar-color:rgba(155,163,172,.5) transparent;scrollbar-width:thin}

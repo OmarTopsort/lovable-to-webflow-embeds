@@ -17,8 +17,11 @@
 #ts-prd-toppie-dsp [data-ts-hero="image"] [data-ts-reveal="0"]{padding-top:67px!important}
 @media(min-width:1024px){#ts-prd-toppie-dsp [data-ts-hero="image"] [data-ts-reveal="0"]{padding-top:129px!important}}
 
-/* English corporate desktop: align the settled navbar-to-H1 gap with the 153px reference. */
-@media(min-width:1024px){html:lang(en) #ts-prd-toppie-dsp [data-ts-hero="image"] [data-ts-reveal="0"]{padding-top:116px!important}}
+/* English corporate desktop: center the complete copy group within the hero's available height, retaining existing navbar clearance and artwork. */
+@media(min-width:1024px){
+  html:lang(en) #ts-prd-toppie-dsp [data-ts-hero="image"]{align-items:center!important}
+  html:lang(en) #ts-prd-toppie-dsp [data-ts-hero="image"] [data-ts-reveal="0"]{padding-top:0!important;text-align:left!important}
+}
 </style>
 <style id="ts-toppie-dsp-related-products-navigation">
 #ts-prd-toppie-dsp-p2 [data-ts-carousel]{overflow-x:auto!important;scroll-snap-type:x proximity;overscroll-behavior-x:contain;scrollbar-color:rgba(155,163,172,.5) transparent;scrollbar-width:thin}

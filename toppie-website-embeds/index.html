@@ -951,7 +951,12 @@ button.ts-tpb-selpreview-head { display: flex !important; align-items: center !i
       return;
     }
     var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) { entry.target.classList.toggle('ts-tpb-in', entry.isIntersecting); });
+      entries.forEach(function (entry) {
+        entry.target.classList.toggle('ts-tpb-in', entry.isIntersecting);
+        // The top Explore CTA's translated box crosses its own observer boundary.
+        // Keep its entrance reveal, then stop observing this one button so it cannot oscillate.
+        if (entry.isIntersecting && entry.target.matches('.ts-tpb-hero .ts-tpb-cta-row > a.ts-tpb-btn-primary[href="#ts-tpb-explore"]')) io.unobserve(entry.target);
+      });
     }, { rootMargin: '-4% 0px -8% 0px', threshold: 0 });
     var i = 0;
     all(selector).forEach(function (el) {
