@@ -1,0 +1,94 @@
+<!-- API page: keep animated pointer rows, show a stable scrollable row for keyboard and reduced motion. -->
+<style>
+.logo-loop-wrap[data-ts-api-static-row] {
+  justify-content: flex-start !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  scroll-behavior: auto !important;
+}
+.logo-loop-wrap[data-ts-api-static-row] > :is(.logo-loop-1, .logo-loop-2) {
+  animation: none !important;
+  transform: none !important;
+  flex: 0 0 auto;
+  width: max-content;
+}
+.logo-loop-wrap[data-ts-api-static-row] [data-ts-api-card-copy] { display: none !important; }
+.logo-loop-wrap[data-ts-api-static-row] .logo_list-4:not([data-ts-api-card-copy]) {
+  display: flex;
+  flex: 0 0 auto;
+  width: max-content;
+  padding-inline: 8px;
+}
+.logo-loop-wrap[data-ts-api-static-row] .logo_list-4 > a.gradient-card {
+  flex: 0 0 min(26rem, calc(100vw - 24px));
+  width: min(26rem, calc(100vw - 24px));
+  min-width: 0;
+}
+.logo-loop-wrap[data-ts-api-static-row] a.gradient-card:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: -5px;
+}
+</style>
+<script>
+(function () {
+  function setUpApiKeyboardRows() {
+    if (document.documentElement.getAttribute('data-wf-page') !== '65fdf319a8be02b9051a4375') return;
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    ['.logo-loop-2', '.logo-loop-1'].forEach(function (selector, i) {
+      var tracks = document.querySelectorAll('.logo-loop-wrap > ' + selector);
+      if (tracks.length !== 1) return;
+      var track = tracks[0];
+      var row = track.parentElement;
+      var lists = Array.from(track.children);
+      if (lists.length !== 2 || !lists.every(function (list) { return list.classList.contains('logo_list-4'); })) return;
+      var main = lists[0], copy = lists[1];
+      var hasSameCards = main.children.length === i + 5 && copy.children.length === i + 5 &&
+        Array.from(main.children).every(function (card, j) {
+          var again = copy.children[j];
+          return card.matches('a.gradient-card') && again.matches('a.gradient-card') &&
+            card.getAttribute('href') === again.getAttribute('href');
+        });
+      if (!hasSameCards) return;
+      copy.setAttribute('data-ts-api-card-copy', '');
+      copy.querySelectorAll('a[href]').forEach(function (link) { link.tabIndex = -1; });
+      function showStatic(useStatic) {
+        var wasStatic = row.hasAttribute('data-ts-api-static-row');
+        if (wasStatic === useStatic) return;
+        if (useStatic) row.setAttribute('data-ts-api-static-row', '');
+        else {
+          row.scrollLeft = 0;
+          row.removeAttribute('data-ts-api-static-row');
+        }
+      }
+      function reveal(link) {
+        if (document.activeElement !== link || !row.hasAttribute('data-ts-api-static-row')) return;
+        var card = link.getBoundingClientRect(), clip = row.getBoundingClientRect();
+        var left = clip.left + 6, right = clip.left + row.clientWidth - 6;
+        if (card.width > right - left || card.left < left) row.scrollLeft += card.left - left;
+        else if (card.right > right) row.scrollLeft += card.right - right;
+      }
+      row.addEventListener('focusin', function (event) {
+        var link = event.target;
+        if (!main.contains(link) || !link.matches('a.gradient-card[href]:focus-visible')) return;
+        showStatic(true);
+        reveal(link);
+        window.requestAnimationFrame(function () { reveal(link); });
+      });
+      row.addEventListener('focusout', function (event) {
+        if (!row.contains(event.relatedTarget)) showStatic(reduceMotion.matches);
+      });
+      function syncMotion() {
+        var current = document.activeElement;
+        showStatic(reduceMotion.matches || (main.contains(current) && current.matches(':focus-visible')));
+      }
+      reduceMotion.addEventListener('change', syncMotion);
+      syncMotion();
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', setUpApiKeyboardRows, { once: true });
+  } else {
+    setUpApiKeyboardRows();
+  }
+})();
+</script>
