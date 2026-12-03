@@ -1,11 +1,4 @@
 <!-- Active /resources archive: existing index/render/interaction embed (not the separate /resources-new review page). Replace Webflow HTML Embed 977d802c-bc2f-a68b-cf20-b0d98aa157eb with the script below. -->
-<style>
-/* Keep the sticky filter track one scrollable row. Inset the keyboard
-   outline so the overflow clip cannot cut its top, bottom or end edges. */
-.ts-rv [data-rv-track]{min-width:0!important;flex-wrap:nowrap!important;scroll-padding-inline:6px!important}
-.ts-rv [data-rv-track]>:is([data-rv-filter],[data-rv-jump]){flex-shrink:0!important}
-.ts-rv [data-rv-track]>:is([data-rv-filter],[data-rv-jump]):focus-visible{outline:2px solid #529bfb!important;outline-offset:-3px!important}
-</style>
 <script>
 (function () {
 var run = function () {
@@ -81,13 +74,7 @@ categories.forEach(function (category) {
 });
 // Events have no CMS collection: they are the event cards on the page.
 all('[data-rv-event]').forEach(function (el, i) {
-  var eventEntry = {id: 'Events-' + i, category: 'Events', tag: el.getAttribute('data-rv-event-tag') || 'Event', title: el.getAttribute('data-rv-event'), summary: el.getAttribute('data-rv-event-summary') || '', date: el.getAttribute('data-rv-event-date') || '', meta: el.getAttribute('data-rv-event-place') || '', href: el.getAttribute('href')};
-  // The main event card is corrected by the page footer after this index is built.
-  if (eventEntry.title === 'Topsort Fall Update 2026' && /^(?:https:\/\/(?:www\.)?topsort\.com)?\/fall-update-2026\/?$/.test(eventEntry.href || '')) {
-    eventEntry.tag = 'Event recap';
-    eventEntry.href = 'https://www.topsort.com/newsroom/topsort-fall-update-2026-recap';
-  }
-  entries.push(eventEntry);
+  entries.push({id: 'Events-' + i, category: 'Events', tag: el.getAttribute('data-rv-event-tag') || 'Event', title: el.getAttribute('data-rv-event'), summary: el.getAttribute('data-rv-event-summary') || '', date: el.getAttribute('data-rv-event-date') || '', meta: el.getAttribute('data-rv-event-place') || '', href: el.getAttribute('href')});
 });
 var verifiedPressLinks = {"Topsort Brings Retailer and Marketplace Advertiser Programs to ChatGPT":"/post/openai-ads-integration","Insights":"/post/introducing-insights-ai-powered-analytics-for-marketplace-performance","Analytics redesigned":"/post/introducing-redesigned-analytics-reports-in-topsort","Topsort Introduces T‑Brain, an Enterprise Agentic Commerce Platform Powered by a Large Commerce Model":"https://www.prweb.com/releases/topsort-unveils-tbrain-a-commerce-specific-foundation-model-for-enterprise-decision-making-302893991.html","Topsort Fall Update 2026 Recap: From Agentic Commerce Control to Large Commerce Model": "/newsroom/topsort-fall-update-2026-recap", "Topsort Brings AI-Native Intelligence Across the Commerce Journey": "https://www.accessnewswire.com/newsroom/en/computers-technology-and-internet/topsort-brings-ai-native-intelligence-across-the-commerce-journey-1226076", "Topsort Expands Beyond Retail Media With Enterprise Commerce AI": "https://www.accessnewswire.com/newsroom/en/computers-technology-and-internet/topsort-expands-beyond-retail-media-with-enterprise-commerce-ai-1225099", "Product update-Universal Ads": "https://www.prweb.com/releases/topsort-expands-commerce-media-beyond-owned-surfaces-with-universal-ads-302880394.html", "Fall Update Expand / Launch: Topsort Brings Global Commerce Leaders Together in Boston for Its Annual Product Gathering": "https://www.businesswire.com/news/home/20260928051697/en/", "Fall Update / NEXT 2026 First Announcement": "https://www.businesswire.com/news/home/20260915636147/en/Topsort-Brings-Global-Commerce-Leaders-Together-in-Boston-for-Its-Annual-Product-Gathering", "Topsort Partners with CDON to Power Marketplace-Native Retail Media Across the NordicsShare": "https://www.businesswire.com/news/home/20260902129510/en/Topsort-Partners-with-CDON-to-Power-Marketplace-Native-Retail-Media-Across-the-Nordics", "Topsort Partners with 1stDibs to Advance Commerce Media Infrastructure for Luxury Ecommerce": "http://martech-pulse.com/news/topsort-partners-with-1stdibs-to-advance-commerce-media-infrastructure-for-luxury-ecommerce/"};
 var unique = new Map();
@@ -241,26 +228,6 @@ var count = one('[data-rv-count]'), forLabel = one('[data-rv-for]'), inLabel = o
 var filters = one('[data-rv-filters]'), track = one('[data-rv-track]'), indicator = one('[data-rv-indicator]'), popular = one('[data-rv-popular]');
 var filterStates = statesOf(filters).button;
 var active = 'All';
-// Reveal the complete focused chip without scrolling the page or selecting a filter.
-if (track) {
-  function revealFilterFocus() {
-    var chip = document.activeElement;
-    if (!chip || chip.parentElement !== track || !chip.matches('[data-rv-filter],[data-rv-jump]') || !chip.matches(':focus-visible')) return;
-    if (track.scrollWidth <= track.clientWidth) return;
-    var row = track.getBoundingClientRect();
-    var rect = chip.getBoundingClientRect();
-    var left = row.left + track.clientLeft, right = left + track.clientWidth;
-    var gutter = 6;
-    var delta = rect.left < left + gutter ? rect.left - left - gutter :
-      rect.right > right - gutter ? rect.right - right + gutter : 0;
-    if (delta) track.scrollTo({left:track.scrollLeft + delta,behavior:'instant'});
-  }
-  track.addEventListener('focusin', function () {
-    revealFilterFocus();
-    requestAnimationFrame(revealFilterFocus);
-  });
-  window.addEventListener('resize', revealFilterFocus);
-}
 function moveIndicator() {
   var button = one('[data-rv-filter="' + active + '"]');
   if (!indicator || !button) return;
@@ -343,24 +310,11 @@ if (verticals) verticals.addEventListener('click', function (ev) {
   renderVerticals(); renderCustomers();
 });
 all('[data-rv-more]').forEach(function (b) {
-  b.addEventListener('click', function (event) {
+  b.addEventListener('click', function () {
     var name = b.getAttribute('data-rv-more');
-    var keyboard = event.detail === 0;
-    var selectors = {customers:'[data-rv-customer-grid]',opinion:'[data-rv-opinion-grid]',press:'[data-rv-press-list]'};
-    var grid = one(selectors[name] || '[data-rv-more-nonexistent]');
-    var oldCount = grid ? Array.from(grid.children).filter(function(card){return !card.hidden;}).length : 0;
-    var collapsing = false;
-    if (name === 'customers') { collapsing = view.customers >= customerList().length; view.customers = collapsing ? PAGE.customers : customerList().length; renderCustomers(); if (collapsing && !keyboard) goTo('customers'); }
-    if (name === 'opinion') { collapsing = view.opinion > PAGE.opinion; view.opinion = collapsing ? PAGE.opinion : PAGE.opinionMax; renderOpinion(); }
+    if (name === 'customers') { view.customers = view.customers >= customerList().length ? PAGE.customers : customerList().length; renderCustomers(); if (view.customers === PAGE.customers) goTo('customers'); }
+    if (name === 'opinion') { view.opinion = view.opinion > PAGE.opinion ? PAGE.opinion : PAGE.opinionMax; renderOpinion(); }
     if (name === 'press') { view.press += PAGE.press; renderPress(); }
-    if (!keyboard) return;
-    if (collapsing) { b.focus(); return; }
-    if (grid) {
-      var card = Array.from(grid.children).filter(function(child){return !child.hidden;})[oldCount];
-      var selector = 'a[href],button:not([disabled]),[tabindex="0"]';
-      var target = card && (card.matches(selector) ? card : card.querySelector(selector));
-      if (target) target.focus();
-    }
   });
 });
 
