@@ -1,0 +1,30 @@
+<!-- API landing: keep the Modal card, but remove its broken documentation action. -->
+<style>
+a.gradient-card[data-ts-static-modal] { cursor: default !important; }
+a.gradient-card[data-ts-static-modal] > .v-wrap > .button-group.center { visibility: hidden !important; }
+</style>
+<script>
+(function () {
+  function makeModalCardsStatic() {
+    if (document.documentElement.getAttribute('data-wf-page') !== '65fdf319a8be02b9051a4375') return;
+    if (!/^\/(?:(?:es|pt)\/)?api\/?$/.test(window.location.pathname)) return;
+    var cards = Array.from(document.querySelectorAll('.logo-loop-2 .logo_list-4 > a.gradient-card[href="https://api.docs.topsort.com/api-reference/modal-api/get-vendor-jwt"]'));
+    if (cards.length !== 2 || cards[0].parentElement === cards[1].parentElement) return;
+    if (cards.some(function (card) {
+      return card.hasAttribute('tabindex') || card.hasAttribute('role') ||
+        card.querySelector('a, button, input, select, textarea, [tabindex]') ||
+        card.querySelectorAll(':scope > .v-wrap > .button-group.center').length !== 1;
+    })) return;
+    cards.forEach(function (card) {
+      card.removeAttribute('href');
+      card.removeAttribute('target');
+      card.setAttribute('data-ts-static-modal', '');
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', makeModalCardsStatic, { once: true });
+  } else {
+    makeModalCardsStatic();
+  }
+})();
+</script>
