@@ -23,6 +23,10 @@
        .cms-field-card-tag    -> Card Tag (native Text Block)
        .cms-field-summary     -> Description (native Text Block; legacy fallback)
        [data-cs-field="subtitle"] -> Subtitle (native Text Block; preferred, optional)
+       [data-cs-field="quote"] -> Quote (optional PlainText)
+       [data-cs-field="speaker-name"] -> Speaker name (optional PlainText)
+       [data-cs-field="speaker-title-company"] -> Speaker title/company (optional PlainText)
+     See customer-story-quote-fields.md for exact native bindings and review gate.
      Add Subtitle as an optional PlainText CMS field. Use only approved draft copy.
        .cms-field-industry    -> Industry > Name (native Text Block)
        img.cms-field-thumbnail-> Thumbnail Image (native Image)
@@ -46,7 +50,7 @@
      before Related stories. Publish to staging only unless production is approved.
      ══════════════════════════════════ -->
 
-<!-- ════════ PART 1 of 3 · CSS · 15,522 chars ════════ -->
+<!-- ════════ PART 1 of 3 · CSS · 21,020 chars ════════ -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
 <style>
 .ts-customer-story{--background:0 0% 100%;--foreground:222 23% 13%;--muted:216 30% 97%;--muted-foreground:215 14% 42%;--border:214 22% 88%;--primary:214 96% 65%;--primary-foreground:0 0% 100%;--home-blue:214 96% 65%;--home-ease:cubic-bezier(.16,1,.3,1);--home-card-shadow:0 12px 40px hsl(var(--home-blue) / .1);--story-hero-opacity:1;font-family:Poppins,system-ui,sans-serif !important;letter-spacing:0 !important;background:hsl(var(--background)) !important;color:hsl(var(--foreground)) !important}
@@ -215,6 +219,38 @@ html:lang(en) .ts-customer-story .ts-cs-cta a:focus-visible{outline:2px solid #3
 /* English 1stDibs launch story only: KK's requested body-size bold question. */
 html:lang(en) #ts-customer-story [data-cs-cta] > p.ts-cs-1stdibs-demo-question{font-family:Poppins,system-ui,sans-serif!important;font-size:16px!important;line-height:1.8!important;font-weight:700!important;overflow-wrap:break-word!important}
 </style>
+<style id="ts-cs-optional-quote-style">
+/* Denis's CustomerStory.css, Dec 3 2026. Scope to the new structured quote only. */
+#ts-customer-story .ts-cs-prose .ts-cs-structured-quote{
+  position:relative!important;max-width:680px!important;margin:48px 0!important;
+  padding:24px 0 24px 32px!important;border:0!important;background:hsl(var(--background))!important;
+}
+#ts-customer-story .ts-cs-prose .ts-cs-structured-quote::before{
+  content:""!important;position:absolute!important;left:0!important;top:0!important;bottom:0!important;
+  width:3px!important;background:hsl(var(--home-blue))!important;
+}
+#ts-customer-story .ts-cs-prose .ts-cs-structured-quote blockquote{
+  margin:0!important;padding:0!important;border:0!important;max-width:none!important;
+}
+#ts-customer-story .ts-cs-prose .ts-cs-structured-quote .ts-cs-structured-quote-text{
+  margin:0!important;padding:0!important;font-size:28px!important;line-height:1.4!important;
+  font-weight:500!important;font-style:normal!important;color:hsl(var(--foreground))!important;
+  white-space:pre-wrap!important;overflow-wrap:anywhere!important;
+}
+#ts-customer-story .ts-cs-prose .ts-cs-structured-quote-text::first-line{color:hsl(214 82% 45%)!important}
+#ts-customer-story .ts-cs-prose .ts-cs-structured-quote figcaption{
+  display:flex!important;flex-direction:column!important;gap:0!important;margin:28px 0 0!important;
+  padding:4px 0 0!important;font-size:14px!important;line-height:1.6!important;
+  font-style:normal!important;font-weight:400!important;color:hsl(var(--muted-foreground))!important;
+  overflow-wrap:anywhere!important;
+}
+#ts-customer-story .ts-cs-prose .ts-cs-structured-quote-name{font-weight:700!important;color:hsl(var(--foreground))!important}
+#ts-customer-story .ts-cs-prose .ts-cs-structured-quote-role{font-weight:400!important}
+@media(max-width:639px){
+  #ts-customer-story .ts-cs-prose .ts-cs-structured-quote{margin:36px 0!important;padding:20px 0 20px 20px!important}
+  #ts-customer-story .ts-cs-prose .ts-cs-structured-quote .ts-cs-structured-quote-text{font-size:22px!important}
+}
+</style>
 <!-- ════════ END PART 1 of 3 ════════ -->
 
 <!-- ════════ PART 2 of 3 · HTML · 3,252 chars ════════ -->
@@ -266,7 +302,7 @@ html:lang(en) #ts-customer-story [data-cs-cta] > p.ts-cs-1stdibs-demo-question{f
 </div>
 <!-- ════════ END PART 2 of 3 ════════ -->
 
-<!-- ════════ PART 3 of 3 · JS · 19,921 chars ════════ -->
+<!-- ════════ PART 3 of 3 · JS · 27,595 chars ════════ -->
 <script>
 function __tsCustomerStoryInit(){
 (function(){
@@ -402,6 +438,71 @@ function __tsCustomerStoryInit(){
     }else if(englishMetrics){metricsEl.hidden=true;metricsEl.setAttribute("data-cs-count","0");}
   }
 
+  // BEGIN OPTIONAL CASE STUDY QUOTE
+  // Native bindings are separate from the existing rich-text source.
+  function mountOptionalCaseStudyQuote(doc,body){
+    if(!body||body.querySelector("[data-cs-optional-quote]"))return;
+    function read(name){
+      var el=doc.querySelector('[data-cs-native] [data-cs-field="'+name+'"]');
+      if(!el||el.closest(".w-dyn-bind-empty,.w-condition-invisible"))return "";
+      var value=(el.textContent||"").trim();
+      return value.indexOf("{{")!==-1?"":value;
+    }
+    function normalized(value){
+      return String(value||"").normalize("NFKC").toLowerCase()
+        .replace(/[\u200B-\u200D\uFEFF]/g,"").replace(/['\u2018\u2019]/g,"")
+        .replace(/[^\p{L}\p{N}\p{M}]+/gu," ").trim();
+    }
+    function alreadyInBody(value){
+      var needle=normalized(value);
+      if(!needle)return false;
+      var longEnough=needle.split(" ").length>=4;
+      function contains(text){
+        var hay=normalized(text);
+        return hay===needle||(longEnough&&(" "+hay+" ").indexOf(" "+needle+" ")!==-1);
+      }
+      // Inspect existing prose without rewriting it. Match full word sequences,
+      // including quoted speech with an attribution between consecutive excerpts.
+      var candidates=[body].concat(Array.from(body.querySelectorAll("blockquote,q,p,li,div")));
+      return candidates.some(function(el){
+        if(el!==body&&el.closest("[hidden],.w-condition-invisible,.w-dyn-bind-empty"))return false;
+        if(contains(el.textContent)||contains(el.innerText))return true;
+        var text=el.textContent||"";
+        var speech=Array.from(text.matchAll(/[“"]([^“”"]+)[”"]|‘([^‘’]+)’/g)).map(function(m){return m[1]||m[2]||"";});
+        return speech.some(contains)||(speech.length>1&&contains(speech.join(" ")));
+      });
+    }
+    var quote=read("quote");
+    if(!quote||alreadyInBody(quote))return;
+    var figure=doc.createElement("figure");
+    figure.className="ts-cs-structured-quote";
+    figure.setAttribute("data-cs-optional-quote","");
+    var block=doc.createElement("blockquote"),text=doc.createElement("p");
+    text.className="ts-cs-structured-quote-text";
+    text.textContent=quote;
+    block.appendChild(text);
+    figure.appendChild(block);
+    var name=read("speaker-name"),role=read("speaker-title-company");
+    if(name||role){
+      var credit=doc.createElement("figcaption");
+      if(name){
+        var speaker=doc.createElement("span");
+        speaker.className="ts-cs-structured-quote-name";speaker.textContent=name;
+        credit.appendChild(speaker);
+      }
+      if(role){
+        var position=doc.createElement("span");
+        position.className="ts-cs-structured-quote-role";position.textContent=role;
+        credit.appendChild(position);
+      }
+      figure.appendChild(credit);
+    }
+    // Place in the existing reading column after the CMS body, before the existing CTA.
+    // There is no placeholder or margin when the optional quote is absent/duplicated.
+    body.appendChild(figure);
+  }
+  // END OPTIONAL CASE STUDY QUOTE
+
   // ---- body prose + auto TOC ----
   var bodyHost=pick("[data-cs-body]");
   // The published article body is the native rich text; a bound .cms-field-body
@@ -516,6 +617,8 @@ function __tsCustomerStoryInit(){
     });
     toc.hidden=false;
   }
+
+  mountOptionalCaseStudyQuote(doc,bodyHost);
 
   // ---- related stories (optional Collection List) ----
   var afterEl=pick("[data-cs-after]");
@@ -633,7 +736,7 @@ function __tsCustomerStoryInit(){
   }
 
   // ---- reveals + hero parallax + scroll-spy ----
-  var fadeEls=Array.prototype.slice.call(root.querySelectorAll(".ts-cs-intro > *, .ts-cs-divider, .ts-cs-toc, .ts-cs-prose h2, .ts-cs-prose h3, .ts-cs-prose p, .ts-cs-prose ul, .ts-cs-prose ol, .ts-cs-prose blockquote, .ts-cs-prose img, .ts-cs-metrics, .ts-cs-cta, .ts-cs-related h2, .ts-cs-card"));
+  var fadeEls=Array.prototype.slice.call(root.querySelectorAll(".ts-cs-intro > *, .ts-cs-divider, .ts-cs-toc, .ts-cs-prose h2, .ts-cs-prose h3, .ts-cs-prose p, .ts-cs-prose ul, .ts-cs-prose ol, .ts-cs-prose blockquote, .ts-cs-prose img, .ts-cs-metrics, .ts-cs-cta, .ts-cs-related h2, .ts-cs-card")).filter(function(el){return !el.closest("[data-cs-optional-quote]");});
   var io=null;
   if(!reduced.matches&&"IntersectionObserver" in window){
     fadeEls.forEach(function(el){el.classList.add("ts-cs-fade");});
