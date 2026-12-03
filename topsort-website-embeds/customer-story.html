@@ -211,6 +211,9 @@ html:lang(en) .ts-customer-story .ts-cs-cta a:is(:hover,:focus-visible){backgrou
 html:lang(en) .ts-customer-story .ts-cs-cta a:focus-visible{outline:2px solid #3751F6!important;outline-offset:4px!important}
 @media(max-width:1023px){html:lang(en) .ts-customer-story .ts-cs-intro h1 + [data-cs-deck]:not([hidden]){margin-top:48px!important}}
 @media(max-width:640px){html:lang(en) .ts-customer-story .ts-cs-intro h1 + [data-cs-deck]:not([hidden]){margin-top:36px!important}html:lang(en) .ts-customer-story .ts-cs-cta{padding:24px 20px!important;gap:20px!important}html:lang(en) .ts-customer-story .ts-cs-cta a{width:100%!important}}
+
+/* English 1stDibs launch story only: KK's requested body-size bold question. */
+html:lang(en) #ts-customer-story [data-cs-cta] > p.ts-cs-1stdibs-demo-question{font-family:Poppins,system-ui,sans-serif!important;font-size:16px!important;line-height:1.8!important;font-weight:700!important;overflow-wrap:break-word!important}
 </style>
 <!-- ════════ END PART 1 of 3 ════════ -->
 
@@ -294,6 +297,12 @@ function __tsCustomerStoryInit(){
     return "";
   }
   function pick(sel){return root.querySelector(sel);}
+  // Only this English launch story; the other 1stDibs story stays unchanged.
+  if(/^en(?:-|$)/i.test(doc.documentElement.lang||"") &&
+     location.pathname.replace(/\/+$/,"")==="/casestudy/how-1stdibs-scaled-retail-media-with-topsort"){
+    var demoQuestion=pick("[data-cs-cta] > p");
+    if(demoQuestion)demoQuestion.classList.add("ts-cs-1stdibs-demo-question");
+  }
   function slug(s){return String(s||"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");}
   // Prefer the real, already-rendered Webflow case-study markup over bound fields.
   function nativeText(sel){
