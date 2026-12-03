@@ -24,6 +24,10 @@
   width: min(26rem, calc(100vw - 24px));
   min-width: 0;
 }
+@media (max-width: 767px) {
+  .logo-loop-wrap[data-ts-api-static-row] { scroll-snap-type: x mandatory; }
+  .logo-loop-wrap[data-ts-api-static-row] .logo_list-4 > a.gradient-card { scroll-snap-align: center; }
+}
 .logo-loop-wrap[data-ts-api-static-row] a.gradient-card:focus-visible {
   outline: 3px solid #fff;
   outline-offset: -5px;
@@ -64,8 +68,9 @@
         if (document.activeElement !== link || !row.hasAttribute('data-ts-api-static-row')) return;
         var card = link.getBoundingClientRect(), clip = row.getBoundingClientRect();
         var left = clip.left + 6, right = clip.left + row.clientWidth - 6;
-        if (card.width > right - left || card.left < left) row.scrollLeft += card.left - left;
-        else if (card.right > right) row.scrollLeft += card.right - right;
+        if (card.left < left || card.right > right) {
+          row.scrollLeft += (card.left + card.right) / 2 - (clip.left + row.clientWidth / 2);
+        }
       }
       row.addEventListener('focusin', function (event) {
         var link = event.target;
