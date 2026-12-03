@@ -1,0 +1,7 @@
+<!-- Case Study v2 footer: omit the Chiper recommendation while its exact route redirects to Resources. Re-enable only after the intended story returns. -->
+<style id="ts-cs-related-chiper-unavailable">
+#ts-customer-story [data-cs-related-grid] > .ts-cs-card:has(.ts-cs-card-arrow:is([href="https://www.topsort.com/casestudy/chiper"],[href="https://www.topsort.com/casestudy/chiper/"])),
+#ts-customer-story [data-cs-after]:has([data-cs-related-grid] > .ts-cs-card):not(:has([data-cs-related-grid] > .ts-cs-card:not(:has(.ts-cs-card-arrow:is([href="https://www.topsort.com/casestudy/chiper"],[href="https://www.topsort.com/casestudy/chiper/"])))) {
+  display: none !important;
+}
+</style>
