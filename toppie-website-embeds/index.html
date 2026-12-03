@@ -1198,6 +1198,7 @@ button.ts-tpb-selpreview-head { display: flex !important; align-items: center !i
 
     var session = null;
     var layer = null, layerBody = null;
+    var returnFocus = null, scrollStyles = null;
     var loadTimer = 0;
 
     function esc(s) {
@@ -1317,12 +1318,20 @@ button.ts-tpb-selpreview-head { display: flex !important; align-items: center !i
       layerBody = one('[data-tpb-flow-body]', layer);
       one('[data-tpb-flow-close]', layer).addEventListener('click', closeFlow);
       document.addEventListener('keydown', function (event) {
-        if (event.key === 'Escape' && layer && !layer.hidden) closeFlow();
+        if (event.key === 'Escape' && layer && !layer.hidden) { event.preventDefault(); closeFlow(); }
       });
+      // The landing hash belongs to the page, not the mock account dialog.
+      // Browser navigation must dismiss the overlay without forcing another scroll.
+      window.addEventListener('popstate', closeFlow);
+      window.addEventListener('hashchange', closeFlow);
       return layer;
     }
     function openFlow(html, theme, hideTop) {
       ensureLayer();
+      if (layer.hidden) {
+        if (!returnFocus) returnFocus = document.activeElement;
+        scrollStyles = [document.documentElement,document.body].map(function(el){return [el,el.style.getPropertyValue('overflow'),el.style.getPropertyPriority('overflow')];});
+      }
       clearTimeout(loadTimer);
       layer.className = 'ts-tpb-flow' + (theme ? ' ' + theme : '');
       layerBody.innerHTML = html;
@@ -1339,15 +1348,22 @@ button.ts-tpb-selpreview-head { display: flex !important; align-items: center !i
       var focusTarget = one('[data-tpb-autofocus]', layerBody) || (hideTop ? null : one('[data-tpb-flow-close]', layer));
       if (focusTarget) focusTarget.focus();
     }
-    function closeFlow() {
+    function closeFlow(event) {
       if (!layer || layer.hidden) return;
+      var navigating = event && (event.type === 'popstate' || event.type === 'hashchange');
       clearTimeout(loadTimer);
       layer.hidden = true;
       layerBody.innerHTML = '';
-      document.documentElement.style.overflow = '';
-      document.body.style.overflow = '';
-      var explore = one('#ts-tpb-explore');
-      if (explore) explore.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' });
+      if (scrollStyles) scrollStyles.forEach(function(entry){if(entry[1]) entry[0].style.setProperty('overflow',entry[1],entry[2]);else entry[0].style.removeProperty('overflow');});
+      scrollStyles = null;
+      var focusTarget = returnFocus;
+      returnFocus = null;
+      if (!focusTarget || !focusTarget.isConnected || focusTarget.hasAttribute('data-tpb-nav-close') || !focusTarget.getClientRects().length) focusTarget = one('[data-tpb-nav-toggle]');
+      if (focusTarget && focusTarget.getClientRects().length) focusTarget.focus({preventScroll:true});
+      if (!navigating) {
+        var explore = one('#ts-tpb-explore');
+        if (explore) explore.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' });
+      }
     }
 
     /* ----- step 1 · mapping your network ----- */
@@ -1637,7 +1653,8 @@ button.ts-tpb-selpreview-head { display: flex !important; align-items: center !i
       session = { brand: brandFrom(website, market), selected: [], showAll: false };
       showLoading();
     }
-    function openSignin() {
+    function openSignin(trigger) {
+      returnFocus = trigger || document.activeElement;
       session = session || { brand: brandFrom('yourbrand.com', 'Brazil'), selected: [], showAll: false };
       showSignup(false);
     }
@@ -1689,7 +1706,7 @@ button.ts-tpb-selpreview-head { display: flex !important; align-items: center !i
   all('[data-tpb-signin]').forEach(function (link) {
     link.addEventListener('click', function (event) {
       event.preventDefault();
-      tpbFlow.openSignin();
+      tpbFlow.openSignin(link);
     });
   });
 
