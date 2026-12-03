@@ -3,7 +3,7 @@
 (function () {
   function pointFallUpdateToRecap() {
     var card = document.querySelector('#ts-rv-events a[href="https://www.topsort.com/fall-update-2026"], #ts-rv-events a[href="/fall-update-2026"]');
-    if (!card) return;
+    if (!card) return false;
     var labels = Array.from(card.querySelectorAll('span'));
     function textOf(value) {
       for (var i = 0; i < labels.length; i++) {
@@ -16,12 +16,23 @@
     }
     var status = textOf('upcoming event');
     var cta = textOf('pre-register for the event');
-    if (!status || !cta) return;
+    if (!status || !cta) return false;
     status.nodeValue = 'Event recap';
     cta.nodeValue = 'Read the event recap ';
     card.href = 'https://www.topsort.com/newsroom/topsort-fall-update-2026-recap';
+    return true;
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pointFallUpdateToRecap, { once: true });
-  else pointFallUpdateToRecap();
+  function updateWhenReady() {
+    if (pointFallUpdateToRecap()) return;
+    var observer = new MutationObserver(function () {
+      if (!pointFallUpdateToRecap()) return;
+      observer.disconnect();
+      clearTimeout(stop);
+    });
+    observer.observe(document.getElementById('ts-rv-events') || document.body, { childList: true, subtree: true });
+    var stop = setTimeout(function () { observer.disconnect(); }, 10000);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', updateWhenReady, { once: true });
+  else updateWhenReady();
 })();
 </script>
