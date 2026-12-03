@@ -1,0 +1,29 @@
+<!-- Ad Network: static feature cards have no link destination. -->
+<style>
+a.ad_card[data-ts-static-feature-card] { cursor: default !important; }
+</style>
+<script>
+(function () {
+  function removePlaceholderLinks() {
+    if (document.documentElement.getAttribute('data-wf-page') !== '65fdf319a8be02b9051a4337') return;
+    var cards = ['_1', '_2', '_3'].map(function (name) {
+      return document.querySelectorAll('a.ad_card.' + name + '[href="#"]');
+    });
+    if (!cards.every(function (matches) { return matches.length === 1; })) return;
+    var links = cards.map(function (matches) { return matches[0]; });
+    if (new Set(links).size !== 3 || links.some(function (link) {
+      return link.hasAttribute('role') || link.hasAttribute('tabindex') ||
+        link.querySelector('a, button, input, select, textarea, [tabindex], [role="button"]');
+    })) return;
+    links.forEach(function (link) {
+      link.removeAttribute('href');
+      link.setAttribute('data-ts-static-feature-card', '');
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', removePlaceholderLinks, { once: true });
+  } else {
+    removePlaceholderLinks();
+  }
+})();
+</script>
