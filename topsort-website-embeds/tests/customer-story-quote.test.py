@@ -12,7 +12,7 @@ quote = 'A synthetic quote used only in a private browser test. A second sentenc
 def check(page, value, name, role, body, expected):
     fields = "".join('<div data-cs-field="'+k+'">'+escape(v)+'</div>' for k,v in [
       ('quote',value),('speaker-name',name),('speaker-title-company',role)])
-    page.set_content('<html lang="en"><style>:root{--background:0 0% 100%;--foreground:222 23% 13%;--muted-foreground:215 14% 42%;--home-blue:214 96% 65%}body{font:16px/1.8 Arial,sans-serif}article{max-width:800px;margin:40px auto}figure{margin:0}'+css+'</style><body><div id="ts-customer-story"><article class="ts-cs-prose"><div data-cs-body>'+body+'</div><div id="after">Existing following content</div></article></div><div data-cs-native hidden>'+fields+'</div></body></html>')
+    page.set_content('<html lang="en"><style>:root{--background:0 0% 100%;--foreground:222 23% 13%;--muted-foreground:215 14% 42%;--home-blue:214 96% 65%}#ts-customer-story,#ts-customer-story *,#ts-customer-story *::before,#ts-customer-story *::after{box-sizing:border-box!important}body{font:16px/1.8 Arial,sans-serif}article{max-width:800px;margin:40px auto}figure{margin:0}'+css+'</style><body><div id="ts-customer-story"><article class="ts-cs-prose"><div data-cs-body>'+body+'</div><div id="after">Existing following content</div></article></div><div data-cs-native hidden>'+fields+'</div></body></html>')
     page.add_script_tag(content=js+'\nmountOptionalCaseStudyQuote(document,document.querySelector("[data-cs-body]"));')
     fig=page.locator("[data-cs-optional-quote]")
     assert fig.count()==expected, (value,body,fig.count())
