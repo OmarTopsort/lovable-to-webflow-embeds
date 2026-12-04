@@ -49,10 +49,20 @@
      Case Study v2, filtered by current Card Tag, with a limit of 5; PART 3
      excludes the current story and renders up to 4 related cards.
      For English related cards add native [data-cs-related-field="title"] (Title),
-     [data-cs-related-field="industry"] (Industry > Name), and [data-cs-related-field="summary"]
+     [data-cs-related-field="category"] (Business Type > Name), and [data-cs-related-field="summary"]
      (Description) inside each Recommended item; retain the existing thumbnail/link.
-     When Industry is empty, use the existing native .recommended_tag (Card Tag)
-     as the category label. If both are absent, omit the label. Never infer an industry.
+     The related-card category uses the existing Business Type reference (business-type-3),
+     NOT Industry or Card Tag. The taxonomy names Marketplace, Retailer, Delivery App
+     display as KK-approved Marketplaces, Retailers, Delivery Apps. An empty or
+     unmapped category has no label. Do not infer it from the story name or copy.
+     Staged primary-locale CMS references populated per KK Nov 24/25 mapping:
+     69e170a5d632f1932bdecfe9 -> 693850e95bb1fdefba1e7870 (Marketplace)
+     69e170a5d632f1932bdecfe2 -> 693850fc821585c5800b67d2 (Retailer)
+     69e170a5d632f1932bdecfdb -> 69385123bf1803ec5664d356 (Delivery App)
+     693b1468e69acf756f835a41 -> 693850fc821585c5800b67d2 (Retailer).
+     Native category element a2165b9d-2a13-ffd3-ec2e-99ebd0ac7949 binds
+     Business Type > Name; preserve empty states, card destinations and source filter.
+     Approval: https://topsort.slack.com/archives/C0CLQLXMHQU/p1795539454397899
      Source: native Recommended list wrapper 39c1f36b-924b-ad90-2336-214d24610938.
      Filters (AND): Card Tag equals current Card Tag; Name doesNotEqual "Chiper".
      Chiper (item ID 69e170a5d632f1932bdecfcd, slug chiper) redirects to /resources
@@ -418,7 +428,7 @@ html:lang(en) #ts-customer-story .ts-cs-reference-cta>a{flex:0 0 auto!important;
 </div>
 <!-- ════════ END PART 2 of 3 ════════ -->
 
-<!-- ════════ PART 3 of 3 · JS · 35,114 chars ════════ -->
+<!-- ════════ PART 3 of 3 · JS · 35,429 chars ════════ -->
 <script>
 function __tsCustomerStoryInit(){
 (function(){
@@ -848,16 +858,16 @@ function __tsCustomerStoryInit(){
       var img=nativeRelated?el.querySelector("img"):(el.querySelector("img.cms-field-thumbnail")||el.querySelector("img.cms-field-logo"));
       var src=img?(img.getAttribute("src")||""):"";
       if(src.indexOf("{{")!==-1)src="";
-      var indNode=nativeRelated?(englishStory?el.querySelector('[data-cs-related-field="industry"]:not(.w-dyn-bind-empty)'):null):el.querySelector(".cms-field-industry");
+      var indNode=englishStory?(el.querySelector('[data-cs-related-field="category"]:not(.w-dyn-bind-empty)')||(!nativeRelated?el.querySelector(".cms-field-business-type:not(.w-dyn-bind-empty)"):null)):(nativeRelated?null:el.querySelector(".cms-field-industry"));
       var summaryNode=englishStory?(el.querySelector('[data-cs-related-field="summary"]:not(.w-dyn-bind-empty)')||el.querySelector(".cms-field-summary")||Array.prototype.slice.call(el.querySelectorAll("p")).find(function(p){return (p.textContent||"").trim().length>35;})):null;
       var summary=summaryNode?(summaryNode.textContent||"").trim():"";if(summary.indexOf("{{")!==-1)summary="";
       var ind=indNode?(indNode.textContent||"").trim():"";
-      // Approved CMS category fallback: the already-bound native Card Tag.
-      // Do not derive industries from titles, descriptions or sample data.
-      if(englishStory&&(!ind||ind.indexOf("{{")!==-1)){
-        var tagNode=nativeRelated?el.querySelector(".recommended_tag"):el.querySelector(".cms-field-card-tag");
-        ind=tagNode?(tagNode.textContent||"").trim():"";
-        if(ind.indexOf("{{")!==-1)ind="";
+      // Map taxonomy labels only, never individual stories. An unapproved,
+      // empty or unrecognized category is omitted, not replaced by Card Tag.
+      if(englishStory){
+        var categoryLabels={"marketplace":"Marketplaces","marketplaces":"Marketplaces","retailer":"Retailers","retailers":"Retailers","delivery app":"Delivery Apps","delivery apps":"Delivery Apps","b2b commerce":"B2B Commerce","travel & events":"Travel & Events","brands & advertisers":"Brands & Advertisers"};
+        var categoryKey=ind.toLowerCase();
+        ind=Object.prototype.hasOwnProperty.call(categoryLabels,categoryKey)?categoryLabels[categoryKey]:"";
       }
       if(!t||!href||t.indexOf("{{")!==-1)return;
       if(href.charAt(0)==="/")href="https://www.topsort.com"+href;
