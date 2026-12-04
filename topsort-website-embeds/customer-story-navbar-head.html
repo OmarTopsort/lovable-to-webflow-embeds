@@ -31,4 +31,14 @@ html:lang(en):has(#ts-customer-story) #ts-site-nav header[data-ts-navbar] nav[ar
 html:lang(en):has(#ts-customer-story) #ts-site-nav header[data-ts-navbar] nav[aria-label="Main"] > a:first-child .ts-nv-2j {
   background-image: linear-gradient(90deg,hsl(var(--button-primary) / .55),hsl(var(--button-primary)),hsl(var(--button-primary) / .55)) !important;
 }
+
+/* Match ResourceArticle: the navbar has a normal-flow row above the hero.
+   Preserve the existing fixed scroll/menu behavior and do not change hero media. */
+html:lang(en):has(#ts-customer-story) #ts-site-nav {
+  min-height: var(--ts-case-nav-row,82px) !important;
+  background: #fff !important;
+}
+@media(max-width:767px){
+  html:lang(en):has(#ts-customer-story) #ts-site-nav {min-height:var(--ts-case-nav-row,74px)!important}
+}
 </style>
