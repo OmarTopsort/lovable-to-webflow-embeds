@@ -26,11 +26,13 @@
      Add Subtitle as an optional PlainText CMS field. Use only approved draft copy.
        .cms-field-industry    -> Industry > Name (native Text Block)
        img.cms-field-thumbnail-> Thumbnail Image (native Image)
+       img.cms-field-hero     -> Hero Image (native Image; English detail hero only)
 
      The original native h1.blog-heading remains bound to Title.
-     IMPORTANT: bind the original native img.post-header-image to Thumbnail Image,
-     NOT Hero Image. PART 3 prefers this native image; the hidden thumbnail is
-     its fallback. The original full-width hero CSS is retained, with a final
+     English detail pages: add a native hidden Image .cms-field-hero bound to
+     Hero Image (not Thumbnail Image). Preserve the existing native thumbnail
+     binding for locales and cards; English detail pages prefer the bound hero,
+     then the existing native image only when the dedicated hero is empty. The original full-width hero CSS is retained, with a final
      override preventing parallax zoom and opacity changes. Above 2400px, cap
      the hero height and contain the full artwork over a soft image backdrop.
      The native .rich-text-v2.w-richtext remains bound to Rich Text Content;
@@ -40,10 +42,18 @@
      Keep the native Recommended list (.recommended_posts-list) connected to
      Case Study v2, filtered by current Card Tag, with a limit of 5; PART 3
      excludes the current story and renders up to 4 related cards.
+     For English related cards add native .cms-field-related-title (Title),
+     .cms-field-related-industry (Industry > Name), and .cms-field-related-summary
+     (Description) inside each Recommended item; retain the existing thumbnail/link.
+     At the shared native Recommended list source exclude Chiper (item ID
+     69e170a5d632f1932bdecfcd, slug chiper): its public URL redirects to /resources
+     although the CMS record is published. Do not unpublish or restore its content.
      Preserve native item links, titles and thumbnails. Do not invent subtitles or metrics;
      leave unpublished drafts unpublished.
-     Quote treatment preserves source text and markup; the bottom CTA remains
-     before Related stories. Publish to staging only unless production is approved.
+     Quote treatment preserves source text and markup; English metrics follow
+     the header actions, related stories precede the existing pre-footer CTA.
+     Reference: Denis's Dec 4 review and Lovable ResourceArticle/CustomerStory.css,
+     DiscoveryCard/ResourcesHome.css and SiteFooter; no prototype content copied. Publish to staging only unless production is approved.
      ══════════════════════════════════ -->
 
 <!-- ════════ PART 1 of 3 · CSS · 15,522 chars ════════ -->
@@ -214,6 +224,42 @@ html:lang(en) .ts-customer-story .ts-cs-cta a:focus-visible{outline:2px solid #3
 
 /* English 1stDibs launch story only: KK's requested body-size bold question. */
 html:lang(en) #ts-customer-story [data-cs-cta] > p.ts-cs-1stdibs-demo-question{font-family:Poppins,system-ui,sans-serif!important;font-size:16px!important;line-height:1.8!important;font-weight:700!important;overflow-wrap:break-word!important}
+/* Dec 4 English customer-story review: scoped to the shared detail template.
+   The existing approved copy, link targets, thumbnails and native CMS sources stay intact. */
+html:lang(en):has(#ts-customer-story) .ts-nv header.ts-nv-13[data-ts-navbar],
+html:lang(en):has(#ts-customer-story) .ts-nv header.ts-nv-13[data-ts-navbar][data-scrolled=true],
+html:lang(en):has(#ts-customer-story) .ts-nv header.ts-nv-13[data-ts-navbar][data-menu-open=true]{background:hsl(var(--background) / .98)!important;border-color:hsl(var(--foreground) / .08)!important;box-shadow:0 8px 30px -12px #1b243229!important}
+html:lang(en) #ts-customer-story .ts-cs-back{display:none!important}
+html:lang(en) #ts-customer-story h1,html:lang(en) #ts-customer-story h2,html:lang(en) #ts-customer-story h3{font-weight:400!important}
+html:lang(en) #ts-customer-story .ts-cs-grad{background:none!important;background-clip:border-box!important;-webkit-background-clip:border-box!important;color:inherit!important;-webkit-text-fill-color:currentColor!important}
+html:lang(en) #ts-customer-story .ts-cs-intro h1 + [data-cs-deck]:not([hidden]){margin-top:28px!important}
+html:lang(en) #ts-customer-story .ts-cs-metrics{grid-template-columns:repeat(var(--ts-cs-metric-count,3),minmax(0,1fr))!important;gap:40px!important;width:100%!important;margin:48px 0 0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important}
+html:lang(en) #ts-customer-story .ts-cs-metric{display:flex!important;flex-direction:column!important;justify-content:flex-start!important;gap:12px!important}
+html:lang(en) #ts-customer-story .ts-cs-metric b{font-size:64px!important;line-height:1.1!important;font-weight:300!important}
+html:lang(en) #ts-customer-story .ts-cs-metric span{font-size:14px!important;line-height:1.6!important}
+html:lang(en) #ts-customer-story .ts-cs-prose blockquote{position:relative!important;max-width:680px!important;margin:48px 0!important;padding:24px 0 24px 32px!important;border:0!important;background:white!important;font-size:28px!important;line-height:1.4!important;font-weight:500!important;font-style:normal!important}
+html:lang(en) #ts-customer-story .ts-cs-prose blockquote::before{content:""!important;position:absolute!important;left:0!important;top:0!important;bottom:0!important;width:3px!important;background:#3751F6!important}
+html:lang(en) #ts-customer-story .ts-cs-prose blockquote p{font-size:28px!important;line-height:1.4!important;font-weight:500!important;font-style:normal!important;margin:0 0 28px!important}
+html:lang(en) #ts-customer-story .ts-cs-prose blockquote p:first-child::first-line{color:#3751F6!important}
+html:lang(en) #ts-customer-story .ts-cs-prose blockquote p:last-child{margin-bottom:0!important}
+html:lang(en) #ts-customer-story .ts-cs-prose blockquote p em{font-style:normal!important}
+html:lang(en) #ts-customer-story .ts-cs-prose blockquote .ts-cs-quote-credit{display:block!important;font-size:14px!important;line-height:1.6!important;font-weight:400!important;color:hsl(var(--muted-foreground))!important;margin-top:24px!important}
+html:lang(en) #ts-customer-story .ts-cs-prose blockquote p:last-child:not(:first-child):has(>strong){font-size:14px!important;line-height:1.6!important;font-weight:400!important;color:hsl(var(--muted-foreground))!important;padding-top:4px!important}
+html:lang(en) #ts-customer-story .ts-cs-prose blockquote p:last-child:not(:first-child)>strong{font-weight:700!important;color:hsl(var(--foreground))!important}
+html:lang(en) #ts-customer-story .ts-cs-after{margin:100px 0!important}
+html:lang(en) #ts-customer-story .ts-cs-related{padding:0!important}
+html:lang(en) #ts-customer-story .ts-cs-related h2{font-weight:400!important}
+html:lang(en) #ts-customer-story .ts-cs-card-copy{padding:20px 16px!important;flex:1!important}
+html:lang(en) #ts-customer-story .ts-cs-card h3{font-size:16px!important;font-weight:600!important;line-height:1.35!important;overflow-wrap:anywhere!important}
+html:lang(en) #ts-customer-story .ts-cs-card-summary{font-size:14px!important;line-height:1.55!important;color:hsl(var(--muted-foreground))!important;margin:10px 0 0!important;overflow-wrap:anywhere!important}
+html:lang(en) #ts-customer-story .ts-cs-card-media{height:200px!important;flex:none!important;background:hsl(var(--muted))!important}
+html:lang(en) #ts-customer-story .ts-cs-card-media img{height:100%!important}
+html:lang(en) #ts-customer-story main{padding-bottom:0!important}
+html:lang(en) #ts-customer-story .ts-cs-cta{width:100%!important;max-width:none!important;border:0!important;border-top:1px solid #e1e7ef!important;border-radius:0!important;background:radial-gradient(circle at 84% 50%,rgba(55,81,246,.18),rgba(55,81,246,.05) 52%,#f0faff 80%),#f0faff!important;padding:64px max(32px,calc((100% - 1200px)/2))!important;margin:100px 0 0!important}
+html:lang(en) #ts-customer-story .ts-cs-after:not([hidden]) + .ts-cs-cta{margin-top:0!important}
+html:lang(en) #ts-customer-story .ts-cs-cta p{font-size:clamp(22px,2.2vw,32px)!important;line-height:1.25!important;font-weight:500!important;max-width:740px!important}
+@media(max-width:900px){html:lang(en) #ts-customer-story .ts-cs-metrics{gap:24px!important}html:lang(en) #ts-customer-story .ts-cs-metric b{font-size:48px!important}}
+@media(max-width:639px){html:lang(en) #ts-customer-story .ts-cs-metrics{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:24px 16px!important;margin-top:32px!important}html:lang(en) #ts-customer-story .ts-cs-metric b{font-size:32px!important}html:lang(en) #ts-customer-story .ts-cs-metric span{font-size:12px!important}html:lang(en) #ts-customer-story .ts-cs-prose blockquote{margin:36px 0!important;padding:20px 0 20px 20px!important}html:lang(en) #ts-customer-story .ts-cs-prose blockquote p{font-size:22px!important}html:lang(en) #ts-customer-story .ts-cs-card-media{height:182px!important}html:lang(en) #ts-customer-story .ts-cs-after{margin:64px 0!important}html:lang(en) #ts-customer-story .ts-cs-cta{padding:40px 20px!important;margin-top:64px!important}}
 </style>
 <!-- ════════ END PART 1 of 3 ════════ -->
 
@@ -297,6 +343,12 @@ function __tsCustomerStoryInit(){
     return "";
   }
   function pick(sel){return root.querySelector(sel);}
+  var englishStory=/^en(?:-|$)/i.test(doc.documentElement.lang||"");
+  if(englishStory){
+    var firstBack=pick(".ts-cs-intro .ts-cs-back");if(firstBack)firstBack.remove();
+    var metricHost=pick("[data-cs-metrics]"),intro=pick(".ts-cs-intro");if(metricHost&&intro)intro.appendChild(metricHost);
+    var afterStories=pick("[data-cs-after]"),ctaBanner=pick("[data-cs-cta]");if(afterStories&&ctaBanner&&afterStories.parentNode===ctaBanner.parentNode)afterStories.after(ctaBanner);
+  }
   // Only this English launch story; the other 1stDibs story stays unchanged.
   if(/^en(?:-|$)/i.test(doc.documentElement.lang||"") &&
      location.pathname.replace(/\/+$/,"")==="/casestudy/how-1stdibs-scaled-retail-media-with-topsort"){
@@ -331,6 +383,7 @@ function __tsCustomerStoryInit(){
   var hero=heroImg&&heroImg.closest(".w-embed, #ts-customer-story")?null:heroImg;
   hero=hero?(hero.currentSrc||hero.getAttribute("src")||""):"";
   if(hero.indexOf("{{")!==-1)hero="";
+  if(englishStory){var approvedHero=fieldImage("hero");if(approvedHero)hero=approvedHero;}
   if(!hero)hero=fieldImage("thumbnail");
   var metric=field("metric");
   var metricLabel=field("metric-label");
@@ -539,19 +592,22 @@ function __tsCustomerStoryInit(){
     items.forEach(function(el){
       var link=nativeRelated?el.querySelector("a[href]"):el.querySelector(".cms-field-link");
       var href=link?(link.getAttribute("href")||"").trim():"";
-      var titleNode=nativeRelated?el.querySelector("h3"):el.querySelector(".cms-field-title");
+      var titleNode=nativeRelated?(englishStory?(el.querySelector(".cms-field-related-title:not(.w-dyn-bind-empty)")||el.querySelector("h3")):el.querySelector("h3")):el.querySelector(".cms-field-title");
       var t=titleNode?(titleNode.textContent||""):"";t=t.trim();
       var img=nativeRelated?el.querySelector("img"):(el.querySelector("img.cms-field-thumbnail")||el.querySelector("img.cms-field-logo"));
       var src=img?(img.getAttribute("src")||""):"";
       if(src.indexOf("{{")!==-1)src="";
-      var indNode=nativeRelated?null:el.querySelector(".cms-field-industry");
+      var indNode=nativeRelated?(englishStory?el.querySelector(".cms-field-related-industry:not(.w-dyn-bind-empty)"):null):el.querySelector(".cms-field-industry");
+      var summaryNode=englishStory?(el.querySelector(".cms-field-related-summary:not(.w-dyn-bind-empty)")||el.querySelector(".cms-field-summary")||Array.prototype.slice.call(el.querySelectorAll("p")).find(function(p){return (p.textContent||"").trim().length>35;})):null;
+      var summary=summaryNode?(summaryNode.textContent||"").trim():"";if(summary.indexOf("{{")!==-1)summary="";
       var ind=indNode?(indNode.textContent||""):"";
-      if(!t||!href)return;
+      if(!t||!href||t.indexOf("{{")!==-1)return;
       if(href.charAt(0)==="/")href="https://www.topsort.com"+href;
       var pathOnly=href.replace(/^https?:\/\/[^/]+/,"").replace(/\/$/,"");
       if(pathOnly===here)return;
-      if(seen[href])return;seen[href]=1;
-      cards.push({title:t,href:href,img:src,industry:(ind||"").trim()});
+      if(englishStory){try{var target=new URL(href,location.origin);if(!/^https?:$/.test(target.protocol)||!["www.topsort.com","topsort.com",location.hostname].includes(target.hostname)||!/^\/casestudy\/[^/]+\/?$/.test(target.pathname))return;pathOnly=target.pathname.replace(/\/$/,"");}catch(e){return;}}
+      var key=englishStory?pathOnly:href;if(seen[key])return;seen[key]=1;
+      cards.push({title:t,href:href,img:src,industry:(ind||"").trim(),summary:summary});
     });
     // 1stDibs has a narrowly curated set of four marketplace stories.
     // These are existing English CMS-published items in the approved Resources
@@ -599,9 +655,9 @@ function __tsCustomerStoryInit(){
       a.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>';
       media.appendChild(a);
       var copy=doc.createElement("div");copy.className="ts-cs-card-copy";
-      if(c.industry){var k=doc.createElement("p");k.className="ts-cs-card-kicker";k.textContent=c.industry;copy.appendChild(k);}
+      if(c.industry&&c.industry.indexOf("{{")===-1){var k=doc.createElement("p");k.className="ts-cs-card-kicker";k.textContent=c.industry;copy.appendChild(k);}
       var h=doc.createElement("h3");h.textContent=c.title;copy.appendChild(h);
-      if(curatedFirstDibs&&c.summary){var description=doc.createElement("p");description.className="ts-cs-card-summary";description.textContent=c.summary;copy.appendChild(description);}
+      if((englishStory||curatedFirstDibs)&&c.summary){var description=doc.createElement("p");description.className="ts-cs-card-summary";description.textContent=c.summary;copy.appendChild(description);}
       art.appendChild(media);art.appendChild(copy);
       art.style.cursor="pointer";
       relatedGrid.appendChild(art);
