@@ -1,4 +1,4 @@
-<!-- ═<!-- ═<!-- ═<!-- ═<!-- ═<!-- ═<!-- ═<!-- ═<!-- ═<!-- ═<!-- ═<!-- ═<!-- ═<!-- ═<!-- ═<!-- ═<!-- ═<!-- ═<!-- ═<!-- ═<!-- ═<!-- ═<!-- ═<!-- ═<!-- ═<!-- ═<!-- ═<!-- ═<!-- ═<!-- ═<!-- ═<!-- ═<!-- ═<!-- ═
+<!-- ══════════════════════════════════════════════════════════════════
      customer-story.html  ·  Webflow paste guide
      3 parts · each under 50,000 chars (Webflow HTML Embed limit)
      Paste each PART below into its own HTML Embed on the Case Study v2
@@ -51,6 +51,8 @@
      For English related cards add native [data-cs-related-field="title"] (Title),
      [data-cs-related-field="industry"] (Industry > Name), and [data-cs-related-field="summary"]
      (Description) inside each Recommended item; retain the existing thumbnail/link.
+     When Industry is empty, use the existing native .recommended_tag (Card Tag)
+     as the category label. If both are absent, omit the label. Never infer an industry.
      Source: native Recommended list wrapper 39c1f36b-924b-ad90-2336-214d24610938.
      Filters (AND): Card Tag equals current Card Tag; Name doesNotEqual "Chiper".
      Chiper (item ID 69e170a5d632f1932bdecfcd, slug chiper) redirects to /resources
@@ -59,11 +61,16 @@
      leave unpublished drafts unpublished.
      Quote treatment preserves source text and markup; English metrics follow
      the header actions, related stories precede the existing pre-footer CTA.
+     Dec 4 staging QA: preserve approved CTA question and /book-a-demo link; render
+     the question as a heading and match SiteFooter CTA spacing. Approved supporting
+     copy is not supplied; omit that line. Preserve the 1stDibs-specific question style.
+     Garmentory uses its existing CMS thumbnail, contained without zoom or distortion.
+     Quote accent uses Lovable button-primary and button-link tokens; no quote edits.
      Reference: Denis's Dec 4 review and Lovable ResourceArticle/CustomerStory.css,
      DiscoveryCard/ResourcesHome.css and SiteFooter; no prototype content copied. Publish to staging only unless production is approved.
      ══════════════════════════════════ -->
 
-<!-- ════════ PART 1 of 3 · CSS · 30,189 chars ════════ -->
+<!-- ════════ PART 1 of 3 · CSS · 32,609 chars ════════ -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
 <style>
 .ts-customer-story{--background:0 0% 100%;--foreground:222 23% 13%;--muted:216 30% 97%;--muted-foreground:215 14% 42%;--border:214 22% 88%;--primary:214 96% 65%;--primary-foreground:0 0% 100%;--home-blue:214 96% 65%;--home-ease:cubic-bezier(.16,1,.3,1);--home-card-shadow:0 12px 40px hsl(var(--home-blue) / .1);--story-hero-opacity:1;font-family:Poppins,system-ui,sans-serif !important;letter-spacing:0 !important;background:hsl(var(--background)) !important;color:hsl(var(--foreground)) !important}
@@ -245,9 +252,9 @@ html:lang(en) #ts-customer-story .ts-cs-metric{display:flex!important;flex-direc
 html:lang(en) #ts-customer-story .ts-cs-metric b{font-size:64px!important;line-height:1.1!important;font-weight:300!important}
 html:lang(en) #ts-customer-story .ts-cs-metric span{font-size:14px!important;line-height:1.6!important}
 html:lang(en) #ts-customer-story .ts-cs-prose blockquote{position:relative!important;max-width:680px!important;margin:48px 0!important;padding:24px 0 24px 32px!important;border:0!important;background:white!important;font-size:28px!important;line-height:1.4!important;font-weight:500!important;font-style:normal!important}
-html:lang(en) #ts-customer-story .ts-cs-prose blockquote::before{content:""!important;position:absolute!important;left:0!important;top:0!important;bottom:0!important;width:3px!important;background:#3751F6!important}
+html:lang(en) #ts-customer-story .ts-cs-prose blockquote::before{content:""!important;position:absolute!important;left:0!important;top:0!important;bottom:0!important;width:3px!important;background:hsl(214 96% 65%)!important}
 html:lang(en) #ts-customer-story .ts-cs-prose blockquote p{font-size:28px!important;line-height:1.4!important;font-weight:500!important;font-style:normal!important;margin:0 0 28px!important}
-html:lang(en) #ts-customer-story .ts-cs-prose blockquote p:first-child::first-line{color:#3751F6!important}
+html:lang(en) #ts-customer-story .ts-cs-prose blockquote p:first-child::first-line{color:hsl(214 82% 45%)!important}
 html:lang(en) #ts-customer-story .ts-cs-prose blockquote p:last-child{margin-bottom:0!important}
 html:lang(en) #ts-customer-story .ts-cs-prose blockquote p em{font-style:normal!important}
 html:lang(en) #ts-customer-story .ts-cs-prose blockquote .ts-cs-quote-credit{display:block!important;font-size:14px!important;line-height:1.6!important;font-weight:400!important;color:hsl(var(--muted-foreground))!important;margin-top:24px!important}
@@ -257,8 +264,8 @@ html:lang(en) #ts-customer-story .ts-cs-after{margin:100px 0!important}
 html:lang(en) #ts-customer-story .ts-cs-related{padding:0!important}
 html:lang(en) #ts-customer-story .ts-cs-related h2{font-weight:400!important}
 html:lang(en) #ts-customer-story .ts-cs-card-copy{padding:20px 16px!important;flex:1!important}
-html:lang(en) #ts-customer-story .ts-cs-card h3{font-size:16px!important;font-weight:600!important;line-height:1.35!important;overflow-wrap:anywhere!important}
-html:lang(en) #ts-customer-story .ts-cs-card-summary{font-size:14px!important;line-height:1.55!important;color:hsl(var(--muted-foreground))!important;margin:10px 0 0!important;overflow-wrap:anywhere!important}
+html:lang(en) #ts-customer-story .ts-cs-card h3{font-size:16px!important;font-weight:500!important;line-height:1.3!important;overflow-wrap:anywhere!important}
+html:lang(en) #ts-customer-story .ts-cs-card-summary{font-size:12px!important;line-height:1.5!important;color:hsl(var(--muted-foreground))!important;margin:8px 0 0!important;max-width:380px!important;overflow-wrap:anywhere!important}
 html:lang(en) #ts-customer-story .ts-cs-card-media{height:200px!important;flex:none!important;background:hsl(var(--muted))!important}
 html:lang(en) #ts-customer-story .ts-cs-card-media img{height:100%!important}
 html:lang(en) #ts-customer-story main{padding-bottom:0!important}
@@ -344,6 +351,21 @@ html:lang(en) #ts-customer-story .ts-cs-cta p{font-size:clamp(22px,2.2vw,32px)!i
 @media(prefers-reduced-motion:reduce){
   #ts-customer-story .ts-cs-prose :is(.ts-cs-story-video-play,.ts-cs-story-video-play-badge){transition:none!important}
 }
+/* Dec 4 QA follow-up: match Lovable shared story card and footer CTA layout,
+   without copying reference content or changing approved destinations. */
+html:lang(en) #ts-customer-story .ts-cs-card-kicker{font-size:10px!important;line-height:1.4!important;margin:0 0 8px!important;font-weight:600!important;color:hsl(var(--primary))!important}
+html:lang(en) #ts-customer-story .ts-cs-card-media{background:hsl(216 83% 94%)!important}
+html:lang(en) #ts-customer-story .ts-cs-card-media:has(a[href$="/casestudy/garmentory"]) img{object-fit:contain!important;object-position:center!important;transform:none!important}
+html:lang(en) #ts-customer-story .ts-cs-card:is(:hover,:focus-within) .ts-cs-card-media:has(a[href$="/casestudy/garmentory"]) img{transform:none!important}
+html:lang(en) #ts-customer-story .ts-cs-cta.ts-cs-reference-cta{padding:72px max(80px,calc((100% - 1280px)/2))!important;background:radial-gradient(circle at 84% 50%,hsl(214 96% 65% / .18),hsl(214 96% 65% / .05) 52%,hsl(205 100% 97%) 80%),hsl(205 100% 97%)!important;gap:24px!important;flex-wrap:nowrap!important;align-items:center!important;flex-direction:row!important}
+html:lang(en) #ts-customer-story .ts-cs-reference-cta .ts-cs-cta-copy{min-width:0!important;flex:1!important}
+html:lang(en) #ts-customer-story .ts-cs-reference-cta .ts-cs-cta-title{font-size:clamp(32px,3.6vw,44px)!important;line-height:1.2!important;font-weight:400!important;letter-spacing:-.03em!important;color:hsl(222 28% 12%)!important;max-width:850px!important;margin:0!important}
+html:lang(en) #ts-customer-story .ts-cs-reference-cta>a{flex:0 0 auto!important;width:auto!important}
+@media(min-width:640px) and (max-width:1199px){html:lang(en) #ts-customer-story .ts-cs-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:1100px){html:lang(en) #ts-customer-story .ts-cs-cta.ts-cs-reference-cta{padding-inline:max(32px,calc((100% - 1280px)/2))!important}}
+@media(max-width:900px){html:lang(en) #ts-customer-story .ts-cs-cta.ts-cs-reference-cta{padding-block:56px!important}}
+@media(max-width:767px){html:lang(en) #ts-customer-story .ts-cs-cta.ts-cs-reference-cta{padding-inline:20px!important;flex-direction:column!important;align-items:flex-start!important}}
+@media(max-width:639px){html:lang(en) #ts-customer-story .ts-cs-grid{grid-template-columns:minmax(0,1fr)!important;margin-top:28px!important}}
 </style>
 <!-- ════════ END PART 1 of 3 ════════ -->
 
@@ -396,7 +418,7 @@ html:lang(en) #ts-customer-story .ts-cs-cta p{font-size:clamp(22px,2.2vw,32px)!i
 </div>
 <!-- ════════ END PART 2 of 3 ════════ -->
 
-<!-- ════════ PART 3 of 3 · JS · 34,019 chars ════════ -->
+<!-- ════════ PART 3 of 3 · JS · 35,114 chars ════════ -->
 <script>
 function __tsCustomerStoryInit(){
 (function(){
@@ -438,6 +460,17 @@ function __tsCustomerStoryInit(){
      location.pathname.replace(/\/+$/,"")==="/casestudy/how-1stdibs-scaled-retail-media-with-topsort"){
     var demoQuestion=pick("[data-cs-cta] > p");
     if(demoQuestion)demoQuestion.classList.add("ts-cs-1stdibs-demo-question");
+  }
+  // The approved question is the CTA headline; no supporting copy is available.
+  // Leave the specifically requested smaller 1stDibs question untouched.
+  if(englishStory){
+    var banner=pick("[data-cs-cta]"),question=pick("[data-cs-cta] > p");
+    if(banner&&question&&!question.classList.contains("ts-cs-1stdibs-demo-question")){
+      var ctaCopy=doc.createElement("div"),ctaTitle=doc.createElement("h2");
+      ctaCopy.className="ts-cs-cta-copy";ctaTitle.className="ts-cs-cta-title";
+      ctaTitle.textContent=question.textContent;ctaCopy.appendChild(ctaTitle);
+      question.replaceWith(ctaCopy);banner.classList.add("ts-cs-reference-cta");
+    }
   }
   function slug(s){return String(s||"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");}
   // Prefer the real, already-rendered Webflow case-study markup over bound fields.
@@ -818,7 +851,14 @@ function __tsCustomerStoryInit(){
       var indNode=nativeRelated?(englishStory?el.querySelector('[data-cs-related-field="industry"]:not(.w-dyn-bind-empty)'):null):el.querySelector(".cms-field-industry");
       var summaryNode=englishStory?(el.querySelector('[data-cs-related-field="summary"]:not(.w-dyn-bind-empty)')||el.querySelector(".cms-field-summary")||Array.prototype.slice.call(el.querySelectorAll("p")).find(function(p){return (p.textContent||"").trim().length>35;})):null;
       var summary=summaryNode?(summaryNode.textContent||"").trim():"";if(summary.indexOf("{{")!==-1)summary="";
-      var ind=indNode?(indNode.textContent||""):"";
+      var ind=indNode?(indNode.textContent||"").trim():"";
+      // Approved CMS category fallback: the already-bound native Card Tag.
+      // Do not derive industries from titles, descriptions or sample data.
+      if(englishStory&&(!ind||ind.indexOf("{{")!==-1)){
+        var tagNode=nativeRelated?el.querySelector(".recommended_tag"):el.querySelector(".cms-field-card-tag");
+        ind=tagNode?(tagNode.textContent||"").trim():"";
+        if(ind.indexOf("{{")!==-1)ind="";
+      }
       if(!t||!href||t.indexOf("{{")!==-1)return;
       if(href.charAt(0)==="/")href="https://www.topsort.com"+href;
       var pathOnly=href.replace(/^https?:\/\/[^/]+/,"").replace(/\/$/,"");
