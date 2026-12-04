@@ -2,12 +2,12 @@
 <style id="ts-cms-story-motion">
 html:lang(en) [data-ts-cms-motion]{transform:none!important}
 html:lang(en) [data-ts-cms-motion="pending"]{opacity:0!important}
-html:lang(en) [data-ts-cms-motion="visible"]{opacity:1!important;animation:ts-cms-block-fade .9s ease both!important}
+html:lang(en) [data-ts-cms-motion="visible"]{opacity:1;animation:ts-cms-block-fade .9s ease both!important}
 @keyframes ts-cms-block-fade{from{opacity:0}to{opacity:1}}
 html:lang(en) #ts-customer-story .ts-cs-prose .ts-cs-structured-quote blockquote::before{content:none!important;display:none!important}
 html:lang(en) .rich-text-v2 blockquote[data-ts-cms-quote]{position:relative!important;border-left:0!important}
 html:lang(en) .rich-text-v2 blockquote[data-ts-cms-quote]::before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:#509afb}
-html:lang(en) [data-ts-cms-quote]::before{transform-origin:top!important;transform:scaleY(1)!important}
+html:lang(en) [data-ts-cms-quote]::before{transform-origin:top!important;transform:scaleY(1)}
 html:lang(en) [data-ts-cms-quote][data-ts-cms-motion="pending"]::before{transform:scaleY(0)!important}
 html:lang(en) [data-ts-cms-quote][data-ts-cms-motion="visible"]::before{animation:ts-cms-quote-line 1.2s cubic-bezier(.22,1,.36,1) .15s both!important}
 @keyframes ts-cms-quote-line{from{transform:scaleY(0)}to{transform:scaleY(1)}}
