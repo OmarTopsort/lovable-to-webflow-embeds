@@ -1,0 +1,90 @@
+<!-- Paste this exact block into the footer custom code of Case Study v2 (661463a92507f2e1834aae46) AND Blog Posts v2 (6628099d54c359a595c16a9f). Source: Denis's ResourceArticle.tsx and CustomerStory.css at c701b18631076645cc67e832c3318bb15bcfd2af. No per-item fields, content edits, or changes to approved players. -->
+<style id="ts-cms-story-motion">
+html:lang(en) [data-ts-cms-motion]{transform:none!important}
+html:lang(en) [data-ts-cms-motion="pending"]{opacity:0!important}
+html:lang(en) [data-ts-cms-motion="visible"]{opacity:1!important;animation:ts-cms-block-fade .9s ease both!important}
+@keyframes ts-cms-block-fade{from{opacity:0}to{opacity:1}}
+html:lang(en) #ts-customer-story .ts-cs-prose .ts-cs-structured-quote blockquote::before{content:none!important;display:none!important}
+html:lang(en) .rich-text-v2 blockquote[data-ts-cms-quote]{position:relative!important;border-left:0!important}
+html:lang(en) .rich-text-v2 blockquote[data-ts-cms-quote]::before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:#509afb}
+html:lang(en) [data-ts-cms-quote]::before{transform-origin:top!important;transform:scaleY(1)!important}
+html:lang(en) [data-ts-cms-quote][data-ts-cms-motion="pending"]::before{transform:scaleY(0)!important}
+html:lang(en) [data-ts-cms-quote][data-ts-cms-motion="visible"]::before{animation:ts-cms-quote-line 1.2s cubic-bezier(.22,1,.36,1) .15s both!important}
+@keyframes ts-cms-quote-line{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@media(prefers-reduced-motion:reduce){
+ html:lang(en) [data-ts-cms-motion]{opacity:1!important;animation:none!important;transition:none!important}
+ html:lang(en) [data-ts-cms-quote]::before{transform:scaleY(1)!important;animation:none!important}
+}
+</style>
+<script id="ts-cms-story-motion-init">
+(function(){
+  "use strict";
+  function init(){
+    if(!/^en(?:-|$)/i.test(document.documentElement.lang))return;
+    var story=document.querySelector("#ts-customer-story");
+    var roots=story?[story.querySelector("[data-cs-body]")].filter(Boolean):Array.from(document.querySelectorAll(".rich-text-v2.w-richtext"));
+    if(story){
+      var nav=document.querySelector("#ts-site-nav"),header=nav&&nav.querySelector("[data-ts-navbar]");
+      if(header){
+        var size=function(){var s=getComputedStyle(header),h=header.offsetHeight+(parseFloat(s.top)||0);if(h>0)nav.style.setProperty("--ts-case-nav-row",h+"px");};
+        size();window.addEventListener("resize",size,{passive:true});
+        if("ResizeObserver" in window)new ResizeObserver(size).observe(header);
+      }
+    }
+    if(!roots.length)return;
+    var reduced=window.matchMedia("(prefers-reduced-motion: reduce)"),seen=new WeakSet(),pending=new Set(),io=null,raf=0;
+    function show(el,animate){
+      pending.delete(el);if(io)io.unobserve(el);
+      if(animate&&!reduced.matches)el.setAttribute("data-ts-cms-motion","visible");
+      else el.removeAttribute("data-ts-cms-motion");
+    }
+    function failOpen(){Array.from(pending).forEach(function(el){show(el,false);});}
+    if(!reduced.matches&&"IntersectionObserver" in window){
+      try{io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting&&pending.has(e.target))show(e.target,true);});},{rootMargin:"0px 0px -8% 0px",threshold:0});}catch(e){io=null;}
+    }
+    function supported(e){
+      if(e.tagName==="VIDEO")return true;
+      try{var u=new URL(e.getAttribute("src")||e.getAttribute("data-src")||"",location.href);return /(^|\.)(youtube\.com|youtube-nocookie\.com|youtu\.be|vimeo\.com|wistia\.com|wistia\.net)$/.test(u.hostname);}catch(e){return false;}
+    }
+    function cleanLegacy(el){
+      [el].concat(Array.from(el.querySelectorAll(".ts-cs-fade,.ts-cs-in"))).forEach(function(n){n.classList.remove("ts-cs-fade","ts-cs-in");});
+    }
+    function register(el,quote){
+      if(!el||seen.has(el)||el.closest("[hidden],.w-condition-invisible,.w-dyn-bind-empty")||!el.getClientRects().length)return;
+      if(quote&&!el.textContent.trim())return;
+      seen.add(el);cleanLegacy(el);
+      if(quote)el.setAttribute("data-ts-cms-quote","");
+      if(!io||reduced.matches)return;
+      try{io.observe(el);pending.add(el);el.setAttribute("data-ts-cms-motion","pending");}catch(e){show(el,false);}
+    }
+    function scan(){
+      roots.forEach(function(root){
+        root.querySelectorAll("[data-cs-optional-quote],blockquote").forEach(function(el){
+          if(el.tagName==="BLOCKQUOTE"&&el.closest("[data-cs-optional-quote]"))return;
+          register(el,true);
+        });
+        root.querySelectorAll(".ts-cs-story-video,figure.w-richtext-figure-type-video,figure[data-rt-type='video']").forEach(function(el){
+          if(el.classList.contains("ts-cs-story-video")||Array.from(el.querySelectorAll("iframe,video")).some(supported))register(el,false);
+        });
+        root.querySelectorAll("iframe,video").forEach(function(el){
+          if(!supported(el)||el.closest(".ts-cs-story-video,figure.w-richtext-figure-type-video,figure[data-rt-type='video']"))return;
+          var block=el.closest("figure,.w-video,.w-embed")||el;
+          if(root.contains(block))register(block,false);
+        });
+      });
+    }
+    function check(){
+      raf=0;pending.forEach(function(el){if(!el.isConnected){show(el,false);return;}var r=el.getBoundingClientRect();if(r.width>0&&r.height>0&&r.bottom>0&&r.top<innerHeight*.92)show(el,true);});
+    }
+    function schedule(){if(!raf)raf=requestAnimationFrame(check);}
+    scan();schedule();
+    window.addEventListener("scroll",schedule,{passive:true});
+    window.addEventListener("resize",schedule,{passive:true});
+    document.addEventListener("focusin",function(e){var el=e.target.closest("[data-ts-cms-motion='pending']");if(el&&pending.has(el))show(el,false);});
+    if(reduced.addEventListener)reduced.addEventListener("change",function(){if(reduced.matches)failOpen();});
+    if("MutationObserver" in window)roots.forEach(function(root){new MutationObserver(function(){scan();schedule();}).observe(root,{childList:true,subtree:true});});
+    window.addEventListener("pageshow",schedule);
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
+})();
+</script>
