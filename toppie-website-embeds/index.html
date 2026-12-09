@@ -1548,7 +1548,8 @@ button.ts-tpb-selpreview-head { display: flex !important; align-items: center !i
         fields.forEach(function(k){f.querySelector('#toppie-lead-'+k).value=values[k];});
       }
       setContext();
-      submit.value=count?'Request account':'Contact Toppie sales';
+      var submitLabel=count?'Request account':'Contact Toppie sales';
+      submit.value=submitLabel;
       var contact=null;
       f.onsubmit=function(e){
         if(leadPending){e.preventDefault();e.stopImmediatePropagation();return;}
@@ -1557,7 +1558,7 @@ button.ts-tpb-selpreview-head { display: flex !important; align-items: center !i
         // The native Webflow delegated handler owns the POST and its success/error.
         // Prevent an accidental direct navigation if the runtime is unavailable.
         if(!window.Webflow||!window.jQuery){e.preventDefault();e.stopImmediatePropagation();fail('The contact form is temporarily unavailable. Please try again later.');return;}
-        setContext();err.hidden=true;contact={name:name.value,email:email.value};leadPending=true;
+        setContext();err.hidden=true;error.style.display='none';contact={name:name.value,email:email.value};leadPending=true;
         e.preventDefault();
       };
       leadObserver=new MutationObserver(function(){
@@ -1566,6 +1567,7 @@ button.ts-tpb-selpreview-head { display: flex !important; align-items: center !i
           leadPending=false;var sent=contact;contact=null;showLeadConfirmation(sent);
         }else if(window.getComputedStyle(error).display!=='none'){
           leadPending=false;contact=null;
+          submit.disabled=false;submit.value=submitLabel;
         }
       });
       leadObserver.observe(done,{attributes:true,attributeFilter:['style','class','hidden']});
