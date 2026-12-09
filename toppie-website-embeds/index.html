@@ -25,7 +25,7 @@
      the funnel. Retain native .w-form-done/.w-form-fail; confirmation follows native success.
      Configure the Toppie sales team's email notification destination in Webflow Designer
      before production. No custom write endpoint or credential. No production publish yet.
-     Brand API adapter is dormant until URL and actual response contract are confirmed.
+     Brand API adapter implements Berni's Dec 9 contract (GET /public/toppie/brand-search?q=, 3 character minimum, {query,results:[{brand,markets:[{key,category,label,country}]}],has_more}). It is dormant until the approved absolute HTTPS URL is supplied in data-tpb-brand-search-url on #ts-toppie. No retailer names or ad formats are inferred. Selected opportunities contains JSON with stable market keys and labels. Staging tests must intercept all API/form writes; no live lead emails.
      ══════════════════════════════════════════════════════════════════ -->
 
 <!-- ════════ PART 1 of 5 · CSS · page · 41,276 chars ════════ -->
@@ -647,17 +647,18 @@ p.ts-tpb-footer-tagline { font-size: .875rem !important; color: hsl(var(--tpb-ba
         </div>
         <div class="ts-tpb-brand-list" id="toppie-brand-suggestions" role="listbox" hidden></div>
         <p class="ts-tpb-brand-status" data-tpb-brand-status role="status" aria-live="polite" hidden></p>
-        <p class="ts-tpb-error" role="alert" data-tpb-form-error hidden>Enter your brand name</p>
+        <p class="ts-tpb-error" role="alert" data-tpb-form-error hidden>Enter at least 3 characters of your brand name</p>
 
         <fieldset class="ts-tpb-markets">
           <legend class="ts-tpb-label ts-tpb-markets-legend">Where do you want to grow?</legend>
           <div class="ts-tpb-markets-row" data-tpb-markets>
-            <button type="button" class="ts-tpb-market" data-tpb-market="Brazil" aria-pressed="true">Brazil</button>
+            <button type="button" class="ts-tpb-market" data-tpb-market="All markets" aria-pressed="true">All markets</button>
+            <button type="button" class="ts-tpb-market" data-tpb-market="Brazil" aria-pressed="false">Brazil</button>
             <button type="button" class="ts-tpb-market" data-tpb-market="Mexico" aria-pressed="false">Mexico</button>
             <button type="button" class="ts-tpb-market" data-tpb-market="United States" aria-pressed="false">United States</button>
             <button type="button" class="ts-tpb-market" data-tpb-market="Australia" aria-pressed="false">Australia</button>
             <button type="button" class="ts-tpb-market" data-tpb-market="Europe" aria-pressed="false">Europe</button>
-            <button type="button" class="ts-tpb-market" data-tpb-market="Other markets" aria-pressed="false">Other markets</button>
+            
           </div>
         </fieldset>
 
@@ -681,7 +682,7 @@ p.ts-tpb-footer-tagline { font-size: .875rem !important; color: hsl(var(--tpb-ba
             <div class="ts-tpb-step-row">
               <div>
                 <h3 class="ts-tpb-hover-grad ts-tpb-step-title">Tell us about your brand.</h3>
-                <p class="ts-tpb-step-desc">Start with your website and the markets you want to reach.</p>
+                <p class="ts-tpb-step-desc">Start with your brand and the markets you want to reach.</p>
               </div>
               <img class="ts-tpb-step-art ts-tpb-icon-lift" src="https://id-preview--f8dd8aba-8e04-4884-9025-7fa16ea06148.lovable.app/__l5e/assets-v1/e08aa96c-99ab-4b4c-88ae-755448d919f9/step_brand.png" alt="" aria-hidden="true" loading="lazy">
             </div>
@@ -959,6 +960,16 @@ button.ts-tpb-selpreview-head { display: flex !important; align-items: center !i
 #ts-toppie .ts-tpb-confirm-check { color:hsl(var(--tpb-primary)) !important; margin-top:32px !important; }
 #ts-toppie .ts-tpb-confirm-check svg { width:48px !important; height:48px !important; }
 #ts-toppie .ts-tpb-confirm-email { margin-top:16px !important; font-size:.875rem !important; font-weight:600 !important; overflow-wrap:anywhere !important; }
+
+#ts-toppie .ts-tpb-brand-list button[aria-selected="true"] { background:hsl(var(--tpb-background)/.16) !important; }
+#ts-toppie .ts-tpb-brand-list button span,#ts-toppie .ts-tpb-brand-list small { min-width:0 !important; overflow-wrap:anywhere !important; }
+#ts-toppie .ts-tpb-brand-list small { flex-shrink:0 !important; max-width:52% !important; text-align:right !important; }
+#ts-toppie .ts-tpb-brand-list .ts-tpb-brand-new { font-size:.875rem !important; }
+#ts-toppie .ts-tpb-opp-info { min-width:0 !important; }
+#ts-toppie .ts-tpb-opp-name,#ts-toppie .ts-tpb-profile-name { overflow-wrap:anywhere !important; }
+#ts-toppie .ts-tpb-market-empty,#ts-toppie .ts-tpb-results-note { padding:12px 0 !important; font-size:.875rem !important; color:hsl(var(--tpb-muted-foreground)) !important; }
+#ts-toppie .ts-tpb-selpreview-name { white-space:normal !important; overflow-wrap:anywhere !important; }
+#ts-toppie .ts-tpb-brand-status button { color:inherit !important; text-decoration:underline !important; cursor:pointer !important; }
 </style>
 <!-- ════════ END PART 3 of 5 ════════ -->
 <!-- ════════ PART 4 of 5 · JS · 9,727 chars ════════ -->
@@ -1215,10 +1226,10 @@ button.ts-tpb-selpreview-head { display: flex !important; align-items: center !i
       'Banners': ASSETS + 'd4109446-33a4-4b75-87f1-17f15e9e0f28/format_display.png'
     };
     var CATEGORIES = ['Beauty & Personal Care', 'Grocery & Beverage', 'Home & Living', 'Electronics', 'Fashion & Apparel', 'Health & Wellness', 'Pet Supplies', 'Sports & Outdoors'];
-    var MARKETS = ['Brazil', 'Mexico', 'United States', 'Australia', 'Europe', 'Other markets'];
+    var MARKETS = ['All markets', 'Brazil', 'Mexico', 'United States', 'Australia', 'Europe'];
     var STATUS_LABEL = { available: 'Available', eligibility: 'Eligibility check required', coming_soon: 'Coming soon', unavailable: 'Not available for this brand' };
     // No sample inventory or brand classification in the published funnel.
-    // Populated only by an approved real opportunity response.
+    // Populated only by the grouped markets returned by Berni's read-only brand-search API.
     var OPPS = [];
     var LOAD_STEPS = ['Finding your brand', 'Preparing your brand profile', 'Matching markets and categories', 'Checking available inventory'];
 
@@ -1243,12 +1254,16 @@ button.ts-tpb-selpreview-head { display: flex !important; align-items: center !i
         return host;
       } catch (_) { return null; }
     }
-    function matchOpps() {
-      var order = { available: 0, eligibility: 1, coming_soon: 2, unavailable: 3 };
-      var b = session.brand;
-      return OPPS.filter(function(o){return b.market === 'Other markets' || o.market === b.market;})
-        .slice().sort(function(a,z){return order[a.status]-order[z.status];});
+    function countryName(code) {
+      try { return new Intl.DisplayNames(['en'],{type:'region'}).of(code)||code; } catch (_) { return code; }
     }
+    var EUROPE_CODES = 'AL AD AT BE BA BG BY CH CY CZ DE DK EE ES FI FR GB GR HR HU IE IS IT LI LT LU LV MC MD ME MK MT NL NO PL PT RO RS SE SI SK SM TR UA VA XK'.split(' ');
+    function inMarket(o, preference) {
+      if(preference==='All markets')return true;
+      if(preference==='Europe')return EUROPE_CODES.indexOf(o.country)!==-1;
+      return ({Brazil:'BR',Mexico:'MX','United States':'US',Australia:'AU'})[preference]===o.country;
+    }
+    function matchOpps() { return OPPS.filter(function(o){return inMarket(o,session.brand.market);}); }
     function oppById(id) { for (var i = 0; i < OPPS.length; i++) if (OPPS[i].id === id) return OPPS[i]; return null; }
 
     var FLAGS = {
@@ -1421,108 +1436,40 @@ button.ts-tpb-selpreview-head { display: flex !important; align-items: center !i
       loadTimer = setTimeout(advance, 650);
     }
 
-    /* ----- step 2 · opportunity results ----- */
+    /* ----- step 2 · grouped commerce opportunities ----- */
     function showResults() {
-      var b = session.brand;
-      var opps = matchOpps();
-      var visible = session.showAll ? opps : opps.slice(0, 5);
-      var rows = visible.map(function (o) {
-        var sel = session.selected.indexOf(o.id) !== -1;
-        var selectable = o.status === 'available' || o.status === 'eligibility';
-        var action = selectable
-          ? '<button type="button" class="ts-tpb-btn ' + (sel ? 'ts-tpb-btn-primary' : 'ts-tpb-btn-outline') + ' ts-tpb-opp-select" data-tpb-select="' + esc(o.id) + '" aria-pressed="' + sel + '">' +
-            (sel ? icon('check') + 'Selected' : (o.status === 'available' ? 'Select' : 'Request check') + icon('chevron-right')) + '</button>'
-          : '<span class="ts-tpb-opp-na">' + (o.status === 'coming_soon' ? 'Notify me later' : 'Not eligible') + '</span>';
-        return '<li class="ts-tpb-opp' + (o.status === 'unavailable' ? ' ts-tpb-opp-off' : '') + '">' +
-          '<div class="ts-tpb-opp-info">' +
-            '<div class="ts-tpb-opp-meta">' + statusSpan(o) + '<span>' + esc(o.kind) + '</span><span class="ts-tpb-opp-market">' + flag(o.market) + esc(o.market) + '</span></div>' +
-            '<h3 class="ts-tpb-opp-name">' + esc(o.destination) + '</h3>' +
-            '<p class="ts-tpb-opp-adlabel">Ad products</p>' +
-            '<div class="ts-tpb-opp-formats">' + o.formats.map(function (f) { return formatPill(f, true); }).join('') + '</div>' +
-          '</div>' + action + '</li>';
+      var b=session.brand,opps=matchOpps(),visible=session.showAll?opps:opps.slice(0,5);
+      var rows=visible.map(function(o){
+        var sel=session.selected.indexOf(o.id)!==-1;
+        return '<li class="ts-tpb-opp"><div class="ts-tpb-opp-info"><div class="ts-tpb-opp-meta"><span class="ts-tpb-opp-market">'+flag(o.market)+esc(o.market)+'</span></div>'+
+          '<h3 class="ts-tpb-opp-name">'+esc(o.destination)+'</h3></div>'+
+          '<button type="button" class="ts-tpb-btn '+(sel?'ts-tpb-btn-primary':'ts-tpb-btn-outline')+' ts-tpb-opp-select" data-tpb-select="'+esc(o.id)+'" aria-pressed="'+sel+'">'+(sel?icon('check')+'Selected':'Select '+icon('chevron-right'))+'</button></li>';
       }).join('');
-      var moreBtn = (!session.showAll && opps.length > 5) || (b.market !== 'Other markets' && OPPS.some(function(o){return o.market!==b.market;}))
-        ? '<button type="button" class="ts-tpb-more" data-tpb-more>Explore More Opportunities ' + icon('chevron-right') + '</button>' : '';
-      var profileDetails =
-        '<div class="ts-tpb-profile-row"><dt>Website</dt><dd>' + icon('globe') + '<span class="ts-tpb-break">' + esc(b.website) + '</span></dd></div>' +
-        '<div class="ts-tpb-profile-row"><dt>Category</dt><dd>' + icon('tag') + '<span>' + esc(b.category) + '</span></dd></div>' +
-        '<div class="ts-tpb-profile-row"><dt>Market</dt><dd>' + flag(b.market) + '<span>' + esc(b.market) + '</span></dd></div>' +
-        '<div class="ts-tpb-profile-row"><dt>Product types</dt><dd><ul class="ts-tpb-profile-products">' +
-        b.productTypes.split(',').map(function (p) {
-          var name = /gift/i.test(p) ? 'gift' : /skin/i.test(p) ? 'droplets' : /body/i.test(p) ? 'sparkles' : 'package';
-          return '<li>' + icon(name) + '<span>' + esc(p.trim()) + '</span></li>';
-        }).join('') + '</ul></dd></div>';
-      var profileEdit =
-        '<label class="ts-tpb-profile-field"><span>Brand name</span><input type="text" data-tpb-edit="name" value="' + esc(b.name) + '"></label>' +
-        '<label class="ts-tpb-profile-field"><span>Product category</span><select data-tpb-edit="category">' + CATEGORIES.map(function (c) { return '<option' + (c === b.category ? ' selected' : '') + '>' + esc(c) + '</option>'; }).join('') + '</select></label>' +
-        '<label class="ts-tpb-profile-field"><span>Target market</span><select data-tpb-edit="market">' + MARKETS.map(function (m) { return '<option' + (m === b.market ? ' selected' : '') + '>' + esc(m) + '</option>'; }).join('') + '</select></label>' +
-        '<label class="ts-tpb-profile-field"><span>Product types</span><input type="text" data-tpb-edit="productTypes" value="' + esc(b.productTypes) + '"></label>';
-      openFlow(
-        '<div class="ts-tpb-results">' +
-          '<div class="ts-tpb-results-main">' +
-            '<h1 class="ts-tpb-results-h1"><span>Your next customers are</span><span class="ts-tpb-gradient">closer than you think.</span></h1>' +
-            '<div class="ts-tpb-results-bar"><h2>' + opps.length + ' opportunities in ' + esc(b.market) + '</h2><span data-tpb-sel-count>' + session.selected.length + ' selected</span></div>' +
-            '<ul class="ts-tpb-opps" data-tpb-opps>' + rows + '</ul>' +
-            '<div class="ts-tpb-results-foot">' + moreBtn +
-              '<button type="button" class="ts-tpb-btn ts-tpb-btn-primary" data-tpb-start-advertising>Start Advertising ' + icon('chevron-right') + '</button>' +
-            '</div>' +
-          '</div>' +
-          '<aside class="ts-tpb-profile" aria-label="Brand profile" data-editing="false">' +
-            '<div class="ts-tpb-profile-head"><p>Your brand profile</p>' +
-              '<button type="button" class="ts-tpb-profile-editbtn" data-tpb-profile-edit aria-label="Edit brand profile">' + icon('pencil', 'ts-tpb-ico-pencil') + icon('check', 'ts-tpb-ico-check') + '</button></div>' +
-            '<h2 class="ts-tpb-profile-name" data-tpb-profile-name>' + esc(b.name) + '</h2>' +
-            '<dl class="ts-tpb-profile-details" data-tpb-profile-details>' + profileDetails + '</dl>' +
-            '<div class="ts-tpb-profile-editfields" data-tpb-profile-editfields hidden>' + profileEdit + '</div>' +
-            '<p class="ts-tpb-profile-note">Please check and edit these details.</p>' +
-          '</aside>' +
-        '</div>');
-      all('.ts-tpb-pillwrap', layerBody).forEach(function (wrap) {
-        var r = wrap.getBoundingClientRect();
-        if (r.left + r.width / 2 > window.innerWidth / 2) wrap.classList.add('ts-tpb-tip-right');
-      });
+      var moreBtn=(!session.showAll&&opps.length>5)||(b.market!=='All markets'&&OPPS.some(function(o){return !inMarket(o,b.market);}))
+        ?'<button type="button" class="ts-tpb-more" data-tpb-more>Explore More Opportunities '+icon('chevron-right')+'</button>':'';
+      var profileDetails='<div class="ts-tpb-profile-row"><dt>Market</dt><dd>'+icon('globe')+'<span>'+esc(b.market)+'</span></dd></div>';
+      var profileEdit='<label class="ts-tpb-profile-field"><span>Target market</span><select data-tpb-edit="market">'+MARKETS.map(function(m){return '<option'+(m===b.market?' selected':'')+'>'+esc(m)+'</option>';}).join('')+'</select></label>';
+      openFlow('<div class="ts-tpb-results"><div class="ts-tpb-results-main"><h1 class="ts-tpb-results-h1"><span>Your next customers are</span><span class="ts-tpb-gradient">closer than you think.</span></h1>'+
+        '<div class="ts-tpb-results-bar"><h2>'+opps.length+' '+(opps.length===1?'opportunity':'opportunities')+(b.market==='All markets'?' across all markets':' in '+esc(b.market))+'</h2><span data-tpb-sel-count>'+session.selected.length+' selected</span></div>'+
+        '<p class="ts-tpb-results-note">Select the commerce opportunities you are interested in. The Toppie team will confirm details with you.</p>'+
+        '<ul class="ts-tpb-opps" data-tpb-opps>'+rows+'</ul>'+(opps.length?'':'<p class="ts-tpb-market-empty">No matching opportunities in this market. Explore all markets or contact the Toppie team.</p>')+
+        '<div class="ts-tpb-results-foot">'+moreBtn+'<button type="button" class="ts-tpb-btn ts-tpb-btn-primary" data-tpb-start-advertising>Start Advertising '+icon('chevron-right')+'</button></div></div>'+
+        '<aside class="ts-tpb-profile" aria-label="Brand profile" data-editing="false"><div class="ts-tpb-profile-head"><p>Your brand profile</p><button type="button" class="ts-tpb-profile-editbtn" data-tpb-profile-edit aria-label="Edit brand profile">'+icon('pencil','ts-tpb-ico-pencil')+icon('check','ts-tpb-ico-check')+'</button></div><h2 class="ts-tpb-profile-name" data-tpb-profile-name>'+esc(b.name)+'</h2><dl class="ts-tpb-profile-details" data-tpb-profile-details>'+profileDetails+'</dl><div class="ts-tpb-profile-editfields" data-tpb-profile-editfields hidden>'+profileEdit+'</div><p class="ts-tpb-profile-note">Please check and edit these details.</p></aside></div>');
       wireResults();
     }
     function refreshResults() {
-      var scroll = one('.ts-tpb-flow-scroll', layer).scrollTop;
-      showResults();
-      one('.ts-tpb-flow-scroll', layer).scrollTop = scroll;
+      var scroll=one('.ts-tpb-flow-scroll',layer).scrollTop;showResults();one('.ts-tpb-flow-scroll',layer).scrollTop=scroll;
     }
     function wireResults() {
-      all('[data-tpb-select]', layerBody).forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var id = btn.getAttribute('data-tpb-select');
-          var i = session.selected.indexOf(id);
-          if (i === -1) session.selected.push(id); else session.selected.splice(i, 1);
-          refreshResults();
-        });
+      all('[data-tpb-select]',layerBody).forEach(function(btn){
+        btn.addEventListener('click',function(){var id=btn.getAttribute('data-tpb-select'),i=session.selected.indexOf(id);if(i===-1)session.selected.push(id);else session.selected.splice(i,1);refreshResults();});
       });
-      var more = one('[data-tpb-more]', layerBody);
-      if (more) more.addEventListener('click', function () {
-        if (!session.showAll && matchOpps().length > 5) session.showAll = true;
-        else session.brand.market = 'Other markets';
-        refreshResults();
-      });
-      var start = one('[data-tpb-start-advertising]', layerBody);
-      if (start) start.addEventListener('click', function () { showSignup(true); });
-      var aside = one('.ts-tpb-profile', layerBody);
-      var editBtn = one('[data-tpb-profile-edit]', layerBody);
-      var details = one('[data-tpb-profile-details]', layerBody);
-      var fields = one('[data-tpb-profile-editfields]', layerBody);
-      editBtn.addEventListener('click', function () {
-        var editing = aside.getAttribute('data-editing') !== 'true';
-        aside.setAttribute('data-editing', String(editing));
-        editBtn.setAttribute('aria-label', editing ? 'Done editing brand profile' : 'Edit brand profile');
-        details.hidden = editing;
-        fields.hidden = !editing;
-      });
-      all('[data-tpb-edit]', layerBody).forEach(function (field) {
-        field.addEventListener('change', function () {
-          var key = field.getAttribute('data-tpb-edit');
-          session.brand[key] = field.value;
-          if (key === 'name') one('[data-tpb-profile-name]', layerBody).textContent = field.value;
-          if (key === 'category' || key === 'market') { session.showAll = key === 'market' && field.value === 'Other markets' ? session.showAll : false; refreshResults(); }
-        });
-      });
+      var more=one('[data-tpb-more]',layerBody);
+      if(more)more.addEventListener('click',function(){if(!session.showAll&&matchOpps().length>5)session.showAll=true;else{session.brand.market='All markets';session.showAll=false;}refreshResults();});
+      var start=one('[data-tpb-start-advertising]',layerBody);if(start)start.addEventListener('click',function(){showSignup(true);});
+      var aside=one('.ts-tpb-profile',layerBody),editBtn=one('[data-tpb-profile-edit]',layerBody),details=one('[data-tpb-profile-details]',layerBody),fields=one('[data-tpb-profile-editfields]',layerBody);
+      editBtn.addEventListener('click',function(){var editing=aside.getAttribute('data-editing')!=='true';aside.setAttribute('data-editing',String(editing));editBtn.setAttribute('aria-label',editing?'Done editing brand profile':'Edit brand profile');details.hidden=editing;fields.hidden=!editing;});
+      one('[data-tpb-edit="market"]',layerBody).addEventListener('change',function(e){session.brand.market=e.target.value;session.showAll=false;refreshResults();});
     }
 
     /* ----- step 3 · native Webflow sales lead ----- */
@@ -1566,10 +1513,10 @@ button.ts-tpb-selpreview-head { display: flex !important; align-items: center !i
     function showSignup(fromResults) {
       var b=session.brand, count=session.selected.length;
       var selectedLabel=count===1?'your opportunity':'your '+count+' opportunities';
-      var isUnknown=b.status==='not_found';
+      var isUnknown=b.status==='not_found'||b.status==='new_brand';
       var head = count
         ? '<h1 class="ts-tpb-signup-h1">Create your account to keep <span class="ts-tpb-gradient">'+esc(selectedLabel)+'.</span></h1>'+selectedPreview()+
-          '<p class="ts-tpb-signup-sub">Your selections stay saved when you create your account, ready to launch your first campaign.</p>'
+          '<p class="ts-tpb-signup-sub">Your selected commerce opportunities will be included in your request to the Toppie sales team.</p>'
         : isUnknown
           ? '<h1 class="ts-tpb-signup-h1">We&#39;d love to get to know <span class="ts-tpb-gradient">'+esc(b.name)+'.</span></h1><p class="ts-tpb-signup-sub">We don&#39;t know enough about your brand yet to show you the right opportunities. Leave your details and the Toppie team will reach out to understand your business in depth and guide you personally.</p>'
           : '<h1 class="ts-tpb-signup-h1">Your next stage of growth <span class="ts-tpb-gradient">starts here.</span></h1><p class="ts-tpb-signup-sub">More places to sell. More customers to win.</p>';
@@ -1597,7 +1544,7 @@ button.ts-tpb-selpreview-head { display: flex !important; align-items: center !i
       if(companyLabel){companyLabel.htmlFor=company.id; if(emailLabel){f.insertBefore(companyLabel,emailLabel);f.insertBefore(company,emailLabel);}}
       fields.forEach(function(k){var el=f.querySelector('#toppie-lead-'+k);el.type='hidden';});
       function setContext(){
-        var values={brand:b.name||'',market:b.market||'',status:b.status||'unavailable',matches:(b.markets||[]).join(', '),opportunities:session.selected.map(oppById).filter(Boolean).map(function(o){return o.destination+' | '+o.market+' | '+o.formats.join(', ');}).join('\n')};
+        var values={brand:b.name||'',market:b.market||'',status:b.status||'unavailable',matches:(b.markets||[]).map(function(m){return m.label+' ['+m.key+']';}).join('; '),opportunities:JSON.stringify(session.selected.map(oppById).filter(Boolean).map(function(o){return {key:o.id,label:o.destination,category:o.category,country:o.country};}))};
         fields.forEach(function(k){f.querySelector('#toppie-lead-'+k).value=values[k];});
       }
       setContext();
@@ -1632,38 +1579,19 @@ button.ts-tpb-selpreview-head { display: flex !important; align-items: center !i
       one('[data-tpb-confirm-home]',layerBody).addEventListener('click',closeFlow);
     }
     function selectedPreview(allOpen) {
-      var items = session.selected.map(oppById).filter(Boolean);
-      if (!items.length) return '';
-      /* Lovable's SelectedPreview starts with everything collapsed (useState(-1), despite
-         its own stale doc-comment saying "first expanded") unless the caller passes
-         allOpen for a final read-only summary. The signup auth screen doesn't pass
-         allOpen, so it must start fully collapsed too (QA follow-up, 27 Nov: "when a
-         opportunity is charged, the idea is the opportunity it need to be collapse"). */
-      return '<ul class="ts-tpb-selpreview">' + items.map(function (o, i) {
-        var open = !!allOpen;
-        return '<li class="ts-tpb-selpreview-item" data-open="' + open + '">' +
-          '<button type="button" class="ts-tpb-selpreview-head" data-tpb-selpreview-toggle' + (allOpen ? ' disabled' : '') + ' aria-expanded="' + open + '">' +
-            '<span class="ts-tpb-selpreview-name">' + esc(o.destination) + '</span>' +
-            '<span class="ts-tpb-selpreview-market">' + flag(o.market) + esc(o.market) + '</span>' + (allOpen ? '' : icon('chevron-down', 'ts-tpb-selpreview-chev')) +
-          '</button>' +
-          '<div class="ts-tpb-selpreview-body"><div>' + statusSpan(o) +
-            '<div class="ts-tpb-selpreview-formats">' + o.formats.map(function (f) { return formatPill(f, false); }).join('') + '</div>' +
-          '</div></div></li>';
-      }).join('') + '</ul>';
+      var items=session.selected.map(oppById).filter(Boolean);if(!items.length)return '';
+      return '<ul class="ts-tpb-selpreview">'+items.map(function(o){
+        return '<li class="ts-tpb-selpreview-item" data-open="true"><div class="ts-tpb-selpreview-head" style="display:flex;align-items:center;gap:12px;padding:12px 16px"><span class="ts-tpb-selpreview-name">'+esc(o.destination)+'</span><span class="ts-tpb-selpreview-market">'+flag(o.market)+esc(o.market)+'</span></div></li>';
+      }).join('')+'</ul>';
     }
 
-    /* The brand adapter is intentionally not connected to a guessed URL/schema.
-       Configure data-tpb-brand-search-url only after the real endpoint contract is confirmed.
-       The provisional adapter expects GET ?q=... -> [{name,markets,opportunities?}].
-       Optional opportunity objects must carry explicit id,destination,market,kind,formats,status;
-       brand name and market matches alone never imply real ad inventory. */
-    function start(brand, market, status, hit) {
-      var allowed=['available','eligibility','coming_soon','unavailable'];
-      OPPS=hit&&Array.isArray(hit.opportunities)?hit.opportunities.filter(function(o){
-        return o&&typeof o.id==='string'&&typeof o.destination==='string'&&typeof o.market==='string'&&typeof o.kind==='string'&&Array.isArray(o.formats)&&o.formats.every(function(x){return typeof x==='string';})&&allowed.indexOf(o.status)!==-1;
-      }):[];
-      session={brand:{name:brand,website:'',category:'',productTypes:'',market:market,status:status,markets:hit?hit.markets:[]},selected:[],showAll:false};
-      if(status==='matched'&&OPPS.length){showResults();}else showSignup(false);
+    /* Berni's 9 Dec contract: GET /public/toppie/brand-search?q=... .
+       Markets are grouped by category/country; never infer retailer names, availability,
+       product types or ad formats. No origin/host is guessed. */
+    function start(brand,market,status,hit) {
+      OPPS=(hit?hit.markets:[]).map(function(m){return {id:m.key,destination:m.label,category:m.category,country:m.country,market:countryName(m.country)};});
+      session={brand:{name:brand,market:market,status:status,markets:hit?hit.markets:[]},selected:[],showAll:false};
+      if(status==='matched'&&OPPS.length)showResults();else showSignup(false);
     }
     return {start:start,close:closeFlow};
   })();
@@ -1671,50 +1599,97 @@ button.ts-tpb-selpreview-head { display: flex !important; align-items: center !i
   (function exploreForm(){
     var form=one('[data-tpb-form]');if(!form)return;
     var input=one('#ts-tpb-site',form),error=one('[data-tpb-form-error]',form),marketsWrap=one('[data-tpb-markets]',form),list=one('#toppie-brand-suggestions',form),status=one('[data-tpb-brand-status]',form);
-    var market='Brazil',hits=[],picked=null,lastQuery='',lookup='unavailable',timer=0,controller=null,seq=0;
+    var market='All markets',hits=[],picked=null,lastQuery='',lookup='unavailable',hasMore=false,timer=0,controller=null,seq=0,active=-1,pending=null,retryAt=0;
     function announce(message){status.textContent=message;status.hidden=!message;}
-    function hideList(){list.hidden=true;input.setAttribute('aria-expanded','false');list.replaceChildren();}
-    function normalize(v){return String(v||'').trim().toLowerCase();}
-    function cancel(){clearTimeout(timer);if(controller)controller.abort();seq++;}
-    function render(){
-      hideList();
-      hits.forEach(function(hit){
-        var button=document.createElement('button');button.type='button';button.setAttribute('role','option');
-        var name=document.createElement('span'),markets=document.createElement('small');name.textContent=hit.name;markets.textContent=hit.markets.join(', ');
-        button.append(name,markets);button.addEventListener('click',function(){cancel();picked=hit;input.value=hit.name;hideList();announce('');});list.appendChild(button);
-      });
-      if(hits.length){list.hidden=false;input.setAttribute('aria-expanded','true');}
+    function hideList(){list.hidden=true;input.setAttribute('aria-expanded','false');input.removeAttribute('aria-activedescendant');active=-1;list.replaceChildren();}
+    function normalize(v){return String(v||'').trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();}
+    function cancel(){clearTimeout(timer);if(controller)controller.abort();seq++;pending=null;}
+    function endpoint(){
+      var raw=root.getAttribute('data-tpb-brand-search-url')||'';
+      if(!raw)return null;
+      try{var url=new URL(raw);return url.protocol==='https:'&&!url.username&&!url.password&&url.pathname==='/public/toppie/brand-search'?url:null;}catch(_){return null;}
     }
-    async function search(query){
-      var token=++seq,raw=root.getAttribute('data-tpb-brand-search-url')||'';
-      if(!raw){lookup='unavailable';announce('');return;}
-      try{
-        var url=new URL(raw);if(url.protocol!=='https:')throw Error('Invalid brand service');
-        url.searchParams.set('q',query);controller=new AbortController();
-        var request=controller,deadline=setTimeout(function(){request.abort();},7000);
-        lookup='pending';announce('Searching brands...');
-        var response;
-        try{response=await fetch(url.toString(),{method:'GET',credentials:'omit',signal:request.signal,headers:{Accept:'application/json'}});}finally{clearTimeout(deadline);}
-        if(!response.ok)throw Error('Brand service unavailable');
-        var result=await response.json();if(token!==seq)return;
-        if(!Array.isArray(result)||!result.every(function(x){return x&&typeof x.name==='string'&&Array.isArray(x.markets)&&x.markets.every(function(m){return typeof m==='string';});}))throw Error('Unexpected brand response');
-        hits=result.slice(0,20);lastQuery=query;lookup='complete';render();announce(hits.length?'':'');
-      }catch(e){if(token!==seq)return;hits=[];lookup='unavailable';hideList();announce('');}
+    function parsePayload(data,query){
+      if(!data||typeof data.query!=='string'||normalize(data.query)!==normalize(query)||!Array.isArray(data.results)||typeof data.has_more!=='boolean')throw Error('Invalid brand response');
+      return {hasMore:data.has_more,results:data.results.slice(0,10).map(function(b){
+        if(!b||typeof b.brand!=='string'||!b.brand.trim()||!Array.isArray(b.markets))throw Error('Invalid brand');
+        var keys=new Set(),markets=[];
+        b.markets.forEach(function(m){
+          if(!m||typeof m.key!=='string'||!m.key.trim()||typeof m.category!=='string'||!m.category.trim()||typeof m.label!=='string'||!m.label.trim()||typeof m.country!=='string'||!/^[A-Z]{2}$/.test(m.country))throw Error('Invalid market');
+          if(!keys.has(m.key)){keys.add(m.key);markets.push({key:m.key,category:m.category,label:m.label,country:m.country});}
+        });
+        return {name:b.brand,markets:markets};
+      })};
+    }
+    function choose(hit){cancel();picked=hit;input.value=hit.name;hideList();announce('');}
+    function routeBrand(name,state,hit){cancel();hideList();announce('');error.hidden=true;tpbFlow.start(name,market,state,hit);}
+    function render(query){
+      hideList();
+      hits.forEach(function(hit,i){
+        var button=document.createElement('button');button.type='button';button.id='tpb-brand-option-'+i;button.setAttribute('role','option');button.setAttribute('aria-selected','false');button.tabIndex=-1;
+        var name=document.createElement('span'),summary=document.createElement('small');name.textContent=hit.name;summary.textContent=hit.markets.length+' '+(hit.markets.length===1?'market':'markets');button.append(name,summary);
+        button.addEventListener('click',function(){choose(hit);});list.appendChild(button);
+      });
+      if(hits.length||hasMore){
+        var b=document.createElement('button');b.type='button';b.className='ts-tpb-brand-new';b.id='tpb-brand-option-'+hits.length;b.setAttribute('role','option');b.setAttribute('aria-selected','false');b.tabIndex=-1;b.textContent='Continue with '+query+' as a new brand';b.addEventListener('click',function(){routeBrand(query,'new_brand',null);});list.appendChild(b);
+        list.hidden=false;input.setAttribute('aria-expanded','true');
+      }
+    }
+    function retryDelay(header){
+      var seconds=header!==null&&header.trim()!==''?Number(header):NaN;
+      if(Number.isFinite(seconds)&&seconds>=0)return Math.max(1000,seconds*1000);
+      var date=Date.parse(header||'');return Number.isFinite(date)?Math.max(1000,date-Date.now()):30000;
+    }
+    function search(query){
+      clearTimeout(timer);
+      var url=endpoint();
+      if(!url){lookup='unavailable';return Promise.resolve();}
+      if(Date.now()<retryAt){lookup='rate_limited';announce('Brand search is temporarily rate limited. Try again shortly or continue to contact sales.');return Promise.resolve();}
+      if(pending&&normalize(lastQuery)===normalize(query))return pending;
+      if(controller)controller.abort();
+      var token=++seq;controller=new AbortController();var request=controller;
+      lastQuery=query;lookup='pending';announce('Searching brands...');url.searchParams.set('q',query);
+      pending=(async function(){
+        var deadline=setTimeout(function(){request.abort();},7000);
+        try{
+          var response=await fetch(url.toString(),{method:'GET',credentials:'omit',signal:request.signal,headers:{Accept:'application/json'}});
+          if(token!==seq)return;
+          if(response.status===429){retryAt=Date.now()+retryDelay(response.headers.get('Retry-After'));lookup='rate_limited';announce('Brand search is temporarily rate limited. Try again shortly or continue to contact sales.');return;}
+          if(response.status===400){var reason=await response.json();if(token!==seq)return;if(reason.error==='query_too_short'){lookup='too_short';announce('Enter at least '+(Number.isInteger(reason.min_length)&&reason.min_length>0?reason.min_length:3)+' characters of your brand name.');return;}}
+          if(!response.ok)throw Error('Brand service unavailable');
+          var data=await response.json();if(token!==seq)return;var parsed=parsePayload(data,query);
+          hits=parsed.results;hasMore=parsed.hasMore;lookup='complete';render(query);
+          announce(hasMore?'More brands match. Refine your search to see additional results.':hits.length?'':'No matching brands found. Continue to contact sales.');
+        }catch(e){if(token!==seq)return;hits=[];hasMore=false;lookup='unavailable';hideList();announce('Brand search is temporarily unavailable. You can still contact sales.');}
+        finally{clearTimeout(deadline);if(token===seq)pending=null;}
+      })();
+      return pending;
     }
     all('[data-tpb-market]',marketsWrap).forEach(function(button){button.addEventListener('click',function(){market=button.getAttribute('data-tpb-market');all('[data-tpb-market]',marketsWrap).forEach(function(b){b.setAttribute('aria-pressed',String(b===button));});});});
     input.addEventListener('input',function(){
-      error.hidden=true;cancel();picked=null;hits=[];lastQuery='';lookup='unavailable';hideList();announce('');
-      var query=input.value.trim();if(query.length<2)return;
-      if(root.getAttribute('data-tpb-brand-search-url')){lookup='pending';timer=setTimeout(function(){search(query);},250);}
+      error.hidden=true;cancel();picked=null;hits=[];hasMore=false;lastQuery='';lookup='unavailable';hideList();announce('');
+      var q=input.value.trim();if(q.length>=3&&endpoint())timer=setTimeout(function(){search(q);},300);
     });
-    input.addEventListener('keydown',function(e){if(e.key==='Escape')hideList();});
+    input.addEventListener('keydown',function(e){
+      if(e.key==='Escape'){hideList();return;}
+      var options=Array.from(list.querySelectorAll('[role="option"]'));
+      if(list.hidden||!options.length)return;
+      if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();active=(active+(e.key==='ArrowDown'?1:-1)+options.length)%options.length;options.forEach(function(o,i){o.setAttribute('aria-selected',String(i===active));});input.setAttribute('aria-activedescendant',options[active].id);options[active].scrollIntoView({block:'nearest'});}
+      else if(e.key==='Enter'&&active>=0){e.preventDefault();options[active].click();}
+    });
     document.addEventListener('click',function(e){if(!form.contains(e.target))hideList();});
-    form.addEventListener('submit',function(e){
-      e.preventDefault();var brand=input.value.trim();
-      if(brand.length<2){error.hidden=false;input.focus();return;}
-      var hit=picked&&normalize(picked.name)===normalize(brand)?picked:hits.find(function(h){return normalize(h.name)===normalize(brand);});
-      var state=hit?'matched':lookup==='complete'&&normalize(lastQuery)===normalize(brand)&&!hits.length?'not_found':'unavailable';
-      cancel();hideList();announce('');error.hidden=true;tpbFlow.start(hit?hit.name:brand,market,state,hit||null);
+    form.addEventListener('submit',async function(e){
+      e.preventDefault();var brand=input.value.trim();if(brand.length<3){error.hidden=false;input.focus();return;}
+      var exact=picked&&normalize(picked.name)===normalize(brand)?picked:null;
+      if(!exact&&endpoint()&&(normalize(lastQuery)!==normalize(brand)||lookup==='pending')){await search(brand);if(normalize(input.value)!==normalize(brand))return;}
+      exact=exact||hits.find(function(h){return normalize(h.name)===normalize(brand);});
+      if(exact){routeBrand(exact.name,'matched',exact);return;}
+      if(lookup==='complete'&&normalize(lastQuery)===normalize(brand)){
+        if(hits.length||hasMore){render(brand);announce(hasMore?'Refine your search, select your brand, or continue as a new brand.':'Select your brand or continue as a new brand.');return;}
+        routeBrand(brand,'not_found',null);return;
+      }
+      if(lookup==='too_short')return;
+      routeBrand(brand,lookup==='rate_limited'?'rate_limited':'unavailable',null);
     });
   })();
   /* Header Sign In remains a real link to the existing Topsort app. */
