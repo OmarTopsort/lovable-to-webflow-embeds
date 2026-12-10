@@ -11,7 +11,7 @@
      Review branch; staging only, not merged or approved for production.
 -->
 
-<!-- PART 1 of 3 · CSS · 16,680 chars -->
+<!-- PART 1 of 3 · CSS · 16,841 chars -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
 <style>
 /* Sponsored Listings only. Existing site navigation, footer, and native related-reading remain outside this root. */
@@ -164,6 +164,9 @@
  #ts-sol-sponsored-listings .sl-docs a{font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){#ts-sol-sponsored-listings *,#ts-sol-sponsored-listings *::before,#ts-sol-sponsored-listings *::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+/* Keep deep-linked section headings clear of the fixed site navbar. */
+#ts-sol-sponsored-listings [id^="sl-"]{scroll-margin-top:var(--sl-anchor-offset,112px)}
 </style>
 <!-- END PART 1 of 3 -->
 
@@ -204,7 +207,7 @@
 </main></div>
 <!-- END PART 2 of 3 -->
 
-<!-- PART 3 of 3 · JS · 3,347 chars -->
+<!-- PART 3 of 3 · JS · 3,469 chars -->
 <script>
 (function(){
   'use strict';
@@ -219,6 +222,7 @@
     var height=/fixed|sticky|absolute/.test(pos)?hostNav.getBoundingClientRect().height:0;
     var rootTop=root.getBoundingClientRect().top+window.scrollY;
     root.style.setProperty('padding-top',Math.max(0,height-rootTop)+'px','important');
+    root.style.setProperty('--sl-anchor-offset',Math.max(112,Math.ceil(hostNav.getBoundingClientRect().bottom)+20)+'px');
   }
   navbarClearance();
   window.addEventListener('resize',navbarClearance);
