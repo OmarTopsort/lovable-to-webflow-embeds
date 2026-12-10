@@ -1,0 +1,5 @@
+# Native locale migration
+
+Source: the exact Lovable review export, 566941a7323897967ed24348ee752d096f08fdc8. Primary Home and Legal use native Webflow DOM and text nodes. All visible copy is rendered by Webflow native localized text overrides, not a JS translation dictionary. Locale router, title, description, html lang and hreflang remain native. Existing CSS embeds and approved media sources preserved. The generated element schemas retain exact source classes in attributes and adapt only variable-length decorative word/letter spans (rebuilt from localized native text), same-page and native page links, and locale-specific typography. Runtime updates accessibility attributes and decorative behavior only. Source copy maps are keyed by data-tp-copy. No legal terms invented. Do not publish production. Keep old page versions as draft rollback copies until staging QA.
+
+Home and Legal must each be built directly under the Body, between shared CSS and the shared JS; remove old content embed after native overrides verified. Source code and native node mappings must be read back and synchronized before staging release. Primary and locale IDs from the parent manifest.
