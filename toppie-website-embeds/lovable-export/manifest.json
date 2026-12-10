@@ -1,0 +1,159 @@
+{
+  "generated_from": "Lovable draft (React SSR), regenerate with build.py",
+  "asset_origin": "https://id-preview--f8dd8aba-8e04-4884-9025-7fa16ea06148.lovable.app",
+  "pages": {
+    "en-home": {
+      "title": "Toppie — More places to sell. More customers to win.",
+      "description": "Toppie by Topsort brings commerce advertising opportunities into one place. Access is currently by invitation only.",
+      "robots": "noindex, nofollow",
+      "lang": "en",
+      "lovable_path": "/",
+      "webflow_path": "/",
+      "head_code": "<meta name=\"robots\" content=\"noindex, nofollow\"><script>document.documentElement.lang=\"en\"</script><link rel=\"alternate\" hreflang=\"en\" href=\"/\"><link rel=\"alternate\" hreflang=\"es-419\" href=\"/es\"><link rel=\"alternate\" hreflang=\"pt-BR\" href=\"/pt\"><link rel=\"preconnect\" href=\"https://fonts.googleapis.com\"><link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>",
+      "embeds": [
+        "00-site-css-01.html",
+        "00-site-css-02.html",
+        "en-home.html",
+        "99-site-js.html"
+      ]
+    },
+    "es-home": {
+      "title": "Toppie — Vende en más lugares. Gana más clientes.",
+      "description": "Toppie de Topsort reúne en un solo lugar oportunidades de publicidad en el comercio. Por ahora, el acceso es solo por invitación.",
+      "robots": "noindex, nofollow",
+      "lang": "es-419",
+      "lovable_path": "/es",
+      "webflow_path": "/es",
+      "head_code": "<meta name=\"robots\" content=\"noindex, nofollow\"><script>document.documentElement.lang=\"es-419\"</script><link rel=\"alternate\" hreflang=\"en\" href=\"/\"><link rel=\"alternate\" hreflang=\"es-419\" href=\"/es\"><link rel=\"alternate\" hreflang=\"pt-BR\" href=\"/pt\"><link rel=\"preconnect\" href=\"https://fonts.googleapis.com\"><link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>",
+      "embeds": [
+        "00-site-css-01.html",
+        "00-site-css-02.html",
+        "es-home.html",
+        "99-site-js.html"
+      ]
+    },
+    "pt-home": {
+      "title": "Toppie — Venda em mais lugares. Conquiste mais clientes.",
+      "description": "Toppie, da Topsort, reúne em um só lugar oportunidades de publicidade no varejo. No momento, o acesso é somente por convite.",
+      "robots": "noindex, nofollow",
+      "lang": "pt-BR",
+      "lovable_path": "/pt",
+      "webflow_path": "/pt",
+      "head_code": "<meta name=\"robots\" content=\"noindex, nofollow\"><script>document.documentElement.lang=\"pt-BR\"</script><link rel=\"alternate\" hreflang=\"en\" href=\"/\"><link rel=\"alternate\" hreflang=\"es-419\" href=\"/es\"><link rel=\"alternate\" hreflang=\"pt-BR\" href=\"/pt\"><link rel=\"preconnect\" href=\"https://fonts.googleapis.com\"><link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>",
+      "embeds": [
+        "00-site-css-01.html",
+        "00-site-css-02.html",
+        "pt-home.html",
+        "99-site-js.html"
+      ]
+    },
+    "en-legal": {
+      "title": "Legal — Toppie",
+      "description": "Legal documentation for Toppie by Topsort.",
+      "robots": "noindex, nofollow",
+      "lang": "en",
+      "lovable_path": "/legal",
+      "webflow_path": "/legal",
+      "head_code": "<meta name=\"robots\" content=\"noindex, nofollow\"><script>document.documentElement.lang=\"en\"</script><link rel=\"alternate\" hreflang=\"en\" href=\"/legal\"><link rel=\"alternate\" hreflang=\"es-419\" href=\"/legal-es\"><link rel=\"alternate\" hreflang=\"pt-BR\" href=\"/legal-pt\"><link rel=\"preconnect\" href=\"https://fonts.googleapis.com\"><link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>",
+      "embeds": [
+        "00-site-css-01.html",
+        "00-site-css-02.html",
+        "en-legal.html",
+        "99-site-js.html"
+      ]
+    },
+    "es-legal": {
+      "title": "Legal — Toppie",
+      "description": "Documentación legal de Toppie de Topsort.",
+      "robots": "noindex, nofollow",
+      "lang": "es-419",
+      "lovable_path": "/es/legal",
+      "webflow_path": "/legal-es",
+      "head_code": "<meta name=\"robots\" content=\"noindex, nofollow\"><script>document.documentElement.lang=\"es-419\"</script><link rel=\"alternate\" hreflang=\"en\" href=\"/legal\"><link rel=\"alternate\" hreflang=\"es-419\" href=\"/legal-es\"><link rel=\"alternate\" hreflang=\"pt-BR\" href=\"/legal-pt\"><link rel=\"preconnect\" href=\"https://fonts.googleapis.com\"><link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>",
+      "embeds": [
+        "00-site-css-01.html",
+        "00-site-css-02.html",
+        "es-legal.html",
+        "99-site-js.html"
+      ]
+    },
+    "pt-legal": {
+      "title": "Legal — Toppie",
+      "description": "Documentação legal do Toppie, da Topsort.",
+      "robots": "noindex, nofollow",
+      "lang": "pt-BR",
+      "lovable_path": "/pt/legal",
+      "webflow_path": "/legal-pt",
+      "head_code": "<meta name=\"robots\" content=\"noindex, nofollow\"><script>document.documentElement.lang=\"pt-BR\"</script><link rel=\"alternate\" hreflang=\"en\" href=\"/legal\"><link rel=\"alternate\" hreflang=\"es-419\" href=\"/legal-es\"><link rel=\"alternate\" hreflang=\"pt-BR\" href=\"/legal-pt\"><link rel=\"preconnect\" href=\"https://fonts.googleapis.com\"><link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>",
+      "embeds": [
+        "00-site-css-01.html",
+        "00-site-css-02.html",
+        "pt-legal.html",
+        "99-site-js.html"
+      ]
+    }
+  },
+  "embed_sizes": {
+    "00-site-css-01.html": {
+      "chars": 44020,
+      "asset_refs": 0,
+      "chars_if_every_asset_url_250": 44020
+    },
+    "00-site-css-02.html": {
+      "chars": 9594,
+      "asset_refs": 0,
+      "chars_if_every_asset_url_250": 9594
+    },
+    "99-site-js.html": {
+      "chars": 8337,
+      "asset_refs": 0,
+      "chars_if_every_asset_url_250": 8337
+    },
+    "en-home.html": {
+      "chars": 32202,
+      "asset_refs": 21,
+      "chars_if_every_asset_url_250": 34498
+    },
+    "en-legal.html": {
+      "chars": 12689,
+      "asset_refs": 5,
+      "chars_if_every_asset_url_250": 13249
+    },
+    "es-home.html": {
+      "chars": 32974,
+      "asset_refs": 21,
+      "chars_if_every_asset_url_250": 35270
+    },
+    "es-legal.html": {
+      "chars": 13328,
+      "asset_refs": 5,
+      "chars_if_every_asset_url_250": 13888
+    },
+    "pt-home.html": {
+      "chars": 32798,
+      "asset_refs": 21,
+      "chars_if_every_asset_url_250": 35094
+    },
+    "pt-legal.html": {
+      "chars": 13261,
+      "asset_refs": 5,
+      "chars_if_every_asset_url_250": 13821
+    }
+  },
+  "assets": [
+    "channel_delivery.png",
+    "channel_grocery.png",
+    "channel_marketplaces.png",
+    "channel_offsite.png",
+    "channel_specialty.png",
+    "logo_toppie.svg",
+    "step_brand.png",
+    "step_explore.png",
+    "step_launch.png",
+    "toppie_hero_2k.mp4",
+    "toppie_hero_mobile.mp4",
+    "toppie_icon_head.mp4",
+    "toppie_magnifier.png",
+    "toppie_waving_headphones.png"
+  ]
+}

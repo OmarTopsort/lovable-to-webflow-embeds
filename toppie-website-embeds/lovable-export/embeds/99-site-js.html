@@ -1,0 +1,134 @@
+<script>/* Toppie Webflow runtime: vanilla port of the Lovable React behaviour. Content is fully visible if this never runs. */
+(function () {
+  "use strict";
+  function init() {
+    var root = document.querySelector(".toppie-site");
+    if (!root || root.getAttribute("data-toppie-init")) return;
+    root.setAttribute("data-toppie-init", "");
+    if (root.getAttribute("data-lang")) document.documentElement.lang = root.getAttribute("data-lang");
+    var reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    var hasIO = typeof window.IntersectionObserver === "function";
+    var each = function (sel, fn) { Array.prototype.forEach.call(root.querySelectorAll(sel), fn); };
+    var safe = function (fn) { try { fn(); } catch (e) { if (window.console) console.warn("[toppie]", e); } };
+    var onScroll = function (fn) { var f = 0; addEventListener("scroll", function () { if (!f) f = requestAnimationFrame(function () { f = 0; fn(); }); }, { passive: true }); };
+
+    // Videos: muted property is required for autoplay; reduced motion holds the first frame.
+    safe(function () {
+      each("video", function (v) { v.muted = true; v.setAttribute("muted", ""); v.playsInline = true; if (reduce) { v.removeAttribute("autoplay"); v.pause(); } });
+      if (reduce) return;
+      // LoopVideo: two stacked copies of one clip crossfade end -> start.
+      each("div.relative", function (box) {
+        var vids = Array.prototype.filter.call(box.children, function (n) { return n.tagName === "VIDEO"; });
+        if (vids.length !== 2 || vids[0].getAttribute("src") !== vids[1].getAttribute("src")) return;
+        var cur = 0, fade = 1.2;
+        vids.forEach(function (v, i) { v.style.transition = "opacity " + fade + "s ease-in-out"; v.style.opacity = i === 0 ? "1" : "0"; });
+        var p = vids[0].play(); if (p && p.catch) p.catch(function () {});
+        vids.forEach(function (v) {
+          v.addEventListener("timeupdate", function () {
+            var a = vids[cur];
+            if (v !== a || !a.duration || a.duration - a.currentTime > fade) return;
+            var n = 1 - cur; vids[n].currentTime = 0; var q = vids[n].play(); if (q && q.catch) q.catch(function () {});
+            vids[n].style.opacity = "1"; a.style.opacity = "0"; cur = n;
+          });
+        });
+      });
+      // Logo head icon: replays every 7s (AnimatedIcon).
+      each(".site-nav-bar a video", function (v) {
+        var play = function () { v.currentTime = 0; var p = v.play(); if (p && p.catch) p.catch(function () {}); };
+        play(); setInterval(play, 7000);
+      });
+    });
+
+    // Nav: floating bar once scrolled, tone from the background underneath, mobile menu.
+    safe(function () {
+      var nav = root.querySelector(".site-nav"); if (!nav) return;
+      var bar = nav.querySelector(".site-nav-bar");
+      var ctx = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+      var scrolled = false;
+      var tone = function () {
+        var r = bar.getBoundingClientRect(), y = r.top + r.height / 2, dark = null;
+        [r.left + 8, r.left + r.width / 2, r.right - 8].some(function (x) {
+          return (document.elementsFromPoint ? document.elementsFromPoint(x, y) : []).some(function (el) {
+            if (nav.contains(el)) return false;
+            for (; el; el = el.parentElement) {
+              var c = getComputedStyle(el).backgroundColor;
+              if (!c || c === "transparent" || c === "rgba(0, 0, 0, 0)") continue;
+              ctx.clearRect(0, 0, 1, 1); ctx.fillStyle = c; ctx.fillRect(0, 0, 1, 1);
+              var d = ctx.getImageData(0, 0, 1, 1).data;
+              if (d[3] < 128) continue;
+              dark = 0.2126 * d[0] + 0.7152 * d[1] + 0.0722 * d[2] < 140; return true;
+            }
+            return false;
+          });
+        });
+        nav.setAttribute("data-tone", dark ? "dark" : "light");
+        scrolled = scrolled ? scrollY > 4 : scrollY > 24;
+        nav.setAttribute("data-scrolled", String(scrolled));
+      };
+      tone(); setTimeout(tone, 400); onScroll(tone); addEventListener("resize", tone);
+
+      var btn = nav.querySelector("button[aria-controls='mobile-nav']"), panel = nav.querySelector("#mobile-nav");
+      if (!btn || !panel) return;
+      var labels = { open: btn.getAttribute("data-label-open"), close: btn.getAttribute("data-label-close") };
+      var icon = btn.innerHTML;
+      var x = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x h-5 w-5" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>';
+      var set = function (open) {
+        panel.setAttribute("data-open", String(open)); nav.setAttribute("data-menu-open", String(open));
+        btn.setAttribute("aria-expanded", String(open)); btn.setAttribute("aria-label", open ? labels.close : labels.open);
+        btn.innerHTML = open ? x : icon;
+        if (open) panel.removeAttribute("inert"); else panel.setAttribute("inert", "");
+      };
+      set(false);
+      btn.addEventListener("click", function () { set(panel.getAttribute("data-open") !== "true"); });
+      Array.prototype.forEach.call(panel.querySelectorAll("a"), function (a) { a.addEventListener("click", function () { set(false); }); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape" && panel.getAttribute("data-open") === "true") { set(false); btn.focus(); } });
+      addEventListener("resize", function () { if (innerWidth >= 1024 && panel.getAttribute("data-open") === "true") set(false); });
+    });
+
+    // Language switch keeps the current section (home and legal).
+    safe(function () {
+      var sync = function () { each(".lang-switch a", function (a) { a.setAttribute("href", a.getAttribute("href").split("#")[0] + location.hash); }); };
+      sync(); addEventListener("hashchange", sync);
+    });
+
+    // Scroll reveal: same selector, timing and data attributes as the React AutoReveal.
+    safe(function () {
+      if (!hasIO) return;
+      var SEL = "section h1, section h2, section h3, section p, section li, section img, section form, section a, section button, footer > div > *, [data-reveal]";
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.setAttribute("data-ar", e.isIntersecting ? "in" : "out"); }); }, { rootMargin: "-4% 0px -8% 0px", threshold: 0 });
+      Array.prototype.forEach.call(root.querySelectorAll(SEL), function (el, i) {
+        if (el.closest("header") || el.closest("[data-no-reveal]") || (el.parentElement && el.parentElement.closest("[data-ar]"))) return;
+        el.setAttribute("data-ar", "out"); el.setAttribute("data-ar-d", String(i % 3)); io.observe(el);
+      });
+    });
+
+    // Footer intro (hidden states apply only after data-intro is set).
+    safe(function () {
+      var foot = root.querySelector(".site-footer"); if (!foot || !hasIO) return;
+      foot.setAttribute("data-intro", "");
+      new IntersectionObserver(function (es) { foot.classList.toggle("footer-in", !!(es[0] && es[0].isIntersecting)); }, { threshold: 0.35 }).observe(foot);
+    });
+
+    // Scroll-written headline.
+    safe(function () {
+      each("h2", function (h) {
+        var words = h.querySelectorAll(".scroll-word"); if (!words.length) return;
+        var calc = function () {
+          var r = h.getBoundingClientRect(), vh = innerHeight;
+          var p = reduce ? 1 : Math.round(Math.min(1, Math.max(0, (vh * 0.9 - r.top) / (vh * 0.55))) * words.length) / words.length;
+          Array.prototype.forEach.call(words, function (w, i) { w.style.opacity = p * words.length > i ? "1" : "0.08"; });
+        };
+        calc(); if (!reduce) onScroll(calc);
+      });
+    });
+
+    // Hero zoom: desktop video grows 10% over the first 500px of scroll.
+    safe(function () {
+      var art = root.querySelector(".hero-zoom.will-change-transform"); if (!art || reduce) return;
+      var upd = function () { var p = Math.min(Math.max(scrollY / 500, 0), 1); art.style.transform = "scale(" + (1 + p * 0.1) + ")"; };
+      upd(); onScroll(upd);
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
+</script>

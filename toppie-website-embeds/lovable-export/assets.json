@@ -1,0 +1,142 @@
+{
+  "channel_delivery.png": {
+    "source_pointer": "src/assets/channel_delivery.png.asset.json",
+    "asset_id": "9a278a2f-3608-45ee-a672-835841e6ae49",
+    "lovable_path": "/__l5e/assets-v1/9a278a2f-3608-45ee-a672-835841e6ae49/channel_delivery.png",
+    "lovable_url": "https://id-preview--f8dd8aba-8e04-4884-9025-7fa16ea06148.lovable.app/__l5e/assets-v1/9a278a2f-3608-45ee-a672-835841e6ae49/channel_delivery.png",
+    "content_type": "image/png",
+    "bytes": 73749,
+    "sha256": "1d27efcecda0d51626283ee79f35531e9d3a133194d8874f00a55eaca932859b",
+    "local_file": "assets/channel_delivery.png"
+  },
+  "channel_grocery.png": {
+    "source_pointer": "src/assets/channel_grocery.png.asset.json",
+    "asset_id": "32c0bb2a-9515-47a8-a82b-95d9312c9d6d",
+    "lovable_path": "/__l5e/assets-v1/32c0bb2a-9515-47a8-a82b-95d9312c9d6d/channel_grocery.png",
+    "lovable_url": "https://id-preview--f8dd8aba-8e04-4884-9025-7fa16ea06148.lovable.app/__l5e/assets-v1/32c0bb2a-9515-47a8-a82b-95d9312c9d6d/channel_grocery.png",
+    "content_type": "image/png",
+    "bytes": 78512,
+    "sha256": "032624e3774aa1aae64fda6e219df1ac1ed36c489ea6dc911d74d4389e1ad214",
+    "local_file": "assets/channel_grocery.png"
+  },
+  "channel_marketplaces.png": {
+    "source_pointer": "src/assets/channel_marketplaces.png.asset.json",
+    "asset_id": "ec9b7205-b074-449b-b48e-a985fe926821",
+    "lovable_path": "/__l5e/assets-v1/ec9b7205-b074-449b-b48e-a985fe926821/channel_marketplaces.png",
+    "lovable_url": "https://id-preview--f8dd8aba-8e04-4884-9025-7fa16ea06148.lovable.app/__l5e/assets-v1/ec9b7205-b074-449b-b48e-a985fe926821/channel_marketplaces.png",
+    "content_type": "image/png",
+    "bytes": 71332,
+    "sha256": "85de7bddb806fbf57d2e265b9f78bc3a605b8775f7ae49cc380f43841cf6d79c",
+    "local_file": "assets/channel_marketplaces.png"
+  },
+  "channel_offsite.png": {
+    "source_pointer": "src/assets/channel_offsite.png.asset.json",
+    "asset_id": "9826e501-d81d-4326-b9a9-22f171e22c45",
+    "lovable_path": "/__l5e/assets-v1/9826e501-d81d-4326-b9a9-22f171e22c45/channel_offsite.png",
+    "lovable_url": "https://id-preview--f8dd8aba-8e04-4884-9025-7fa16ea06148.lovable.app/__l5e/assets-v1/9826e501-d81d-4326-b9a9-22f171e22c45/channel_offsite.png",
+    "content_type": "image/png",
+    "bytes": 71175,
+    "sha256": "198c648b1817ce6b027525be6307cc0a5fde0356b22ba51849b3e8bf76bfbce3",
+    "local_file": "assets/channel_offsite.png"
+  },
+  "channel_specialty.png": {
+    "source_pointer": "src/assets/channel_specialty.png.asset.json",
+    "asset_id": "16adb866-6ed1-40cc-a51b-7e2730b0d591",
+    "lovable_path": "/__l5e/assets-v1/16adb866-6ed1-40cc-a51b-7e2730b0d591/channel_specialty.png",
+    "lovable_url": "https://id-preview--f8dd8aba-8e04-4884-9025-7fa16ea06148.lovable.app/__l5e/assets-v1/16adb866-6ed1-40cc-a51b-7e2730b0d591/channel_specialty.png",
+    "content_type": "image/png",
+    "bytes": 78794,
+    "sha256": "378e32b1e0392b090a1b0f02650e939dd02acabcc4e9d2b6cf83524a5e4b95ab",
+    "local_file": "assets/channel_specialty.png"
+  },
+  "logo_toppie.svg": {
+    "source_pointer": "src/assets/logo_toppie.svg.asset.json",
+    "asset_id": "e1d9bcc6-cf25-4934-bb46-2cd38a20f955",
+    "lovable_path": "/__l5e/assets-v1/e1d9bcc6-cf25-4934-bb46-2cd38a20f955/logo_toppie.svg",
+    "lovable_url": "https://id-preview--f8dd8aba-8e04-4884-9025-7fa16ea06148.lovable.app/__l5e/assets-v1/e1d9bcc6-cf25-4934-bb46-2cd38a20f955/logo_toppie.svg",
+    "content_type": "image/svg+xml",
+    "bytes": 10847,
+    "sha256": "16ee765c71ee232f6da1d18b3b3f20d75b2d91fdda30fada3738fe8b074379e8",
+    "local_file": "assets/logo_toppie.svg"
+  },
+  "step_brand.png": {
+    "source_pointer": "src/assets/step_brand.png.asset.json",
+    "asset_id": "e08aa96c-99ab-4b4c-88ae-755448d919f9",
+    "lovable_path": "/__l5e/assets-v1/e08aa96c-99ab-4b4c-88ae-755448d919f9/step_brand.png",
+    "lovable_url": "https://id-preview--f8dd8aba-8e04-4884-9025-7fa16ea06148.lovable.app/__l5e/assets-v1/e08aa96c-99ab-4b4c-88ae-755448d919f9/step_brand.png",
+    "content_type": "image/png",
+    "bytes": 84494,
+    "sha256": "0729495406d7f6af5b9ef182e19e3a2e21d8b5e865f9842bcc737e9cbb11e7da",
+    "local_file": "assets/step_brand.png"
+  },
+  "step_explore.png": {
+    "source_pointer": "src/assets/step_explore.png.asset.json",
+    "asset_id": "d1b8e0cf-c25d-42ef-8778-63bf905f3913",
+    "lovable_path": "/__l5e/assets-v1/d1b8e0cf-c25d-42ef-8778-63bf905f3913/step_explore.png",
+    "lovable_url": "https://id-preview--f8dd8aba-8e04-4884-9025-7fa16ea06148.lovable.app/__l5e/assets-v1/d1b8e0cf-c25d-42ef-8778-63bf905f3913/step_explore.png",
+    "content_type": "image/png",
+    "bytes": 72149,
+    "sha256": "a4729ac364fcbcc6ea98a000510d7d1b9f8073d3ab3e60efa9d7f802f496749c",
+    "local_file": "assets/step_explore.png"
+  },
+  "step_launch.png": {
+    "source_pointer": "src/assets/step_launch.png.asset.json",
+    "asset_id": "1fcc02c0-65b1-4025-a654-ac2e1340fe78",
+    "lovable_path": "/__l5e/assets-v1/1fcc02c0-65b1-4025-a654-ac2e1340fe78/step_launch.png",
+    "lovable_url": "https://id-preview--f8dd8aba-8e04-4884-9025-7fa16ea06148.lovable.app/__l5e/assets-v1/1fcc02c0-65b1-4025-a654-ac2e1340fe78/step_launch.png",
+    "content_type": "image/png",
+    "bytes": 61104,
+    "sha256": "8239798caa0bff281fb5e9dcf72deff2e2c1c02a9e57a8d6e0255a10739e7681",
+    "local_file": "assets/step_launch.png"
+  },
+  "toppie_hero_2k.mp4": {
+    "source_pointer": "src/assets/toppie_hero_2k.mp4.asset.json",
+    "asset_id": "b3476db2-c7dd-4759-ae9b-2afee23fac16",
+    "lovable_path": "/__l5e/assets-v1/b3476db2-c7dd-4759-ae9b-2afee23fac16/toppie_hero_2k.mp4",
+    "lovable_url": "https://id-preview--f8dd8aba-8e04-4884-9025-7fa16ea06148.lovable.app/__l5e/assets-v1/b3476db2-c7dd-4759-ae9b-2afee23fac16/toppie_hero_2k.mp4",
+    "content_type": "video/mp4",
+    "bytes": 7058852,
+    "sha256": "abf9fd1de2af5c3d455664532ee51e378f51dad11c1cde8507b4436a19985117",
+    "local_file": "assets/toppie_hero_2k.mp4"
+  },
+  "toppie_hero_mobile.mp4": {
+    "source_pointer": "src/assets/toppie_hero_mobile.mp4.asset.json",
+    "asset_id": "10c9c84f-4dfe-4d01-a1a4-fe41df08351f",
+    "lovable_path": "/__l5e/assets-v1/10c9c84f-4dfe-4d01-a1a4-fe41df08351f/toppie_hero_mobile.mp4",
+    "lovable_url": "https://id-preview--f8dd8aba-8e04-4884-9025-7fa16ea06148.lovable.app/__l5e/assets-v1/10c9c84f-4dfe-4d01-a1a4-fe41df08351f/toppie_hero_mobile.mp4",
+    "content_type": "video/mp4",
+    "bytes": 5413452,
+    "sha256": "a9ec97a7cdbff6ae17ca69f7095c129d9d83dd09ad4b1d581d23fac0f965e2bc",
+    "local_file": "assets/toppie_hero_mobile.mp4"
+  },
+  "toppie_icon_head.mp4": {
+    "source_pointer": "src/assets/toppie_icon_head.mp4.asset.json",
+    "asset_id": "0eb8677a-22a1-4880-a06f-78a2a96553cb",
+    "lovable_path": "/__l5e/assets-v1/0eb8677a-22a1-4880-a06f-78a2a96553cb/toppie_icon_head.mp4",
+    "lovable_url": "https://id-preview--f8dd8aba-8e04-4884-9025-7fa16ea06148.lovable.app/__l5e/assets-v1/0eb8677a-22a1-4880-a06f-78a2a96553cb/toppie_icon_head.mp4",
+    "content_type": "video/mp4",
+    "bytes": 23555,
+    "sha256": "45a2f6d4af59cee39e2653984a1bb16efdd7b76b701d9e74b084b171857fdaae",
+    "local_file": "assets/toppie_icon_head.mp4"
+  },
+  "toppie_magnifier.png": {
+    "source_pointer": "src/assets/toppie_magnifier.png.asset.json",
+    "asset_id": "08241ee9-1c1a-4106-8c51-06c96bad6396",
+    "lovable_path": "/__l5e/assets-v1/08241ee9-1c1a-4106-8c51-06c96bad6396/toppie_magnifier.png",
+    "lovable_url": "https://id-preview--f8dd8aba-8e04-4884-9025-7fa16ea06148.lovable.app/__l5e/assets-v1/08241ee9-1c1a-4106-8c51-06c96bad6396/toppie_magnifier.png",
+    "content_type": "image/png",
+    "bytes": 1314921,
+    "sha256": "10058f5b943c3d540f53636b6df8fbf2f9a12c69d152ad9e347155a0b23a2c9b",
+    "local_file": "assets/toppie_magnifier.png"
+  },
+  "toppie_waving_headphones.png": {
+    "source_pointer": "src/assets/toppie_waving_headphones.png.asset.json",
+    "asset_id": "c2476a88-380e-4a8e-bfee-e23360162ae2",
+    "lovable_path": "/__l5e/assets-v1/c2476a88-380e-4a8e-bfee-e23360162ae2/toppie_waving_headphones.png",
+    "lovable_url": "https://id-preview--f8dd8aba-8e04-4884-9025-7fa16ea06148.lovable.app/__l5e/assets-v1/c2476a88-380e-4a8e-bfee-e23360162ae2/toppie_waving_headphones.png",
+    "content_type": "image/png",
+    "bytes": 1040551,
+    "sha256": "91d0ebc237addf27f7c244ad1f562e7ab4ec7a622fa68bc41a75c9da09fd9b27",
+    "local_file": "assets/toppie_waving_headphones.png"
+  }
+}
