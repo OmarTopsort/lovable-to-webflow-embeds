@@ -1,0 +1,212 @@
+<!-- Topsort first-party consent manager: optional tags are disabled until Accept. -->
+<script id="ts-consent-gate">
+(function () {
+  "use strict";
+  if (window.TopsortConsent) return;
+  var KEY = "topsort_cookie_consent_v1";
+  var value = null;
+  var activated = false;
+  var mounted = false;
+
+  // Google Consent Mode v2: defaults must precede every Google tag.
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+  function googleState(allowed) {
+    var v = allowed ? "granted" : "denied";
+    return {
+      ad_storage: v,
+      analytics_storage: v,
+      ad_user_data: v,
+      ad_personalization: v,
+      functionality_storage: v,
+      personalization_storage: v,
+      security_storage: "granted"
+    };
+  }
+  window.gtag("consent", "default", googleState(false));
+
+  // The original HubSpot tracking code is optional. Use this manager's
+  // banner instead and convey a granted decision to HubSpot on load.
+  window.disableHubSpotCookieBanner = true;
+  window._hsp = window._hsp || [];
+
+  function readCookie() {
+    var parts = document.cookie.split(";");
+    for (var i = 0; i < parts.length; i++) {
+      var p = parts[i].trim();
+      if (p.indexOf(KEY + "=") === 0) return decodeURIComponent(p.slice(KEY.length + 1));
+    }
+    return null;
+  }
+  function readChoice() {
+    var c = readCookie();
+    if (c === "accepted" || c === "declined") return c;
+    try { c = localStorage.getItem(KEY); } catch (e) { c = null; }
+    return c === "accepted" || c === "declined" ? c : null;
+  }
+  function sharedDomain() {
+    return /(^|\.)tomibytopsort\.com$/i.test(location.hostname) ? "; domain=.tomibytopsort.com" : "";
+  }
+  function remember(c) {
+    try { localStorage.setItem(KEY, c); } catch (e) {}
+    document.cookie = KEY + "=" + c + "; path=/; max-age=31536000; SameSite=Lax" +
+      (location.protocol === "https:" ? "; Secure" : "") + sharedDomain();
+  }
+  function removeOldTrackingCookies() {
+    var names = document.cookie.split(";").map(function (s) { return s.split("=")[0].trim(); });
+    var pattern = /^(_ga($|_)|_gid$|_gat($|_)|_gcl_|_clck$|_clsk$|_pk_|_fbp$|__hstc$|__hssc$|__hssrc$|hubspotutk$|fs_uid$|_fs_|ph_|stg_)/i;
+    names.forEach(function (name) {
+      if (!pattern.test(name)) return;
+      document.cookie = name + "=; path=/; max-age=0; SameSite=Lax";
+      if (sharedDomain()) document.cookie = name + "=; path=/; max-age=0; SameSite=Lax" + sharedDomain();
+    });
+  }
+  function startOptionalTags() {
+    if (activated) return;
+    activated = true;
+    // Templates retain the original tag bodies/URLs without executing or
+    // downloading them before explicit opt-in.
+    document.querySelectorAll('script[data-ts-consent="opt-in"]').forEach(function (node) {
+      var s = document.createElement("script");
+      Array.prototype.forEach.call(node.attributes, function (a) {
+        if (a.name !== "type" && a.name !== "data-ts-consent") s.setAttribute(a.name, a.value);
+      });
+      s.type = "text/javascript";
+      if (!node.hasAttribute("src")) s.textContent = node.textContent;
+      node.parentNode.insertBefore(s, node);
+      node.remove();
+    });
+  }
+  function hideBanner() {
+    var b = document.getElementById("ts-consent-banner");
+    var settings = document.getElementById("ts-consent-settings");
+    if (b) b.hidden = true;
+    if (settings) settings.hidden = false;
+  }
+  function openBanner() {
+    var b = document.getElementById("ts-consent-banner");
+    var settings = document.getElementById("ts-consent-settings");
+    if (b) b.hidden = false;
+    if (settings) settings.hidden = true;
+  }
+  function changeChoice(c) {
+    if (c !== "accepted" && c !== "declined") return;
+    var wasActive = activated;
+    value = c;
+    remember(c);
+    window.gtag("consent", "update", googleState(c === "accepted"));
+    window._hsp.push(["setHubSpotConsent", {
+      analytics: c === "accepted",
+      advertisement: c === "accepted",
+      functionality: c === "accepted"
+    }]);
+    if (c === "accepted") {
+      startOptionalTags();
+    } else {
+      if (wasActive) {
+        window._hsq = window._hsq || [];
+        window._hsq.push(["doNotTrack"]);
+        window._hsp.push(["revokeCookieConsent"]);
+      }
+      removeOldTrackingCookies();
+    }
+    hideBanner();
+    window.dataLayer.push({ event: "topsort_consent_changed", topsort_consent: c });
+    document.dispatchEvent(new CustomEvent("topsort:consent-changed", { detail: { choice: c } }));
+    // Executed trackers cannot be safely unloaded in-place. Reloading
+    // ensures a withdrawn consent stops further activity immediately.
+    if (c === "declined" && wasActive) location.reload();
+  }
+  function mount() {
+    if (mounted || !document.body) return;
+    mounted = true;
+    var banner = document.createElement("section");
+    banner.id = "ts-consent-banner";
+    banner.className = "ts-consent-banner";
+    banner.setAttribute("role", "dialog");
+    banner.setAttribute("aria-label", "Cookie preferences");
+    banner.innerHTML = '<div class="ts-consent-copy"><strong>Your privacy choices</strong><p>We use optional analytics and marketing cookies to understand visits and improve our services. You can accept or decline. Essential website features remain available. <a href="https://www.topsort.com/legals" target="_blank" rel="noopener noreferrer">Privacy information</a></p></div><div class="ts-consent-actions"><button type="button" data-ts-decline>Decline optional</button><button type="button" data-ts-accept>Accept all</button></div>';
+    var settings = document.createElement("button");
+    settings.id = "ts-consent-settings";
+    settings.className = "ts-consent-settings";
+    settings.type = "button";
+    settings.textContent = "Cookie settings";
+    document.body.appendChild(banner);
+    document.body.appendChild(settings);
+    banner.querySelector("[data-ts-accept]").addEventListener("click", function () { changeChoice("accepted"); });
+    banner.querySelector("[data-ts-decline]").addEventListener("click", function () { changeChoice("declined"); });
+    settings.addEventListener("click", openBanner);
+    if (value) hideBanner(); else openBanner();
+    if (value === "accepted") startOptionalTags();
+  }
+  value = readChoice();
+  if (value === "accepted") {
+    window.gtag("consent", "update", googleState(true));
+    window._hsp.push(["setHubSpotConsent", {
+      analytics: true, advertisement: true, functionality: true
+    }]);
+  }
+  window.TopsortConsent = {
+    getChoice: function () { return value; },
+    accept: function () { changeChoice("accepted"); },
+    decline: function () { changeChoice("declined"); },
+    openSettings: openBanner
+  };
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  } else {
+    mount();
+  }
+})();
+</script>
+<style id="ts-consent-css">
+.ts-consent-banner[hidden], .ts-consent-settings[hidden] { display: none!important; }
+.ts-consent-banner {
+  position: fixed; z-index: 2147483000; bottom: 20px; left: 20px;
+  box-sizing: border-box; width: min(760px, calc(100% - 40px));
+  display: flex; flex-wrap: wrap; align-items: center; gap: 20px;
+  padding: 20px; border: 1px solid #3c4150; border-radius: 16px;
+  background: #121626; color: #fff; font-family: inherit, sans-serif;
+  box-shadow: 0 12px 42px rgba(0,0,0,.28); font-size: 14px;
+  line-height: 1.5;
+}
+.ts-consent-copy { flex: 1 1 330px; min-width: 0; }
+.ts-consent-copy strong { display: block; font-size: 16px; color: #fff; }
+.ts-consent-copy p { margin: 6px 0 0; color: #e0e5ee; font-size: 13px; }
+.ts-consent-copy a { color: #91f7b6; text-decoration: underline; }
+.ts-consent-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.ts-consent-actions button {
+  box-sizing: border-box; border: 1px solid #9daabd; border-radius: 30px;
+  padding: 10px 16px; background: transparent; color: #fff;
+  font: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+}
+.ts-consent-actions [data-ts-accept] {
+  background: #73faa9; border-color: #73faa9; color: #111527;
+}
+.ts-consent-actions button:focus-visible, .ts-consent-settings:focus-visible {
+  outline: 3px solid #73faa9; outline-offset: 2px;
+}
+.ts-consent-settings {
+  position: fixed; z-index: 2147483000; bottom: 12px; left: 12px;
+  border: 1px solid #747d90; border-radius: 24px;
+  padding: 6px 10px; background: #151a28; color: #fff;
+  font: inherit; font-size: 12px; cursor: pointer;
+  box-shadow: 0 2px 12px rgba(0,0,0,.15);
+}
+@media (max-width: 600px) {
+  .ts-consent-banner { bottom: 10px; left: 10px; width: calc(100% - 20px); padding: 16px; gap: 12px; }
+  .ts-consent-copy { flex-basis: 100%; }
+  .ts-consent-actions { width: 100%; }
+  .ts-consent-actions button { flex: 1 1 125px; }
+}
+</style>
+
+<!-- Google Tag Manager: activate only after optional cookie consent. -->
+<script type="text/plain" data-ts-consent="opt-in">(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-583GSTT');</script>
+
+<!-- HubSpot tracking: activate only after optional cookie consent. -->
+<script type="text/plain" data-ts-consent="opt-in" id="hs-script-loader" async defer src="https://js.hs-scripts.com/20158963.js"></script>
