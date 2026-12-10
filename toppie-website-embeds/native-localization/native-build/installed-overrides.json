@@ -1,5 +1,5 @@
 {
-  "source": "ec686227f03203f35f9959ca0c2d9b3741b62c94",
+  "source": "393e2aa21b670552596006d57d8b6d8339b1e09c",
   "locales": {
     "es": "6b1b1c313cbcd9938d23026e",
     "pt": "6b1b1ba66d814e0d3431636c"
@@ -302,12 +302,12 @@
           "parentNodeId": "c95028b7-8f5f-8b09-2f53-a5ccaca46175"
         },
         "ht74": {
-          "nodeId": "ef7a0280-4d5c-9c5a-9565-27e756cc1cb9",
-          "parentNodeId": "ee76097b-b947-1014-3b6a-009a87fb525d"
+          "nodeId": "a98bd6c8-76ca-cf97-0677-b7f651ebb663",
+          "parentNodeId": "a98bd6c8-76ca-cf97-0677-b7f651ebb663"
         },
         "ht75": {
-          "nodeId": "419446ec-7734-e30e-8b08-ccf8c8580314",
-          "parentNodeId": "ee76097b-b947-1014-3b6a-009a87fb525d"
+          "nodeId": "ea519400-a9c3-98a7-1f56-ddfb37422d1c",
+          "parentNodeId": "ea519400-a9c3-98a7-1f56-ddfb37422d1c"
         },
         "ht76": {
           "nodeId": "67beff04-8671-78b1-f683-3a3e5caffeaf",
@@ -390,7 +390,7 @@
           },
           {
             "nodeId": "0babaf33-8a96-50c5-49e6-87b7cd5e632e",
-            "text": "<h1><div data-w-id=\"eb9dc659-6cbf-3ebb-a673-f7b39470a9d2\">Vende en más lugares</div><div data-w-id=\"c6c1c1a1-e058-bf52-7dec-02b9ada3f5d4\">Gana más clientes</div></h1>"
+            "text": "<h1><span class=\"text-balance text-balance\" data-w-id=\"eb9dc659-6cbf-3ebb-a673-f7b39470a9d2\">Vende en más lugares</span><span class=\"text-gradient-red text-balance text-gradient-red text-balance\" data-w-id=\"c6c1c1a1-e058-bf52-7dec-02b9ada3f5d4\">Gana más clientes</span></h1>"
           },
           {
             "nodeId": "7cae3c49-d06d-6dc2-f793-47b419d2f06e",
@@ -410,7 +410,7 @@
           },
           {
             "nodeId": "5a0202b1-20de-e210-1eca-14cc49911d97",
-            "text": "<h2><div data-w-id=\"33c6417c-6dce-1fbb-64e5-c4594f255004\">Internet está lleno de clientes. </div><div data-w-id=\"1ae96ee5-e8b7-3fa2-abe7-2d0ac16e6c67\">Encontrar a los indicados no debería ser complicado. </div></h2>"
+            "text": "<h2><span data-w-id=\"33c6417c-6dce-1fbb-64e5-c4594f255004\">Internet está lleno de clientes. </span><span data-w-id=\"1ae96ee5-e8b7-3fa2-abe7-2d0ac16e6c67\">Encontrar a los indicados no debería ser complicado. </span></h2>"
           },
           {
             "nodeId": "d24fe83d-e856-4e20-3d7d-55f4b0ec9526",
@@ -510,7 +510,7 @@
           },
           {
             "nodeId": "e924f7a7-5bfc-6bea-a268-de38ad41c6dd",
-            "text": "<h2 id=\"access-title\"><div data-w-id=\"4851ad09-f69e-aead-e2a2-aceccfe855bf\">Toppie es </div><div data-w-id=\"5831be70-6060-a454-ee02-a2e58c31d341\">solo por invitación.</div></h2>"
+            "text": "<h2 id=\"access-title\"><span data-w-id=\"4851ad09-f69e-aead-e2a2-aceccfe855bf\">Toppie es </span><span class=\"text-gradient-red\" data-w-id=\"5831be70-6060-a454-ee02-a2e58c31d341\">solo por invitación.</span></h2>"
           },
           {
             "nodeId": "dc66f91c-8100-a440-1881-978b42ffdfb1",
@@ -597,8 +597,12 @@
             "text": "<div>Acceso por invitación </div>"
           },
           {
-            "nodeId": "ee76097b-b947-1014-3b6a-009a87fb525d",
-            "text": "<p><div data-w-id=\"5ac107b9-196e-36c3-ac7d-e213cabccfc5\"><div data-w-id=\"ef7a0280-4d5c-9c5a-9565-27e756cc1cb9\">Publicidad para el comercio, creada por </div><div data-w-id=\"419446ec-7734-e30e-8b08-ccf8c8580314\">Topsort</div></div></p>"
+            "nodeId": "a98bd6c8-76ca-cf97-0677-b7f651ebb663",
+            "text": "<div>Publicidad para el comercio, creada por </div>"
+          },
+          {
+            "nodeId": "ea519400-a9c3-98a7-1f56-ddfb37422d1c",
+            "text": "<div>Topsort</div>"
           },
           {
             "nodeId": "67beff04-8671-78b1-f683-3a3e5caffeaf",
@@ -680,7 +684,7 @@
           },
           {
             "nodeId": "0babaf33-8a96-50c5-49e6-87b7cd5e632e",
-            "text": "<h1><div data-w-id=\"eb9dc659-6cbf-3ebb-a673-f7b39470a9d2\">Venda em mais lugares</div><div data-w-id=\"c6c1c1a1-e058-bf52-7dec-02b9ada3f5d4\">Conquiste mais clientes</div></h1>"
+            "text": "<h1><span class=\"text-balance\" data-w-id=\"eb9dc659-6cbf-3ebb-a673-f7b39470a9d2\">Venda em mais lugares</span><span class=\"text-gradient-red text-balance\" data-w-id=\"c6c1c1a1-e058-bf52-7dec-02b9ada3f5d4\">Conquiste mais clientes</span></h1>"
           },
           {
             "nodeId": "7cae3c49-d06d-6dc2-f793-47b419d2f06e",
@@ -700,7 +704,7 @@
           },
           {
             "nodeId": "5a0202b1-20de-e210-1eca-14cc49911d97",
-            "text": "<h2><div data-w-id=\"33c6417c-6dce-1fbb-64e5-c4594f255004\">A internet está cheia de clientes. </div><div data-w-id=\"1ae96ee5-e8b7-3fa2-abe7-2d0ac16e6c67\">Encontrar os certos não deveria ser complicado. </div></h2>"
+            "text": "<h2><span data-w-id=\"33c6417c-6dce-1fbb-64e5-c4594f255004\">A internet está cheia de clientes. </span><span data-w-id=\"1ae96ee5-e8b7-3fa2-abe7-2d0ac16e6c67\">Encontrar os certos não deveria ser complicado. </span></h2>"
           },
           {
             "nodeId": "d24fe83d-e856-4e20-3d7d-55f4b0ec9526",
@@ -800,7 +804,7 @@
           },
           {
             "nodeId": "e924f7a7-5bfc-6bea-a268-de38ad41c6dd",
-            "text": "<h2 id=\"access-title\"><div data-w-id=\"4851ad09-f69e-aead-e2a2-aceccfe855bf\">O Toppie é </div><div data-w-id=\"5831be70-6060-a454-ee02-a2e58c31d341\">somente por convite.</div></h2>"
+            "text": "<h2 id=\"access-title\"><span data-w-id=\"4851ad09-f69e-aead-e2a2-aceccfe855bf\">O Toppie é </span><span class=\"text-gradient-red\" data-w-id=\"5831be70-6060-a454-ee02-a2e58c31d341\">somente por convite.</span></h2>"
           },
           {
             "nodeId": "dc66f91c-8100-a440-1881-978b42ffdfb1",
@@ -887,8 +891,12 @@
             "text": "<div>Acesso por convite </div>"
           },
           {
-            "nodeId": "ee76097b-b947-1014-3b6a-009a87fb525d",
-            "text": "<p><div data-w-id=\"5ac107b9-196e-36c3-ac7d-e213cabccfc5\"><div data-w-id=\"ef7a0280-4d5c-9c5a-9565-27e756cc1cb9\">Publicidade para o varejo, criada pela </div><div data-w-id=\"419446ec-7734-e30e-8b08-ccf8c8580314\">Topsort</div></div></p>"
+            "nodeId": "a98bd6c8-76ca-cf97-0677-b7f651ebb663",
+            "text": "<div>Publicidade para o varejo, criada pela </div>"
+          },
+          {
+            "nodeId": "ea519400-a9c3-98a7-1f56-ddfb37422d1c",
+            "text": "<div>Topsort</div>"
           },
           {
             "nodeId": "67beff04-8671-78b1-f683-3a3e5caffeaf",
@@ -966,8 +974,8 @@
           "parentNodeId": "1ea72815-75e6-968b-6609-1fd005cdd64c"
         },
         "lt17": {
-          "nodeId": "ee09126c-8fa4-3c60-9d19-82a732f09bc8",
-          "parentNodeId": "ff7c770d-9931-394c-2ea6-a31c37d371e0"
+          "nodeId": "e462589c-43f9-da8c-a2df-045c7e039993",
+          "parentNodeId": "e462589c-43f9-da8c-a2df-045c7e039993"
         },
         "lt18": {
           "nodeId": "0c54720e-c1fa-42b1-a1f3-3c3e0f566fce",
@@ -994,12 +1002,12 @@
           "parentNodeId": "647f4b4c-618c-18aa-f952-e47d1bf95098"
         },
         "lt24": {
-          "nodeId": "b6181683-f653-cb58-8454-8d8c72242088",
-          "parentNodeId": "9f0dbfca-1586-b4e5-ceca-c3495da3163b"
+          "nodeId": "63c1797e-bd92-b6c1-ad3a-4fe50e291c27",
+          "parentNodeId": "63c1797e-bd92-b6c1-ad3a-4fe50e291c27"
         },
         "lt25": {
-          "nodeId": "110bbf93-9fed-f0a8-a873-ef0e8e9b8de7",
-          "parentNodeId": "9f0dbfca-1586-b4e5-ceca-c3495da3163b"
+          "nodeId": "4d01886b-7f68-4896-3742-1d9dda8e0138",
+          "parentNodeId": "4d01886b-7f68-4896-3742-1d9dda8e0138"
         },
         "lt26": {
           "nodeId": "b31bda49-fbba-f4d7-67d6-c825f04d8dd1",
@@ -1073,8 +1081,8 @@
             "text": "<div>Contacto</div>"
           },
           {
-            "nodeId": "ff7c770d-9931-394c-2ea6-a31c37d371e0",
-            "text": "<p><div data-w-id=\"d8e52f1b-c5ed-067a-e670-58f012e0b2a8\"><div data-w-id=\"635800ef-98b1-9053-1866-fbc95196c4a6\"></div><div data-w-id=\"65681106-0b2c-9676-be1f-ef6b782fef37\"></div><div data-w-id=\"76d35e6e-3e8c-1844-c99a-e5a74d39c2c3\"></div></div><div data-w-id=\"ee09126c-8fa4-3c60-9d19-82a732f09bc8\"> Solo para staging — no publicar en producción</div></p>"
+            "nodeId": "e462589c-43f9-da8c-a2df-045c7e039993",
+            "text": "<div> Solo para staging — no publicar en producción</div>"
           },
           {
             "nodeId": "0c54720e-c1fa-42b1-a1f3-3c3e0f566fce",
@@ -1101,8 +1109,12 @@
             "text": "<p>Aún no hemos recibido el documento legal aprobado. No se muestran términos aquí hasta que se entregue y apruebe.</p>"
           },
           {
-            "nodeId": "9f0dbfca-1586-b4e5-ceca-c3495da3163b",
-            "text": "<p><div data-w-id=\"dc11ad5f-bed9-98b4-eaf1-2a3e256c9524\"><div data-w-id=\"b6181683-f653-cb58-8454-8d8c72242088\">Publicidad para el comercio, creada por </div><div data-w-id=\"110bbf93-9fed-f0a8-a873-ef0e8e9b8de7\">Topsort</div></div></p>"
+            "nodeId": "63c1797e-bd92-b6c1-ad3a-4fe50e291c27",
+            "text": "<div>Publicidad para el comercio, creada por </div>"
+          },
+          {
+            "nodeId": "4d01886b-7f68-4896-3742-1d9dda8e0138",
+            "text": "<div>Topsort</div>"
           },
           {
             "nodeId": "b31bda49-fbba-f4d7-67d6-c825f04d8dd1",
@@ -1175,8 +1187,8 @@
             "text": "<div>Contato</div>"
           },
           {
-            "nodeId": "ff7c770d-9931-394c-2ea6-a31c37d371e0",
-            "text": "<p><div data-w-id=\"d8e52f1b-c5ed-067a-e670-58f012e0b2a8\"><div data-w-id=\"635800ef-98b1-9053-1866-fbc95196c4a6\"></div><div data-w-id=\"65681106-0b2c-9676-be1f-ef6b782fef37\"></div><div data-w-id=\"76d35e6e-3e8c-1844-c99a-e5a74d39c2c3\"></div></div><div data-w-id=\"ee09126c-8fa4-3c60-9d19-82a732f09bc8\"> Apenas para staging — não publicar em produção</div></p>"
+            "nodeId": "e462589c-43f9-da8c-a2df-045c7e039993",
+            "text": "<div> Apenas para staging — não publicar em produção</div>"
           },
           {
             "nodeId": "0c54720e-c1fa-42b1-a1f3-3c3e0f566fce",
@@ -1203,8 +1215,12 @@
             "text": "<p>Ainda não recebemos o documento legal aprovado. Nenhum termo é exibido aqui até que ele seja enviado e aprovado.</p>"
           },
           {
-            "nodeId": "9f0dbfca-1586-b4e5-ceca-c3495da3163b",
-            "text": "<p><div data-w-id=\"dc11ad5f-bed9-98b4-eaf1-2a3e256c9524\"><div data-w-id=\"b6181683-f653-cb58-8454-8d8c72242088\">Publicidade para o varejo, criada pela </div><div data-w-id=\"110bbf93-9fed-f0a8-a873-ef0e8e9b8de7\">Topsort</div></div></p>"
+            "nodeId": "63c1797e-bd92-b6c1-ad3a-4fe50e291c27",
+            "text": "<div>Publicidade para o varejo, criada pela </div>"
+          },
+          {
+            "nodeId": "4d01886b-7f68-4896-3742-1d9dda8e0138",
+            "text": "<div>Topsort</div>"
           },
           {
             "nodeId": "b31bda49-fbba-f4d7-67d6-c825f04d8dd1",
@@ -1219,5 +1235,7 @@
     "6b1b1a06cb5927b8ab97d4c8",
     "6b1b1a08009165a017cdb70e",
     "6b1b1a08a681e7b221f808ce"
-  ]
+  ],
+  "oldContentEmbedVisibility": false,
+  "stagingOnly": true
 }
