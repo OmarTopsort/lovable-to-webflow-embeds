@@ -1,0 +1,1223 @@
+{
+  "source": "ec686227f03203f35f9959ca0c2d9b3741b62c94",
+  "locales": {
+    "es": "6b1b1c313cbcd9938d23026e",
+    "pt": "6b1b1ba66d814e0d3431636c"
+  },
+  "pages": {
+    "home": {
+      "id": "6b06bff8aa9c32fdc1cfb1f5",
+      "root": "00d1ab8f-748a-7c82-1ef8-5fe1eee807fa",
+      "mappings": {
+        "ht1": {
+          "nodeId": "20694d71-0386-03b3-8520-1f07222d1f1b",
+          "parentNodeId": "20694d71-0386-03b3-8520-1f07222d1f1b"
+        },
+        "ht2": {
+          "nodeId": "9e3b052f-8fcf-89cb-0523-11d1a397a983",
+          "parentNodeId": "9e3b052f-8fcf-89cb-0523-11d1a397a983"
+        },
+        "ht3": {
+          "nodeId": "117199c1-bece-394b-d8d9-822570c0e2b6",
+          "parentNodeId": "117199c1-bece-394b-d8d9-822570c0e2b6"
+        },
+        "ht4": {
+          "nodeId": "a5132607-9f66-80c8-78ed-1b6777b65698",
+          "parentNodeId": "a5132607-9f66-80c8-78ed-1b6777b65698"
+        },
+        "ht5": {
+          "nodeId": "4b3fb7a6-59c9-92fc-3004-f73199894cfd",
+          "parentNodeId": "4b3fb7a6-59c9-92fc-3004-f73199894cfd"
+        },
+        "ht6": {
+          "nodeId": "c309b694-2476-be50-080e-fe93dd4b9431",
+          "parentNodeId": "c309b694-2476-be50-080e-fe93dd4b9431"
+        },
+        "ht7": {
+          "nodeId": "27d4c4f5-833e-0903-6cbc-31458abf34e6",
+          "parentNodeId": "27d4c4f5-833e-0903-6cbc-31458abf34e6"
+        },
+        "ht8": {
+          "nodeId": "9d0b9dc2-ad67-689e-fef8-cc2fea9ab0fd",
+          "parentNodeId": "9d0b9dc2-ad67-689e-fef8-cc2fea9ab0fd"
+        },
+        "ht9": {
+          "nodeId": "9dc0cce1-9636-3f9e-0e9f-0959066cf4b1",
+          "parentNodeId": "9dc0cce1-9636-3f9e-0e9f-0959066cf4b1"
+        },
+        "ht10": {
+          "nodeId": "179ee530-1c8b-1c7b-2374-07d046cfea72",
+          "parentNodeId": "179ee530-1c8b-1c7b-2374-07d046cfea72"
+        },
+        "ht11": {
+          "nodeId": "9e5fd484-6637-4078-b3e1-01f1ff61072b",
+          "parentNodeId": "9e5fd484-6637-4078-b3e1-01f1ff61072b"
+        },
+        "ht12": {
+          "nodeId": "3e4133ff-6576-1509-89ae-745509c6ab62",
+          "parentNodeId": "3e4133ff-6576-1509-89ae-745509c6ab62"
+        },
+        "ht13": {
+          "nodeId": "53a52572-b7a4-71a5-8a3f-ea2df2d3028f",
+          "parentNodeId": "53a52572-b7a4-71a5-8a3f-ea2df2d3028f"
+        },
+        "ht14": {
+          "nodeId": "f4306b79-f092-3850-1b89-00c46627636d",
+          "parentNodeId": "f4306b79-f092-3850-1b89-00c46627636d"
+        },
+        "ht15": {
+          "nodeId": "64eb210a-7c2d-ad27-90d6-e30b0755a091",
+          "parentNodeId": "64eb210a-7c2d-ad27-90d6-e30b0755a091"
+        },
+        "ht16": {
+          "nodeId": "163b8363-c18c-5e54-05d3-32945bfea097",
+          "parentNodeId": "163b8363-c18c-5e54-05d3-32945bfea097"
+        },
+        "ht17": {
+          "nodeId": "ea9d3692-3bc3-1674-cc50-1c182ee30106",
+          "parentNodeId": "ea9d3692-3bc3-1674-cc50-1c182ee30106"
+        },
+        "ht18": {
+          "nodeId": "20453294-9899-ae53-d11b-2318addcf0a2",
+          "parentNodeId": "20453294-9899-ae53-d11b-2318addcf0a2"
+        },
+        "ht19": {
+          "nodeId": "eb9dc659-6cbf-3ebb-a673-f7b39470a9d2",
+          "parentNodeId": "0babaf33-8a96-50c5-49e6-87b7cd5e632e"
+        },
+        "ht20": {
+          "nodeId": "c6c1c1a1-e058-bf52-7dec-02b9ada3f5d4",
+          "parentNodeId": "0babaf33-8a96-50c5-49e6-87b7cd5e632e"
+        },
+        "ht21": {
+          "nodeId": "7cae3c49-d06d-6dc2-f793-47b419d2f06e",
+          "parentNodeId": "7cae3c49-d06d-6dc2-f793-47b419d2f06e"
+        },
+        "ht22": {
+          "nodeId": "8028705c-47e6-baca-a1ed-1e55e6bbc67a",
+          "parentNodeId": "8028705c-47e6-baca-a1ed-1e55e6bbc67a"
+        },
+        "ht23": {
+          "nodeId": "ba66efde-8d25-ce63-dd1a-288355cacd71",
+          "parentNodeId": "ba66efde-8d25-ce63-dd1a-288355cacd71"
+        },
+        "ht24": {
+          "nodeId": "ff870a58-9991-2858-ea07-a9925158696f",
+          "parentNodeId": "ff870a58-9991-2858-ea07-a9925158696f"
+        },
+        "ht25": {
+          "nodeId": "33c6417c-6dce-1fbb-64e5-c4594f255004",
+          "parentNodeId": "5a0202b1-20de-e210-1eca-14cc49911d97"
+        },
+        "ht26": {
+          "nodeId": "1ae96ee5-e8b7-3fa2-abe7-2d0ac16e6c67",
+          "parentNodeId": "5a0202b1-20de-e210-1eca-14cc49911d97"
+        },
+        "ht27": {
+          "nodeId": "d24fe83d-e856-4e20-3d7d-55f4b0ec9526",
+          "parentNodeId": "d24fe83d-e856-4e20-3d7d-55f4b0ec9526"
+        },
+        "ht28": {
+          "nodeId": "9f2b02f1-5d3a-2b50-9197-d39c798ce029",
+          "parentNodeId": "9f2b02f1-5d3a-2b50-9197-d39c798ce029"
+        },
+        "ht29": {
+          "nodeId": "99441b3b-41f0-c5de-f06b-653c15a399c9",
+          "parentNodeId": "99441b3b-41f0-c5de-f06b-653c15a399c9"
+        },
+        "ht30": {
+          "nodeId": "97174c19-8e83-9ee8-2e03-ab33e2160748",
+          "parentNodeId": "97174c19-8e83-9ee8-2e03-ab33e2160748"
+        },
+        "ht31": {
+          "nodeId": "3dd71391-300e-2130-9108-17550ab3c145",
+          "parentNodeId": "3dd71391-300e-2130-9108-17550ab3c145"
+        },
+        "ht32": {
+          "nodeId": "7a0712a3-8df8-b59b-34e2-00ca1cab68ea",
+          "parentNodeId": "7a0712a3-8df8-b59b-34e2-00ca1cab68ea"
+        },
+        "ht33": {
+          "nodeId": "9690a40d-f3fd-862a-c928-5db10f070de5",
+          "parentNodeId": "9690a40d-f3fd-862a-c928-5db10f070de5"
+        },
+        "ht34": {
+          "nodeId": "ea59eb98-8564-9655-b55a-ec82366620a7",
+          "parentNodeId": "ea59eb98-8564-9655-b55a-ec82366620a7"
+        },
+        "ht35": {
+          "nodeId": "7197dbcd-aff0-ff67-f0da-cdc392613250",
+          "parentNodeId": "7197dbcd-aff0-ff67-f0da-cdc392613250"
+        },
+        "ht36": {
+          "nodeId": "68def357-4d17-f55a-f908-f117c1329141",
+          "parentNodeId": "68def357-4d17-f55a-f908-f117c1329141"
+        },
+        "ht37": {
+          "nodeId": "2f61b204-1aa7-a18b-9522-8b4c9c774f69",
+          "parentNodeId": "2f61b204-1aa7-a18b-9522-8b4c9c774f69"
+        },
+        "ht38": {
+          "nodeId": "969ebc74-476c-d2af-be4c-42d29e64ed5b",
+          "parentNodeId": "969ebc74-476c-d2af-be4c-42d29e64ed5b"
+        },
+        "ht39": {
+          "nodeId": "46528031-0cca-62d6-05e3-0dc2e80a7771",
+          "parentNodeId": "46528031-0cca-62d6-05e3-0dc2e80a7771"
+        },
+        "ht40": {
+          "nodeId": "272363f3-5e0f-b311-eed9-dfa3b98ad493",
+          "parentNodeId": "272363f3-5e0f-b311-eed9-dfa3b98ad493"
+        },
+        "ht41": {
+          "nodeId": "25b19d01-9689-0d08-a31d-a1dc149286f5",
+          "parentNodeId": "25b19d01-9689-0d08-a31d-a1dc149286f5"
+        },
+        "ht42": {
+          "nodeId": "721a05f7-a1d5-2909-5ab6-eb7598cbefe3",
+          "parentNodeId": "721a05f7-a1d5-2909-5ab6-eb7598cbefe3"
+        },
+        "ht43": {
+          "nodeId": "47971873-3190-f2f5-9821-448206ed1e23",
+          "parentNodeId": "47971873-3190-f2f5-9821-448206ed1e23"
+        },
+        "ht44": {
+          "nodeId": "64a4209d-59b5-72b1-fc10-0d63f8b03f06",
+          "parentNodeId": "64a4209d-59b5-72b1-fc10-0d63f8b03f06"
+        },
+        "ht45": {
+          "nodeId": "d2ba5cd3-6343-d5b6-f78b-8928f6e699d0",
+          "parentNodeId": "d2ba5cd3-6343-d5b6-f78b-8928f6e699d0"
+        },
+        "ht46": {
+          "nodeId": "25c3136e-0b50-3e4e-68b6-7201b19986c6",
+          "parentNodeId": "25c3136e-0b50-3e4e-68b6-7201b19986c6"
+        },
+        "ht47": {
+          "nodeId": "633f64e4-adcf-89a9-308e-5dc4e2ab3453",
+          "parentNodeId": "633f64e4-adcf-89a9-308e-5dc4e2ab3453"
+        },
+        "ht48": {
+          "nodeId": "2be6d56c-c89f-928d-1b33-f6ae20613fbe",
+          "parentNodeId": "2be6d56c-c89f-928d-1b33-f6ae20613fbe"
+        },
+        "ht49": {
+          "nodeId": "73aebeaf-47bb-8b03-46d7-589ad74d50ec",
+          "parentNodeId": "73aebeaf-47bb-8b03-46d7-589ad74d50ec"
+        },
+        "ht50": {
+          "nodeId": "162edede-7370-8a3d-63bb-bdf0541061d4",
+          "parentNodeId": "162edede-7370-8a3d-63bb-bdf0541061d4"
+        },
+        "ht51": {
+          "nodeId": "4851ad09-f69e-aead-e2a2-aceccfe855bf",
+          "parentNodeId": "e924f7a7-5bfc-6bea-a268-de38ad41c6dd"
+        },
+        "ht52": {
+          "nodeId": "5831be70-6060-a454-ee02-a2e58c31d341",
+          "parentNodeId": "e924f7a7-5bfc-6bea-a268-de38ad41c6dd"
+        },
+        "ht53": {
+          "nodeId": "dc66f91c-8100-a440-1881-978b42ffdfb1",
+          "parentNodeId": "dc66f91c-8100-a440-1881-978b42ffdfb1"
+        },
+        "ht54": {
+          "nodeId": "806dad3b-f669-af30-35c0-7728d1e4a9ca",
+          "parentNodeId": "806dad3b-f669-af30-35c0-7728d1e4a9ca"
+        },
+        "ht55": {
+          "nodeId": "6326143b-de43-dc46-59e4-fa36bd6fc0e6",
+          "parentNodeId": "6326143b-de43-dc46-59e4-fa36bd6fc0e6"
+        },
+        "ht56": {
+          "nodeId": "5d44cd2f-c4a5-7614-d4e6-53954fe396e1",
+          "parentNodeId": "5d44cd2f-c4a5-7614-d4e6-53954fe396e1"
+        },
+        "ht57": {
+          "nodeId": "99cac3b1-9cb9-23a1-a339-8298667c8270",
+          "parentNodeId": "99cac3b1-9cb9-23a1-a339-8298667c8270"
+        },
+        "ht58": {
+          "nodeId": "d28d972b-b447-163e-dd2a-37634028b8eb",
+          "parentNodeId": "d28d972b-b447-163e-dd2a-37634028b8eb"
+        },
+        "ht59": {
+          "nodeId": "2e29ffa3-ff69-991c-2a79-7f46b3803dac",
+          "parentNodeId": "2e29ffa3-ff69-991c-2a79-7f46b3803dac"
+        },
+        "ht60": {
+          "nodeId": "7c8a6161-6c39-d023-3a4b-5ae154db0cf4",
+          "parentNodeId": "7c8a6161-6c39-d023-3a4b-5ae154db0cf4"
+        },
+        "ht61": {
+          "nodeId": "43168f22-c68b-ddd1-28e5-f44e4b172e92",
+          "parentNodeId": "43168f22-c68b-ddd1-28e5-f44e4b172e92"
+        },
+        "ht62": {
+          "nodeId": "ffc5efa1-23bc-3760-5dc9-7bd5469d8720",
+          "parentNodeId": "ffc5efa1-23bc-3760-5dc9-7bd5469d8720"
+        },
+        "ht63": {
+          "nodeId": "1ca7c622-96b9-e8fe-82bc-fd799d048502",
+          "parentNodeId": "1ca7c622-96b9-e8fe-82bc-fd799d048502"
+        },
+        "ht64": {
+          "nodeId": "a685b412-bae7-68fd-e17f-8e57ad8cc237",
+          "parentNodeId": "a685b412-bae7-68fd-e17f-8e57ad8cc237"
+        },
+        "ht65": {
+          "nodeId": "0e5d691d-a8be-0431-24df-3ea8f872fcbb",
+          "parentNodeId": "0e5d691d-a8be-0431-24df-3ea8f872fcbb"
+        },
+        "ht66": {
+          "nodeId": "7e496ec3-0b2d-b8b2-a017-17c50a6f01a2",
+          "parentNodeId": "7e496ec3-0b2d-b8b2-a017-17c50a6f01a2"
+        },
+        "ht67": {
+          "nodeId": "fa6d3b5d-5ed7-657d-6038-bf2d0abe88f2",
+          "parentNodeId": "fa6d3b5d-5ed7-657d-6038-bf2d0abe88f2"
+        },
+        "ht68": {
+          "nodeId": "83b7def4-6c9e-ad53-f9b5-ce9656a304d3",
+          "parentNodeId": "83b7def4-6c9e-ad53-f9b5-ce9656a304d3"
+        },
+        "ht69": {
+          "nodeId": "f746ae6f-892d-06e3-636f-8fb4eb5fc6a5",
+          "parentNodeId": "f746ae6f-892d-06e3-636f-8fb4eb5fc6a5"
+        },
+        "ht70": {
+          "nodeId": "30953006-bc84-b80c-b10f-96f3f3071ee4",
+          "parentNodeId": "30953006-bc84-b80c-b10f-96f3f3071ee4"
+        },
+        "ht71": {
+          "nodeId": "4d686a3b-2b3e-e37f-6fb2-86c446260675",
+          "parentNodeId": "4d686a3b-2b3e-e37f-6fb2-86c446260675"
+        },
+        "ht72": {
+          "nodeId": "cca42224-5dec-1804-f786-cfa189061cae",
+          "parentNodeId": "cca42224-5dec-1804-f786-cfa189061cae"
+        },
+        "ht73": {
+          "nodeId": "c95028b7-8f5f-8b09-2f53-a5ccaca46175",
+          "parentNodeId": "c95028b7-8f5f-8b09-2f53-a5ccaca46175"
+        },
+        "ht74": {
+          "nodeId": "ef7a0280-4d5c-9c5a-9565-27e756cc1cb9",
+          "parentNodeId": "ee76097b-b947-1014-3b6a-009a87fb525d"
+        },
+        "ht75": {
+          "nodeId": "419446ec-7734-e30e-8b08-ccf8c8580314",
+          "parentNodeId": "ee76097b-b947-1014-3b6a-009a87fb525d"
+        },
+        "ht76": {
+          "nodeId": "67beff04-8671-78b1-f683-3a3e5caffeaf",
+          "parentNodeId": "67beff04-8671-78b1-f683-3a3e5caffeaf"
+        }
+      },
+      "overrides": {
+        "es": [
+          {
+            "nodeId": "20694d71-0386-03b3-8520-1f07222d1f1b",
+            "text": "<div>Por qué Toppie</div>"
+          },
+          {
+            "nodeId": "9e3b052f-8fcf-89cb-0523-11d1a397a983",
+            "text": "<div>Cómo funciona</div>"
+          },
+          {
+            "nodeId": "117199c1-bece-394b-d8d9-822570c0e2b6",
+            "text": "<div>Acceso</div>"
+          },
+          {
+            "nodeId": "a5132607-9f66-80c8-78ed-1b6777b65698",
+            "text": "<div>EN</div>"
+          },
+          {
+            "nodeId": "4b3fb7a6-59c9-92fc-3004-f73199894cfd",
+            "text": "<div>ES</div>"
+          },
+          {
+            "nodeId": "c309b694-2476-be50-080e-fe93dd4b9431",
+            "text": "<div>PT</div>"
+          },
+          {
+            "nodeId": "27d4c4f5-833e-0903-6cbc-31458abf34e6",
+            "text": "<div>Iniciar sesión</div>"
+          },
+          {
+            "nodeId": "9d0b9dc2-ad67-689e-fef8-cc2fea9ab0fd",
+            "text": "<div>Contacto</div>"
+          },
+          {
+            "nodeId": "9dc0cce1-9636-3f9e-0e9f-0959066cf4b1",
+            "text": "<div>Por qué Toppie</div>"
+          },
+          {
+            "nodeId": "179ee530-1c8b-1c7b-2374-07d046cfea72",
+            "text": "<div>Cómo funciona</div>"
+          },
+          {
+            "nodeId": "9e5fd484-6637-4078-b3e1-01f1ff61072b",
+            "text": "<div>Acceso</div>"
+          },
+          {
+            "nodeId": "3e4133ff-6576-1509-89ae-745509c6ab62",
+            "text": "<div>EN</div>"
+          },
+          {
+            "nodeId": "53a52572-b7a4-71a5-8a3f-ea2df2d3028f",
+            "text": "<div>ES</div>"
+          },
+          {
+            "nodeId": "f4306b79-f092-3850-1b89-00c46627636d",
+            "text": "<div>PT</div>"
+          },
+          {
+            "nodeId": "64eb210a-7c2d-ad27-90d6-e30b0755a091",
+            "text": "<div>Iniciar sesión</div>"
+          },
+          {
+            "nodeId": "163b8363-c18c-5e54-05d3-32945bfea097",
+            "text": "<div>Contacto</div>"
+          },
+          {
+            "nodeId": "ea9d3692-3bc3-1674-cc50-1c182ee30106",
+            "text": "<div> Solo por invitación</div>"
+          },
+          {
+            "nodeId": "20453294-9899-ae53-d11b-2318addcf0a2",
+            "text": "<div> La red de publicidad para el comercio</div>"
+          },
+          {
+            "nodeId": "0babaf33-8a96-50c5-49e6-87b7cd5e632e",
+            "text": "<h1><div data-w-id=\"eb9dc659-6cbf-3ebb-a673-f7b39470a9d2\">Vende en más lugares</div><div data-w-id=\"c6c1c1a1-e058-bf52-7dec-02b9ada3f5d4\">Gana más clientes</div></h1>"
+          },
+          {
+            "nodeId": "7cae3c49-d06d-6dc2-f793-47b419d2f06e",
+            "text": "<p>Descubre oportunidades de publicidad en todo el comercio. Llega a los compradores donde se toman las decisiones de compra, lanza campañas y haz crecer tu marca, todo desde un solo lugar.</p>"
+          },
+          {
+            "nodeId": "8028705c-47e6-baca-a1ed-1e55e6bbc67a",
+            "text": "<div>Acceso por invitación </div>"
+          },
+          {
+            "nodeId": "ba66efde-8d25-ce63-dd1a-288355cacd71",
+            "text": "<div>Cómo funciona </div>"
+          },
+          {
+            "nodeId": "ff870a58-9991-2858-ea07-a9925158696f",
+            "text": "<p>(02) Por qué existe Toppie</p>"
+          },
+          {
+            "nodeId": "5a0202b1-20de-e210-1eca-14cc49911d97",
+            "text": "<h2><div data-w-id=\"33c6417c-6dce-1fbb-64e5-c4594f255004\">Internet está lleno de clientes. </div><div data-w-id=\"1ae96ee5-e8b7-3fa2-abe7-2d0ac16e6c67\">Encontrar a los indicados no debería ser complicado. </div></h2>"
+          },
+          {
+            "nodeId": "d24fe83d-e856-4e20-3d7d-55f4b0ec9526",
+            "text": "<p>Las oportunidades de publicidad están repartidas entre retailers, marketplaces y plataformas digitales. Para las marcas, descubrirlas y gestionarlas puede ser innecesariamente complejo.</p>"
+          },
+          {
+            "nodeId": "9f2b02f1-5d3a-2b50-9197-d39c798ce029",
+            "text": "<p>Toppie reúne en un solo lugar las oportunidades de publicidad disponibles en el comercio, para que las marcas encuentren nuevas formas de llegar a los compradores y crecer.</p>"
+          },
+          {
+            "nodeId": "99441b3b-41f0-c5de-f06b-653c15a399c9",
+            "text": "<div>01</div>"
+          },
+          {
+            "nodeId": "97174c19-8e83-9ee8-2e03-ab33e2160748",
+            "text": "<div>Descubre</div>"
+          },
+          {
+            "nodeId": "3dd71391-300e-2130-9108-17550ab3c145",
+            "text": "<div>Encuentra oportunidades de publicidad relevantes en los comercios participantes.</div>"
+          },
+          {
+            "nodeId": "7a0712a3-8df8-b59b-34e2-00ca1cab68ea",
+            "text": "<div>02</div>"
+          },
+          {
+            "nodeId": "9690a40d-f3fd-862a-c928-5db10f070de5",
+            "text": "<div>Lanza</div>"
+          },
+          {
+            "nodeId": "ea59eb98-8564-9655-b55a-ec82366620a7",
+            "text": "<div>Crea campañas con un flujo simple y guiado.</div>"
+          },
+          {
+            "nodeId": "7197dbcd-aff0-ff67-f0da-cdc392613250",
+            "text": "<div>03</div>"
+          },
+          {
+            "nodeId": "68def357-4d17-f55a-f908-f117c1329141",
+            "text": "<div>Crece</div>"
+          },
+          {
+            "nodeId": "2f61b204-1aa7-a18b-9522-8b4c9c774f69",
+            "text": "<div>Mide el rendimiento y amplía tu presencia a nuevas oportunidades.</div>"
+          },
+          {
+            "nodeId": "969ebc74-476c-d2af-be4c-42d29e64ed5b",
+            "text": "<p>Dónde puedes aparecer</p>"
+          },
+          {
+            "nodeId": "46528031-0cca-62d6-05e3-0dc2e80a7771",
+            "text": "<h2>Encuentra dónde anunciarte.</h2>"
+          },
+          {
+            "nodeId": "272363f3-5e0f-b311-eed9-dfa3b98ad493",
+            "text": "<div>Marketplaces</div>"
+          },
+          {
+            "nodeId": "25b19d01-9689-0d08-a31d-a1dc149286f5",
+            "text": "<div>Anuncios patrocinados donde los compradores comparan y eligen.</div>"
+          },
+          {
+            "nodeId": "721a05f7-a1d5-2909-5ab6-eb7598cbefe3",
+            "text": "<div>Supermercados y farmacias</div>"
+          },
+          {
+            "nodeId": "47971873-3190-f2f5-9821-448206ed1e23",
+            "text": "<div>Llega a la compra semanal en la góndola digital.</div>"
+          },
+          {
+            "nodeId": "64a4209d-59b5-72b1-fc10-0d63f8b03f06",
+            "text": "<div>Apps de delivery</div>"
+          },
+          {
+            "nodeId": "d2ba5cd3-6343-d5b6-f78b-8928f6e699d0",
+            "text": "<div>Aparece justo cuando alguien está listo para pedir.</div>"
+          },
+          {
+            "nodeId": "25c3136e-0b50-3e4e-68b6-7201b19986c6",
+            "text": "<div>Retail especializado</div>"
+          },
+          {
+            "nodeId": "633f64e4-adcf-89a9-308e-5dc4e2ab3453",
+            "text": "<div>Tiendas por categoría con tráfico enfocado y de alta intención.</div>"
+          },
+          {
+            "nodeId": "2be6d56c-c89f-928d-1b33-f6ae20613fbe",
+            "text": "<div>Medios externos</div>"
+          },
+          {
+            "nodeId": "73aebeaf-47bb-8b03-46d7-589ad74d50ec",
+            "text": "<div>Extiende las audiencias del retailer más allá de la tienda.</div>"
+          },
+          {
+            "nodeId": "162edede-7370-8a3d-63bb-bdf0541061d4",
+            "text": "<p>(03) Acceso</p>"
+          },
+          {
+            "nodeId": "e924f7a7-5bfc-6bea-a268-de38ad41c6dd",
+            "text": "<h2 id=\"access-title\"><div data-w-id=\"4851ad09-f69e-aead-e2a2-aceccfe855bf\">Toppie es </div><div data-w-id=\"5831be70-6060-a454-ee02-a2e58c31d341\">solo por invitación.</div></h2>"
+          },
+          {
+            "nodeId": "dc66f91c-8100-a440-1881-978b42ffdfb1",
+            "text": "<p>Estamos abriendo Toppie de forma gradual a marcas invitadas. No hay registro público, y este sitio no crea cuentas ni envía invitaciones.</p>"
+          },
+          {
+            "nodeId": "806dad3b-f669-af30-35c0-7728d1e4a9ca",
+            "text": "<h3>¿Ya recibiste una invitación?</h3>"
+          },
+          {
+            "nodeId": "6326143b-de43-dc46-59e4-fa36bd6fc0e6",
+            "text": "<p>Sigue el enlace de tu correo de invitación para configurar tu acceso.</p>"
+          },
+          {
+            "nodeId": "5d44cd2f-c4a5-7614-d4e6-53954fe396e1",
+            "text": "<h3>¿Ya tienes una cuenta?</h3>"
+          },
+          {
+            "nodeId": "99cac3b1-9cb9-23a1-a339-8298667c8270",
+            "text": "<p>Inicia sesión con tu cuenta actual de Topsort.</p>"
+          },
+          {
+            "nodeId": "d28d972b-b447-163e-dd2a-37634028b8eb",
+            "text": "<div>Iniciar sesión en Topsort </div>"
+          },
+          {
+            "nodeId": "2e29ffa3-ff69-991c-2a79-7f46b3803dac",
+            "text": "<div>Contactar a Topsort </div>"
+          },
+          {
+            "nodeId": "7c8a6161-6c39-d023-3a4b-5ae154db0cf4",
+            "text": "<p>Las invitaciones las envía directamente el equipo de Topsort.</p>"
+          },
+          {
+            "nodeId": "43168f22-c68b-ddd1-28e5-f44e4b172e92",
+            "text": "<p>(04) Cómo funciona</p>"
+          },
+          {
+            "nodeId": "ffc5efa1-23bc-3760-5dc9-7bd5469d8720",
+            "text": "<h2>De tu marca a tu próximo cliente.</h2>"
+          },
+          {
+            "nodeId": "1ca7c622-96b9-e8fe-82bc-fd799d048502",
+            "text": "<div>1</div>"
+          },
+          {
+            "nodeId": "a685b412-bae7-68fd-e17f-8e57ad8cc237",
+            "text": "<h3>Recibe tu invitación.</h3>"
+          },
+          {
+            "nodeId": "0e5d691d-a8be-0431-24df-3ea8f872fcbb",
+            "text": "<p>El equipo de Topsort otorga el acceso, una marca a la vez.</p>"
+          },
+          {
+            "nodeId": "7e496ec3-0b2d-b8b2-a017-17c50a6f01a2",
+            "text": "<div>2</div>"
+          },
+          {
+            "nodeId": "fa6d3b5d-5ed7-657d-6038-bf2d0abe88f2",
+            "text": "<h3>Encuentra los canales adecuados para tu marca.</h3>"
+          },
+          {
+            "nodeId": "83b7def4-6c9e-ad53-f9b5-ce9656a304d3",
+            "text": "<p>Descubre qué destinos están disponibles para tu marca.</p>"
+          },
+          {
+            "nodeId": "f746ae6f-892d-06e3-636f-8fb4eb5fc6a5",
+            "text": "<div>3</div>"
+          },
+          {
+            "nodeId": "30953006-bc84-b80c-b10f-96f3f3071ee4",
+            "text": "<h3>Lanza y aprende.</h3>"
+          },
+          {
+            "nodeId": "4d686a3b-2b3e-e37f-6fb2-86c446260675",
+            "text": "<p>Crea una campaña, completa las aprobaciones necesarias y sigue su rendimiento.</p>"
+          },
+          {
+            "nodeId": "cca42224-5dec-1804-f786-cfa189061cae",
+            "text": "<h2>Tu próxima etapa de crecimiento empieza aquí.</h2>"
+          },
+          {
+            "nodeId": "c95028b7-8f5f-8b09-2f53-a5ccaca46175",
+            "text": "<div>Acceso por invitación </div>"
+          },
+          {
+            "nodeId": "ee76097b-b947-1014-3b6a-009a87fb525d",
+            "text": "<p><div data-w-id=\"5ac107b9-196e-36c3-ac7d-e213cabccfc5\"><div data-w-id=\"ef7a0280-4d5c-9c5a-9565-27e756cc1cb9\">Publicidad para el comercio, creada por </div><div data-w-id=\"419446ec-7734-e30e-8b08-ccf8c8580314\">Topsort</div></div></p>"
+          },
+          {
+            "nodeId": "67beff04-8671-78b1-f683-3a3e5caffeaf",
+            "text": "<div>Legal</div>"
+          }
+        ],
+        "pt": [
+          {
+            "nodeId": "20694d71-0386-03b3-8520-1f07222d1f1b",
+            "text": "<div>Por que o Toppie</div>"
+          },
+          {
+            "nodeId": "9e3b052f-8fcf-89cb-0523-11d1a397a983",
+            "text": "<div>Como funciona</div>"
+          },
+          {
+            "nodeId": "117199c1-bece-394b-d8d9-822570c0e2b6",
+            "text": "<div>Acesso</div>"
+          },
+          {
+            "nodeId": "a5132607-9f66-80c8-78ed-1b6777b65698",
+            "text": "<div>EN</div>"
+          },
+          {
+            "nodeId": "4b3fb7a6-59c9-92fc-3004-f73199894cfd",
+            "text": "<div>ES</div>"
+          },
+          {
+            "nodeId": "c309b694-2476-be50-080e-fe93dd4b9431",
+            "text": "<div>PT</div>"
+          },
+          {
+            "nodeId": "27d4c4f5-833e-0903-6cbc-31458abf34e6",
+            "text": "<div>Entrar</div>"
+          },
+          {
+            "nodeId": "9d0b9dc2-ad67-689e-fef8-cc2fea9ab0fd",
+            "text": "<div>Contato</div>"
+          },
+          {
+            "nodeId": "9dc0cce1-9636-3f9e-0e9f-0959066cf4b1",
+            "text": "<div>Por que o Toppie</div>"
+          },
+          {
+            "nodeId": "179ee530-1c8b-1c7b-2374-07d046cfea72",
+            "text": "<div>Como funciona</div>"
+          },
+          {
+            "nodeId": "9e5fd484-6637-4078-b3e1-01f1ff61072b",
+            "text": "<div>Acesso</div>"
+          },
+          {
+            "nodeId": "3e4133ff-6576-1509-89ae-745509c6ab62",
+            "text": "<div>EN</div>"
+          },
+          {
+            "nodeId": "53a52572-b7a4-71a5-8a3f-ea2df2d3028f",
+            "text": "<div>ES</div>"
+          },
+          {
+            "nodeId": "f4306b79-f092-3850-1b89-00c46627636d",
+            "text": "<div>PT</div>"
+          },
+          {
+            "nodeId": "64eb210a-7c2d-ad27-90d6-e30b0755a091",
+            "text": "<div>Entrar</div>"
+          },
+          {
+            "nodeId": "163b8363-c18c-5e54-05d3-32945bfea097",
+            "text": "<div>Contato</div>"
+          },
+          {
+            "nodeId": "ea9d3692-3bc3-1674-cc50-1c182ee30106",
+            "text": "<div> Somente por convite</div>"
+          },
+          {
+            "nodeId": "20453294-9899-ae53-d11b-2318addcf0a2",
+            "text": "<div> A rede de publicidade para o varejo</div>"
+          },
+          {
+            "nodeId": "0babaf33-8a96-50c5-49e6-87b7cd5e632e",
+            "text": "<h1><div data-w-id=\"eb9dc659-6cbf-3ebb-a673-f7b39470a9d2\">Venda em mais lugares</div><div data-w-id=\"c6c1c1a1-e058-bf52-7dec-02b9ada3f5d4\">Conquiste mais clientes</div></h1>"
+          },
+          {
+            "nodeId": "7cae3c49-d06d-6dc2-f793-47b419d2f06e",
+            "text": "<p>Descubra oportunidades de publicidade em todo o varejo. Alcance consumidores onde as decisões de compra acontecem, lance campanhas e faça sua marca crescer, tudo em um só lugar.</p>"
+          },
+          {
+            "nodeId": "8028705c-47e6-baca-a1ed-1e55e6bbc67a",
+            "text": "<div>Acesso por convite </div>"
+          },
+          {
+            "nodeId": "ba66efde-8d25-ce63-dd1a-288355cacd71",
+            "text": "<div>Como funciona </div>"
+          },
+          {
+            "nodeId": "ff870a58-9991-2858-ea07-a9925158696f",
+            "text": "<p>(02) Por que o Toppie existe</p>"
+          },
+          {
+            "nodeId": "5a0202b1-20de-e210-1eca-14cc49911d97",
+            "text": "<h2><div data-w-id=\"33c6417c-6dce-1fbb-64e5-c4594f255004\">A internet está cheia de clientes. </div><div data-w-id=\"1ae96ee5-e8b7-3fa2-abe7-2d0ac16e6c67\">Encontrar os certos não deveria ser complicado. </div></h2>"
+          },
+          {
+            "nodeId": "d24fe83d-e856-4e20-3d7d-55f4b0ec9526",
+            "text": "<p>As oportunidades de publicidade estão espalhadas entre varejistas, marketplaces e plataformas digitais. Para as marcas, descobrir e gerenciar essas oportunidades pode ser desnecessariamente complexo.</p>"
+          },
+          {
+            "nodeId": "9f2b02f1-5d3a-2b50-9197-d39c798ce029",
+            "text": "<p>O Toppie reúne em um só lugar as oportunidades de publicidade disponíveis no varejo, ajudando marcas a encontrar novas formas de alcançar consumidores e crescer.</p>"
+          },
+          {
+            "nodeId": "99441b3b-41f0-c5de-f06b-653c15a399c9",
+            "text": "<div>01</div>"
+          },
+          {
+            "nodeId": "97174c19-8e83-9ee8-2e03-ab33e2160748",
+            "text": "<div>Descubra</div>"
+          },
+          {
+            "nodeId": "3dd71391-300e-2130-9108-17550ab3c145",
+            "text": "<div>Encontre oportunidades de publicidade relevantes nos varejistas participantes.</div>"
+          },
+          {
+            "nodeId": "7a0712a3-8df8-b59b-34e2-00ca1cab68ea",
+            "text": "<div>02</div>"
+          },
+          {
+            "nodeId": "9690a40d-f3fd-862a-c928-5db10f070de5",
+            "text": "<div>Lance</div>"
+          },
+          {
+            "nodeId": "ea59eb98-8564-9655-b55a-ec82366620a7",
+            "text": "<div>Crie campanhas com um fluxo simples e guiado.</div>"
+          },
+          {
+            "nodeId": "7197dbcd-aff0-ff67-f0da-cdc392613250",
+            "text": "<div>03</div>"
+          },
+          {
+            "nodeId": "68def357-4d17-f55a-f908-f117c1329141",
+            "text": "<div>Cresça</div>"
+          },
+          {
+            "nodeId": "2f61b204-1aa7-a18b-9522-8b4c9c774f69",
+            "text": "<div>Meça o desempenho e expanda para novas oportunidades.</div>"
+          },
+          {
+            "nodeId": "969ebc74-476c-d2af-be4c-42d29e64ed5b",
+            "text": "<p>Onde você pode aparecer</p>"
+          },
+          {
+            "nodeId": "46528031-0cca-62d6-05e3-0dc2e80a7771",
+            "text": "<h2>Encontre onde anunciar.</h2>"
+          },
+          {
+            "nodeId": "272363f3-5e0f-b311-eed9-dfa3b98ad493",
+            "text": "<div>Marketplaces</div>"
+          },
+          {
+            "nodeId": "25b19d01-9689-0d08-a31d-a1dc149286f5",
+            "text": "<div>Anúncios patrocinados onde os consumidores comparam e escolhem.</div>"
+          },
+          {
+            "nodeId": "721a05f7-a1d5-2909-5ab6-eb7598cbefe3",
+            "text": "<div>Supermercados e farmácias</div>"
+          },
+          {
+            "nodeId": "47971873-3190-f2f5-9821-448206ed1e23",
+            "text": "<div>Alcance a compra da semana na prateleira digital.</div>"
+          },
+          {
+            "nodeId": "64a4209d-59b5-72b1-fc10-0d63f8b03f06",
+            "text": "<div>Apps de delivery</div>"
+          },
+          {
+            "nodeId": "d2ba5cd3-6343-d5b6-f78b-8928f6e699d0",
+            "text": "<div>Apareça no momento em que alguém está pronto para pedir.</div>"
+          },
+          {
+            "nodeId": "25c3136e-0b50-3e4e-68b6-7201b19986c6",
+            "text": "<div>Varejo especializado</div>"
+          },
+          {
+            "nodeId": "633f64e4-adcf-89a9-308e-5dc4e2ab3453",
+            "text": "<div>Lojas de categoria com tráfego focado e de alta intenção.</div>"
+          },
+          {
+            "nodeId": "2be6d56c-c89f-928d-1b33-f6ae20613fbe",
+            "text": "<div>Mídia externa</div>"
+          },
+          {
+            "nodeId": "73aebeaf-47bb-8b03-46d7-589ad74d50ec",
+            "text": "<div>Leve as audiências do varejista para além da loja.</div>"
+          },
+          {
+            "nodeId": "162edede-7370-8a3d-63bb-bdf0541061d4",
+            "text": "<p>(03) Acesso</p>"
+          },
+          {
+            "nodeId": "e924f7a7-5bfc-6bea-a268-de38ad41c6dd",
+            "text": "<h2 id=\"access-title\"><div data-w-id=\"4851ad09-f69e-aead-e2a2-aceccfe855bf\">O Toppie é </div><div data-w-id=\"5831be70-6060-a454-ee02-a2e58c31d341\">somente por convite.</div></h2>"
+          },
+          {
+            "nodeId": "dc66f91c-8100-a440-1881-978b42ffdfb1",
+            "text": "<p>Estamos abrindo o Toppie aos poucos para marcas convidadas. Não há cadastro público, e este site não cria contas nem envia convites.</p>"
+          },
+          {
+            "nodeId": "806dad3b-f669-af30-35c0-7728d1e4a9ca",
+            "text": "<h3>Já recebeu um convite?</h3>"
+          },
+          {
+            "nodeId": "6326143b-de43-dc46-59e4-fa36bd6fc0e6",
+            "text": "<p>Siga o link do seu e-mail de convite para configurar seu acesso.</p>"
+          },
+          {
+            "nodeId": "5d44cd2f-c4a5-7614-d4e6-53954fe396e1",
+            "text": "<h3>Já tem uma conta?</h3>"
+          },
+          {
+            "nodeId": "99cac3b1-9cb9-23a1-a339-8298667c8270",
+            "text": "<p>Entre com a sua conta atual da Topsort.</p>"
+          },
+          {
+            "nodeId": "d28d972b-b447-163e-dd2a-37634028b8eb",
+            "text": "<div>Entrar na Topsort </div>"
+          },
+          {
+            "nodeId": "2e29ffa3-ff69-991c-2a79-7f46b3803dac",
+            "text": "<div>Fale com a Topsort </div>"
+          },
+          {
+            "nodeId": "7c8a6161-6c39-d023-3a4b-5ae154db0cf4",
+            "text": "<p>Os convites são enviados diretamente pela equipe da Topsort.</p>"
+          },
+          {
+            "nodeId": "43168f22-c68b-ddd1-28e5-f44e4b172e92",
+            "text": "<p>(04) Como funciona</p>"
+          },
+          {
+            "nodeId": "ffc5efa1-23bc-3760-5dc9-7bd5469d8720",
+            "text": "<h2>Da sua marca ao seu próximo cliente.</h2>"
+          },
+          {
+            "nodeId": "1ca7c622-96b9-e8fe-82bc-fd799d048502",
+            "text": "<div>1</div>"
+          },
+          {
+            "nodeId": "a685b412-bae7-68fd-e17f-8e57ad8cc237",
+            "text": "<h3>Receba seu convite.</h3>"
+          },
+          {
+            "nodeId": "0e5d691d-a8be-0431-24df-3ea8f872fcbb",
+            "text": "<p>O acesso é liberado pela equipe da Topsort, uma marca por vez.</p>"
+          },
+          {
+            "nodeId": "7e496ec3-0b2d-b8b2-a017-17c50a6f01a2",
+            "text": "<div>2</div>"
+          },
+          {
+            "nodeId": "fa6d3b5d-5ed7-657d-6038-bf2d0abe88f2",
+            "text": "<h3>Explore os canais certos para sua marca.</h3>"
+          },
+          {
+            "nodeId": "83b7def4-6c9e-ad53-f9b5-ce9656a304d3",
+            "text": "<p>Descubra quais destinos estão disponíveis para sua marca.</p>"
+          },
+          {
+            "nodeId": "f746ae6f-892d-06e3-636f-8fb4eb5fc6a5",
+            "text": "<div>3</div>"
+          },
+          {
+            "nodeId": "30953006-bc84-b80c-b10f-96f3f3071ee4",
+            "text": "<h3>Lance e aprenda.</h3>"
+          },
+          {
+            "nodeId": "4d686a3b-2b3e-e37f-6fb2-86c446260675",
+            "text": "<p>Crie uma campanha, conclua as aprovações necessárias e acompanhe o desempenho.</p>"
+          },
+          {
+            "nodeId": "cca42224-5dec-1804-f786-cfa189061cae",
+            "text": "<h2>Sua próxima fase de crescimento começa aqui.</h2>"
+          },
+          {
+            "nodeId": "c95028b7-8f5f-8b09-2f53-a5ccaca46175",
+            "text": "<div>Acesso por convite </div>"
+          },
+          {
+            "nodeId": "ee76097b-b947-1014-3b6a-009a87fb525d",
+            "text": "<p><div data-w-id=\"5ac107b9-196e-36c3-ac7d-e213cabccfc5\"><div data-w-id=\"ef7a0280-4d5c-9c5a-9565-27e756cc1cb9\">Publicidade para o varejo, criada pela </div><div data-w-id=\"419446ec-7734-e30e-8b08-ccf8c8580314\">Topsort</div></div></p>"
+          },
+          {
+            "nodeId": "67beff04-8671-78b1-f683-3a3e5caffeaf",
+            "text": "<div>Legal</div>"
+          }
+        ]
+      }
+    },
+    "legal": {
+      "id": "6b1b1a0699713dc251c11736",
+      "root": "5d237748-5361-9790-2216-4a9c1b2dc691",
+      "mappings": {
+        "lt1": {
+          "nodeId": "3f77acf4-6e46-f9b8-929b-7345d05579ea",
+          "parentNodeId": "3f77acf4-6e46-f9b8-929b-7345d05579ea"
+        },
+        "lt2": {
+          "nodeId": "e0af80fe-dd03-c27b-aed8-8f5b7fa14ad3",
+          "parentNodeId": "e0af80fe-dd03-c27b-aed8-8f5b7fa14ad3"
+        },
+        "lt3": {
+          "nodeId": "a482a72d-94f1-4add-8a2a-fcff9afd0f19",
+          "parentNodeId": "a482a72d-94f1-4add-8a2a-fcff9afd0f19"
+        },
+        "lt4": {
+          "nodeId": "8e9502db-e705-0fa2-a636-4c528c3214d4",
+          "parentNodeId": "8e9502db-e705-0fa2-a636-4c528c3214d4"
+        },
+        "lt5": {
+          "nodeId": "886a8a3a-4970-b365-4a59-3a212eea719a",
+          "parentNodeId": "886a8a3a-4970-b365-4a59-3a212eea719a"
+        },
+        "lt6": {
+          "nodeId": "9847b6fc-5395-b0e4-3544-9d14af7af700",
+          "parentNodeId": "9847b6fc-5395-b0e4-3544-9d14af7af700"
+        },
+        "lt7": {
+          "nodeId": "9125c563-791b-3f34-8968-46009cb83ca6",
+          "parentNodeId": "9125c563-791b-3f34-8968-46009cb83ca6"
+        },
+        "lt8": {
+          "nodeId": "8a3ada2e-7a5f-c394-8459-1fb6acfd22c7",
+          "parentNodeId": "8a3ada2e-7a5f-c394-8459-1fb6acfd22c7"
+        },
+        "lt9": {
+          "nodeId": "7c4484d9-a6b7-ef74-f3c3-83281966aeb8",
+          "parentNodeId": "7c4484d9-a6b7-ef74-f3c3-83281966aeb8"
+        },
+        "lt10": {
+          "nodeId": "1153eef0-61d1-cb79-5339-349cd3a89d6d",
+          "parentNodeId": "1153eef0-61d1-cb79-5339-349cd3a89d6d"
+        },
+        "lt11": {
+          "nodeId": "442cc55e-3473-ec11-3d5c-18ed3e9a732a",
+          "parentNodeId": "442cc55e-3473-ec11-3d5c-18ed3e9a732a"
+        },
+        "lt12": {
+          "nodeId": "ccf5deee-af3b-dff9-eb0a-9b631663ae21",
+          "parentNodeId": "ccf5deee-af3b-dff9-eb0a-9b631663ae21"
+        },
+        "lt13": {
+          "nodeId": "1ba58846-137c-665e-3f6d-79438aca0ce5",
+          "parentNodeId": "1ba58846-137c-665e-3f6d-79438aca0ce5"
+        },
+        "lt14": {
+          "nodeId": "7c9f6d8e-8f0e-3b36-80bc-7ce1585778bb",
+          "parentNodeId": "7c9f6d8e-8f0e-3b36-80bc-7ce1585778bb"
+        },
+        "lt15": {
+          "nodeId": "9d4c3e42-644e-e2f3-36a3-968f94bcc31c",
+          "parentNodeId": "9d4c3e42-644e-e2f3-36a3-968f94bcc31c"
+        },
+        "lt16": {
+          "nodeId": "1ea72815-75e6-968b-6609-1fd005cdd64c",
+          "parentNodeId": "1ea72815-75e6-968b-6609-1fd005cdd64c"
+        },
+        "lt17": {
+          "nodeId": "ee09126c-8fa4-3c60-9d19-82a732f09bc8",
+          "parentNodeId": "ff7c770d-9931-394c-2ea6-a31c37d371e0"
+        },
+        "lt18": {
+          "nodeId": "0c54720e-c1fa-42b1-a1f3-3c3e0f566fce",
+          "parentNodeId": "0c54720e-c1fa-42b1-a1f3-3c3e0f566fce"
+        },
+        "lt19": {
+          "nodeId": "7f05013b-fb30-0c70-5ef5-a055b9cd4159",
+          "parentNodeId": "7f05013b-fb30-0c70-5ef5-a055b9cd4159"
+        },
+        "lt20": {
+          "nodeId": "6d9369ab-87e0-92db-d36c-71c704c59d80",
+          "parentNodeId": "6d9369ab-87e0-92db-d36c-71c704c59d80"
+        },
+        "lt21": {
+          "nodeId": "7c2c872f-fe79-d1e0-9645-0e37a3d3c3fd",
+          "parentNodeId": "7c2c872f-fe79-d1e0-9645-0e37a3d3c3fd"
+        },
+        "lt22": {
+          "nodeId": "e3b0d820-f7e4-bf03-f415-c64574df9b40",
+          "parentNodeId": "e3b0d820-f7e4-bf03-f415-c64574df9b40"
+        },
+        "lt23": {
+          "nodeId": "647f4b4c-618c-18aa-f952-e47d1bf95098",
+          "parentNodeId": "647f4b4c-618c-18aa-f952-e47d1bf95098"
+        },
+        "lt24": {
+          "nodeId": "b6181683-f653-cb58-8454-8d8c72242088",
+          "parentNodeId": "9f0dbfca-1586-b4e5-ceca-c3495da3163b"
+        },
+        "lt25": {
+          "nodeId": "110bbf93-9fed-f0a8-a873-ef0e8e9b8de7",
+          "parentNodeId": "9f0dbfca-1586-b4e5-ceca-c3495da3163b"
+        },
+        "lt26": {
+          "nodeId": "b31bda49-fbba-f4d7-67d6-c825f04d8dd1",
+          "parentNodeId": "b31bda49-fbba-f4d7-67d6-c825f04d8dd1"
+        }
+      },
+      "overrides": {
+        "es": [
+          {
+            "nodeId": "3f77acf4-6e46-f9b8-929b-7345d05579ea",
+            "text": "<div>Por qué Toppie</div>"
+          },
+          {
+            "nodeId": "e0af80fe-dd03-c27b-aed8-8f5b7fa14ad3",
+            "text": "<div>Cómo funciona</div>"
+          },
+          {
+            "nodeId": "a482a72d-94f1-4add-8a2a-fcff9afd0f19",
+            "text": "<div>Acceso</div>"
+          },
+          {
+            "nodeId": "8e9502db-e705-0fa2-a636-4c528c3214d4",
+            "text": "<div>EN</div>"
+          },
+          {
+            "nodeId": "886a8a3a-4970-b365-4a59-3a212eea719a",
+            "text": "<div>ES</div>"
+          },
+          {
+            "nodeId": "9847b6fc-5395-b0e4-3544-9d14af7af700",
+            "text": "<div>PT</div>"
+          },
+          {
+            "nodeId": "9125c563-791b-3f34-8968-46009cb83ca6",
+            "text": "<div>Iniciar sesión</div>"
+          },
+          {
+            "nodeId": "8a3ada2e-7a5f-c394-8459-1fb6acfd22c7",
+            "text": "<div>Contacto</div>"
+          },
+          {
+            "nodeId": "7c4484d9-a6b7-ef74-f3c3-83281966aeb8",
+            "text": "<div>Por qué Toppie</div>"
+          },
+          {
+            "nodeId": "1153eef0-61d1-cb79-5339-349cd3a89d6d",
+            "text": "<div>Cómo funciona</div>"
+          },
+          {
+            "nodeId": "442cc55e-3473-ec11-3d5c-18ed3e9a732a",
+            "text": "<div>Acceso</div>"
+          },
+          {
+            "nodeId": "ccf5deee-af3b-dff9-eb0a-9b631663ae21",
+            "text": "<div>EN</div>"
+          },
+          {
+            "nodeId": "1ba58846-137c-665e-3f6d-79438aca0ce5",
+            "text": "<div>ES</div>"
+          },
+          {
+            "nodeId": "7c9f6d8e-8f0e-3b36-80bc-7ce1585778bb",
+            "text": "<div>PT</div>"
+          },
+          {
+            "nodeId": "9d4c3e42-644e-e2f3-36a3-968f94bcc31c",
+            "text": "<div>Iniciar sesión</div>"
+          },
+          {
+            "nodeId": "1ea72815-75e6-968b-6609-1fd005cdd64c",
+            "text": "<div>Contacto</div>"
+          },
+          {
+            "nodeId": "ff7c770d-9931-394c-2ea6-a31c37d371e0",
+            "text": "<p><div data-w-id=\"d8e52f1b-c5ed-067a-e670-58f012e0b2a8\"><div data-w-id=\"635800ef-98b1-9053-1866-fbc95196c4a6\"></div><div data-w-id=\"65681106-0b2c-9676-be1f-ef6b782fef37\"></div><div data-w-id=\"76d35e6e-3e8c-1844-c99a-e5a74d39c2c3\"></div></div><div data-w-id=\"ee09126c-8fa4-3c60-9d19-82a732f09bc8\"> Solo para staging — no publicar en producción</div></p>"
+          },
+          {
+            "nodeId": "0c54720e-c1fa-42b1-a1f3-3c3e0f566fce",
+            "text": "<p>Legal</p>"
+          },
+          {
+            "nodeId": "7f05013b-fb30-0c70-5ef5-a055b9cd4159",
+            "text": "<h1>Términos y documentación legal</h1>"
+          },
+          {
+            "nodeId": "6d9369ab-87e0-92db-d36c-71c704c59d80",
+            "text": "<p>El equipo legal de Topsort está preparando los términos y condiciones iniciales de Toppie. El documento aprobado se publicará en esta página.</p>"
+          },
+          {
+            "nodeId": "7c2c872f-fe79-d1e0-9645-0e37a3d3c3fd",
+            "text": "<div> Volver al inicio de Toppie</div>"
+          },
+          {
+            "nodeId": "e3b0d820-f7e4-bf03-f415-c64574df9b40",
+            "text": "<h2 id=\"legal-pending\">Documento pendiente</h2>"
+          },
+          {
+            "nodeId": "647f4b4c-618c-18aa-f952-e47d1bf95098",
+            "text": "<p>Aún no hemos recibido el documento legal aprobado. No se muestran términos aquí hasta que se entregue y apruebe.</p>"
+          },
+          {
+            "nodeId": "9f0dbfca-1586-b4e5-ceca-c3495da3163b",
+            "text": "<p><div data-w-id=\"dc11ad5f-bed9-98b4-eaf1-2a3e256c9524\"><div data-w-id=\"b6181683-f653-cb58-8454-8d8c72242088\">Publicidad para el comercio, creada por </div><div data-w-id=\"110bbf93-9fed-f0a8-a873-ef0e8e9b8de7\">Topsort</div></div></p>"
+          },
+          {
+            "nodeId": "b31bda49-fbba-f4d7-67d6-c825f04d8dd1",
+            "text": "<div>Legal</div>"
+          }
+        ],
+        "pt": [
+          {
+            "nodeId": "3f77acf4-6e46-f9b8-929b-7345d05579ea",
+            "text": "<div>Por que o Toppie</div>"
+          },
+          {
+            "nodeId": "e0af80fe-dd03-c27b-aed8-8f5b7fa14ad3",
+            "text": "<div>Como funciona</div>"
+          },
+          {
+            "nodeId": "a482a72d-94f1-4add-8a2a-fcff9afd0f19",
+            "text": "<div>Acesso</div>"
+          },
+          {
+            "nodeId": "8e9502db-e705-0fa2-a636-4c528c3214d4",
+            "text": "<div>EN</div>"
+          },
+          {
+            "nodeId": "886a8a3a-4970-b365-4a59-3a212eea719a",
+            "text": "<div>ES</div>"
+          },
+          {
+            "nodeId": "9847b6fc-5395-b0e4-3544-9d14af7af700",
+            "text": "<div>PT</div>"
+          },
+          {
+            "nodeId": "9125c563-791b-3f34-8968-46009cb83ca6",
+            "text": "<div>Entrar</div>"
+          },
+          {
+            "nodeId": "8a3ada2e-7a5f-c394-8459-1fb6acfd22c7",
+            "text": "<div>Contato</div>"
+          },
+          {
+            "nodeId": "7c4484d9-a6b7-ef74-f3c3-83281966aeb8",
+            "text": "<div>Por que o Toppie</div>"
+          },
+          {
+            "nodeId": "1153eef0-61d1-cb79-5339-349cd3a89d6d",
+            "text": "<div>Como funciona</div>"
+          },
+          {
+            "nodeId": "442cc55e-3473-ec11-3d5c-18ed3e9a732a",
+            "text": "<div>Acesso</div>"
+          },
+          {
+            "nodeId": "ccf5deee-af3b-dff9-eb0a-9b631663ae21",
+            "text": "<div>EN</div>"
+          },
+          {
+            "nodeId": "1ba58846-137c-665e-3f6d-79438aca0ce5",
+            "text": "<div>ES</div>"
+          },
+          {
+            "nodeId": "7c9f6d8e-8f0e-3b36-80bc-7ce1585778bb",
+            "text": "<div>PT</div>"
+          },
+          {
+            "nodeId": "9d4c3e42-644e-e2f3-36a3-968f94bcc31c",
+            "text": "<div>Entrar</div>"
+          },
+          {
+            "nodeId": "1ea72815-75e6-968b-6609-1fd005cdd64c",
+            "text": "<div>Contato</div>"
+          },
+          {
+            "nodeId": "ff7c770d-9931-394c-2ea6-a31c37d371e0",
+            "text": "<p><div data-w-id=\"d8e52f1b-c5ed-067a-e670-58f012e0b2a8\"><div data-w-id=\"635800ef-98b1-9053-1866-fbc95196c4a6\"></div><div data-w-id=\"65681106-0b2c-9676-be1f-ef6b782fef37\"></div><div data-w-id=\"76d35e6e-3e8c-1844-c99a-e5a74d39c2c3\"></div></div><div data-w-id=\"ee09126c-8fa4-3c60-9d19-82a732f09bc8\"> Apenas para staging — não publicar em produção</div></p>"
+          },
+          {
+            "nodeId": "0c54720e-c1fa-42b1-a1f3-3c3e0f566fce",
+            "text": "<p>Legal</p>"
+          },
+          {
+            "nodeId": "7f05013b-fb30-0c70-5ef5-a055b9cd4159",
+            "text": "<h1>Termos e documentação legal</h1>"
+          },
+          {
+            "nodeId": "6d9369ab-87e0-92db-d36c-71c704c59d80",
+            "text": "<p>Os termos e condições iniciais do Toppie estão sendo preparados pela equipe jurídica da Topsort. O documento aprovado será publicado nesta página.</p>"
+          },
+          {
+            "nodeId": "7c2c872f-fe79-d1e0-9645-0e37a3d3c3fd",
+            "text": "<div> Voltar ao início do Toppie</div>"
+          },
+          {
+            "nodeId": "e3b0d820-f7e4-bf03-f415-c64574df9b40",
+            "text": "<h2 id=\"legal-pending\">Documento pendente</h2>"
+          },
+          {
+            "nodeId": "647f4b4c-618c-18aa-f952-e47d1bf95098",
+            "text": "<p>Ainda não recebemos o documento legal aprovado. Nenhum termo é exibido aqui até que ele seja enviado e aprovado.</p>"
+          },
+          {
+            "nodeId": "9f0dbfca-1586-b4e5-ceca-c3495da3163b",
+            "text": "<p><div data-w-id=\"dc11ad5f-bed9-98b4-eaf1-2a3e256c9524\"><div data-w-id=\"b6181683-f653-cb58-8454-8d8c72242088\">Publicidade para o varejo, criada pela </div><div data-w-id=\"110bbf93-9fed-f0a8-a873-ef0e8e9b8de7\">Topsort</div></div></p>"
+          },
+          {
+            "nodeId": "b31bda49-fbba-f4d7-67d6-c825f04d8dd1",
+            "text": "<div>Legal</div>"
+          }
+        ]
+      }
+    }
+  },
+  "retiredPages": [
+    "6b1b1a049780a4d171452437",
+    "6b1b1a06cb5927b8ab97d4c8",
+    "6b1b1a08009165a017cdb70e",
+    "6b1b1a08a681e7b221f808ce"
+  ]
+}

@@ -25,16 +25,16 @@ html[lang^="es"] .toppie-site.toppie-site [data-tp-hero-title],html[lang^="pt"] 
     root.querySelectorAll('[data-tp-lang-link]').forEach(function(a){if(a.getAttribute('data-tp-lang-link')===nativeLocale)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
     // Native localized headings are ordinary text until their existing word reveal is initialized.
     root.querySelectorAll('[data-tp-scroll-title]').forEach(function(h){
-      h.setAttribute('aria-label',h.textContent.replace(/\\s+/g,' ').trim());
+      h.setAttribute('aria-label',h.textContent.replace(/\s+/g,' ').trim());
       h.querySelectorAll('[data-tp-scroll-part]').forEach(function(part){
         var frag=document.createDocumentFragment();
-        part.textContent.trim().split(/\\s+/).forEach(function(w){var s=document.createElement('span'), inner=document.createElement('span');s.className='scroll-word';s.setAttribute('aria-hidden','true');inner.className=part.className;inner.textContent=w;s.appendChild(inner);s.appendChild(document.createTextNode(' '));frag.appendChild(s);});
+        part.textContent.trim().split(/\s+/).forEach(function(w){var s=document.createElement('span'), inner=document.createElement('span');s.className='scroll-word';s.setAttribute('aria-hidden','true');inner.className=part.className;inner.textContent=w;s.appendChild(inner);s.appendChild(document.createTextNode(' '));frag.appendChild(s);});
         part.replaceWith(frag);
       });
     });
     root.querySelectorAll('[data-tp-footer-text]').forEach(function(p){
-      p.setAttribute('aria-label',p.textContent.replace(/\\s+/g,' ').trim());var i=0;
-      p.querySelectorAll('[data-tp-copy]').forEach(function(leaf){var a=leaf.closest('[data-tp-letters]');if(!a)return;var text=leaf.textContent,frag=document.createDocumentFragment();Array.from(text).forEach(function(ch){var s=document.createElement('span');s.className='footer-letter';s.style.setProperty('--i',i++);s.textContent=ch===' '?'\\u00a0':ch;frag.appendChild(s);});leaf.replaceChildren(frag);leaf.setAttribute('aria-hidden','true');});
+      p.setAttribute('aria-label',p.textContent.replace(/\s+/g,' ').trim());var i=0;
+      p.querySelectorAll('[data-tp-copy]').forEach(function(leaf){var a=leaf.closest('[data-tp-letters]');if(!a)return;var text=leaf.textContent,frag=document.createDocumentFragment();Array.from(text).forEach(function(ch){var s=document.createElement('span');s.className='footer-letter';s.style.setProperty('--i',i++);s.textContent=ch===' '?'\u00a0':ch;frag.appendChild(s);});leaf.replaceChildren(frag);if(leaf.tagName==='A'){leaf.setAttribute('aria-label',text);leaf.querySelectorAll('.footer-letter').forEach(function(s){s.setAttribute('aria-hidden','true');});}else leaf.setAttribute('aria-hidden','true');});
     });
 
     var reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
