@@ -1,0 +1,42 @@
+{
+  "sourceCommit": "63f338f931dd857ff5e8082a61bc05e5d0eb2bf5",
+  "siteId": "6b06bff6aa9c32fdc1cfb1ae",
+  "primaryLocale": "6b1b1ba66d814e0d3431636d",
+  "secondaryLocales": {
+    "es": "6b1b1c313cbcd9938d23026e",
+    "pt": "6b1b1ba66d814e0d3431636c"
+  },
+  "pages": {
+    "home": "6b06bff8aa9c32fdc1cfb1f5",
+    "legal": "6b1b1a0699713dc251c11736"
+  },
+  "embedId": "ce4c5cfd-b863-f81f-dc70-3d0ac07de9f2",
+  "runtimeId": "f6756ae7-d4d8-c640-886c-a8b82a815da4",
+  "head": "<meta name=\"robots\" content=\"noindex, nofollow\"><link rel=\"preconnect\" href=\"https://fonts.googleapis.com\"><link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>",
+  "metadata": {
+    "en-home": {
+      "title": "Toppie — More places to sell. More customers to win.",
+      "description": "Toppie by Topsort brings commerce advertising opportunities into one place. Access is currently by invitation only."
+    },
+    "es-home": {
+      "title": "Toppie — Vende en más lugares. Gana más clientes.",
+      "description": "Toppie de Topsort reúne en un solo lugar oportunidades de publicidad en el comercio. Por ahora, el acceso es solo por invitación."
+    },
+    "pt-home": {
+      "title": "Toppie — Venda em mais lugares. Conquiste mais clientes.",
+      "description": "Toppie, da Topsort, reúne em um só lugar oportunidades de publicidade no varejo. No momento, o acesso é somente por convite."
+    },
+    "en-legal": {
+      "title": "Legal — Toppie",
+      "description": "Legal documentation for Toppie by Topsort."
+    },
+    "es-legal": {
+      "title": "Legal — Toppie",
+      "description": "Documentación legal de Toppie de Topsort."
+    },
+    "pt-legal": {
+      "title": "Legal — Toppie",
+      "description": "Documentação legal do Toppie, da Topsort."
+    }
+  }
+}
