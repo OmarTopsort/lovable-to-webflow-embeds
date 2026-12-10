@@ -1,34 +1,5 @@
-<!-- ══════════════════════════════════════════════════════════════════
-     toppie/index.html  ·  Webflow paste guide
-     5 parts · each under 50,000 chars (Webflow HTML Embed limit)
-     Paste each PART below into its own HTML Embed, in this order.
-     The PART comments are landmarks only - you do not need to copy them.
-     Toppie — "More places to sell. More customers to win." brand landing page.
-     Source: toppie-source/src/routes/brands.index.tsx + components/toppie/* (TanStack/Lovable source, read-only).
-     Standalone sub-brand page — ships its own nav + footer, does not use navbar.html/footer.html.
-     No live public URL for /brands exists on topsort.com yet. The Explore form opens an in-page
-     Discover flow (loading -> opportunity results -> create account / sign in) that mirrors the
-     Lovable /brands/discover + /brands/signup lead journey; no sample inventory is presented. The
-     optional login hand-off goes to https://app.topsort.com/. QA fixes per fixes.pdf (2026-11-25), the
-     26 Nov follow-up (row padding, hero mascot, autoplay safety-net), and the 27 Nov follow-up
-     (logo → "/", gradient legibility on burgundy, tooltip images, signup single-back + collapsed
-     opportunity, mobile pre-footer order).
-     PART 4 and PART 5 are a single IIFE-per-script JS bundle split only because it outgrew the
-     50,000-char limit — paste both, in order; see CLAUDE.md "CSS and JS split freely".
-     Native form setup (Webflow Home, outside embeds): name "Toppie sales lead", DOM ID
-     toppie-lead-form, native destination (empty action), POST, no redirect. Required fields:
-     Full name (toppie-lead-name), Work email (toppie-lead-email), Company (toppie-lead-company).
-     Context fields: Brand (toppie-lead-brand), Target market (toppie-lead-market),
-     Brand search status (toppie-lead-status), Matching markets (toppie-lead-matches),
-     Selected opportunities (toppie-lead-opportunities). Keep these real native text inputs;
-     the JS changes context inputs to hidden before submitting and moves the wrapper into
-     the funnel. Retain native .w-form-done/.w-form-fail; confirmation follows native success.
-     Configure the Toppie sales team's email notification destination in Webflow Designer
-     before production. No custom write endpoint or credential. No production publish yet.
-     Brand API adapter implements Berni's Dec 9 contract (GET /public/toppie/brand-search?q=, 3 character minimum, {query,results:[{brand,markets:[{key,category,label,country}]}],has_more}). It is dormant until the approved absolute HTTPS URL is supplied in data-tpb-brand-search-url on #ts-toppie. No retailer names or ad formats are inferred. Selected opportunities contains JSON with stable market keys and labels. Staging tests must intercept all API/form writes; no live lead emails.
-     ══════════════════════════════════════════════════════════════════ -->
-
-<!-- ════════ PART 1 of 5 · CSS · page · 41,276 chars ════════ -->
+<!-- Toppie English: 5 Webflow embeds, in order. Staging review only. No public registration; do not publish custom domains without Regina's explicit approval. The former lead funnel is preserved in commit 0db8dc01ce167fbdfa1e0ccec0d671c1f2fcf42d; native Webflow lead form wrapper is disabled. /es and /pt are localized static pages with route-specific HTML. /legal awaits Daniela's approved starter T&C. -->
+<!-- ════════ PART 1 of 5 · CSS (original) · 41276 chars ════════ -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
 <style>
 .ts-tpb,
@@ -477,8 +448,8 @@ p.ts-tpb-footer-tagline { font-size: .875rem !important; color: hsl(var(--tpb-ba
 }
 </style>
 <!-- ════════ END PART 1 of 5 ════════ -->
-<!-- ════════ PART 2 of 5 · HTML · 22,098 chars ════════ -->
-<div id="ts-toppie" class="ts-root ts-tpb" style="--tpb-logo-url:url('https://id-preview--f8dd8aba-8e04-4884-9025-7fa16ea06148.lovable.app/__l5e/assets-v1/e1d9bcc6-cf25-4934-bb46-2cd38a20f955/logo_toppie.svg')">
+<!-- ════════ PART 2 of 5 · HTML (localized invite-only) · 20704 chars ════════ -->
+<div id="ts-toppie" class="ts-root ts-tpb" lang="en" style="--tpb-logo-url:url('https://id-preview--f8dd8aba-8e04-4884-9025-7fa16ea06148.lovable.app/__l5e/assets-v1/e1d9bcc6-cf25-4934-bb46-2cd38a20f955/logo_toppie.svg')">
 
   <!-- ===== NAV ===== -->
   <header id="ts-tpb-nav" class="ts-tpb-nav" data-tpb-scrolled="false" data-tpb-menu-open="false" data-tpb-tone="light">
@@ -487,12 +458,12 @@ p.ts-tpb-footer-tagline { font-size: .875rem !important; color: hsl(var(--tpb-ba
         <video class="ts-tpb-nav-icon" data-tpb-icon-video src="https://id-preview--f8dd8aba-8e04-4884-9025-7fa16ea06148.lovable.app/__l5e/assets-v1/0eb8677a-22a1-4880-a06f-78a2a96553cb/toppie_icon_head.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
         <img class="ts-tpb-nav-logo-word" src="https://id-preview--f8dd8aba-8e04-4884-9025-7fa16ea06148.lovable.app/__l5e/assets-v1/e1d9bcc6-cf25-4934-bb46-2cd38a20f955/logo_toppie.svg" alt="Toppie" loading="eager">
       </a>
-      <nav class="ts-tpb-nav-links" aria-label="Primary">
-        <a class="ts-tpb-nav-link" href="#ts-tpb-explore">Explore</a>
+      <nav class="ts-tpb-nav-links" aria-label="Primary navigation">
+        <a class="ts-tpb-nav-link" href="#ts-tpb-explore">Access</a>
         <a class="ts-tpb-nav-link" href="#ts-tpb-how">How It Works</a>
         <a class="ts-tpb-nav-link" href="#ts-tpb-why">Why Toppie</a>
       </nav>
-      <div class="ts-tpb-nav-actions">
+      <div class="ts-tpb-nav-actions"><nav class="ts-tpb-languages" aria-label="Choose language"><a href="/" lang="en" hreflang="en" title="English" aria-current="page">EN</a><a href="/es" lang="es" hreflang="es" title="Español">ES</a><a href="/pt" lang="pt-BR" hreflang="pt-BR" title="Português">PT</a></nav>
         <a class="ts-tpb-nav-signin" href="https://app.topsort.com/" target="_blank" rel="noopener" data-tpb-signin>Sign In</a>
         <a class="ts-tpb-nav-contact" href="https://www.topsort.com/contact" target="_blank" rel="noopener">Contact</a>
         <button type="button" class="ts-tpb-nav-toggle" aria-label="Menu" aria-expanded="false" data-tpb-nav-toggle>
@@ -501,9 +472,9 @@ p.ts-tpb-footer-tagline { font-size: .875rem !important; color: hsl(var(--tpb-ba
         </button>
       </div>
     </div>
-    <div class="ts-tpb-nav-panel" data-tpb-nav-panel>
-      <nav class="ts-tpb-nav-panel-list" aria-label="Mobile">
-        <a class="ts-tpb-nav-panel-link" href="#ts-tpb-explore" data-tpb-nav-close>Explore<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></a>
+    <div class="ts-tpb-nav-panel" data-tpb-nav-panel aria-hidden="true">
+      <nav class="ts-tpb-nav-panel-list" aria-label="Mobile navigation">
+        <a class="ts-tpb-nav-panel-link" href="#ts-tpb-explore" data-tpb-nav-close>Access<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></a>
         <a class="ts-tpb-nav-panel-link" href="#ts-tpb-how" data-tpb-nav-close>How It Works<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></a>
         <a class="ts-tpb-nav-panel-link" href="#ts-tpb-why" data-tpb-nav-close>Why Toppie<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></a>
       </nav>
@@ -527,12 +498,12 @@ p.ts-tpb-footer-tagline { font-size: .875rem !important; color: hsl(var(--tpb-ba
         <div class="ts-tpb-hero-copy ts-tpb-rise">
           <span class="ts-tpb-pill"><span class="ts-tpb-pill-dot"></span> The commerce advertising network</span>
           <h1 class="ts-tpb-h1">More places to sell<br><span class="ts-tpb-gradient">More customers to win</span></h1>
-          <p class="ts-tpb-lead">Discover advertising opportunities across commerce. Reach shoppers where buying decisions happen, launch campaigns, and grow your brand&mdash;all from one place.</p>
+          <p class="ts-tpb-lead">Discover advertising opportunities across commerce. Reach shoppers where buying decisions happen, launch campaigns, and grow your brand, all from one place.</p>
           <div class="ts-tpb-cta-row">
-            <a class="ts-tpb-btn ts-tpb-btn-primary" href="#ts-tpb-explore">Explore Opportunities <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></a>
+            <a class="ts-tpb-btn ts-tpb-btn-primary" href="#ts-tpb-explore">How to get access <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></a>
             <a class="ts-tpb-btn ts-tpb-btn-outline" href="#ts-tpb-how">How It Works <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></a>
           </div>
-          <p class="ts-tpb-hint">Explore first. Connect when you're ready.</p>
+          <p class="ts-tpb-hint">Access to Toppie is by invitation only.</p>
         </div>
         <div class="ts-tpb-hero-spacer-mobile" aria-hidden="true"></div>
         <div class="ts-tpb-hero-art-mobile">
@@ -630,41 +601,14 @@ p.ts-tpb-footer-tagline { font-size: .875rem !important; color: hsl(var(--tpb-ba
   <section id="ts-tpb-explore" class="ts-tpb-explore">
     <div class="ts-tpb-wrap ts-tpb-explore-wrap">
       <div class="ts-tpb-explore-grid">
-        <p class="ts-tpb-label">(03) Explore the network</p>
+        <p class="ts-tpb-label">(03) Access to Toppie</p>
         <div class="ts-tpb-explore-main">
-          <h2 class="ts-tpb-explore-h2">Where could your<br class="ts-tpb-explore-break"> brand <span class="ts-tpb-gradient">go next?</span></h2>
-          <p class="ts-tpb-explore-sub">Tell us about your brand. We'll help you discover where you could advertise.</p>
+          <h2 class="ts-tpb-explore-h2">Toppie is<br class="ts-tpb-explore-break"><span class="ts-tpb-gradient">invite-only.</span></h2>
+          <p class="ts-tpb-explore-sub">We're welcoming brands by invitation. If you've received an invitation from the Toppie team, follow the instructions in your invitation to get started.</p>
         </div>
       </div>
 
-      <form class="ts-tpb-form" data-tpb-form novalidate>
-        <label for="ts-tpb-site" class="ts-tpb-label ts-tpb-field-label">Your brand</label>
-        <div class="ts-tpb-field">
-          <input id="ts-tpb-site" class="ts-tpb-input" type="text" autocomplete="off" maxlength="120" placeholder="Your brand" name="site" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="toppie-brand-suggestions">
-          <button type="submit" class="ts-tpb-submit-icon" aria-label="Discover Opportunities">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
-          </button>
-        </div>
-        <div class="ts-tpb-brand-list" id="toppie-brand-suggestions" role="listbox" hidden></div>
-        <p class="ts-tpb-brand-status" data-tpb-brand-status role="status" aria-live="polite" hidden></p>
-        <p class="ts-tpb-error" role="alert" data-tpb-form-error hidden>Enter at least 3 characters of your brand name</p>
-
-        <fieldset class="ts-tpb-markets">
-          <legend class="ts-tpb-label ts-tpb-markets-legend">Where do you want to grow?</legend>
-          <div class="ts-tpb-markets-row" data-tpb-markets>
-            <button type="button" class="ts-tpb-market" data-tpb-market="All markets" aria-pressed="true">All markets</button>
-            <button type="button" class="ts-tpb-market" data-tpb-market="Brazil" aria-pressed="false">Brazil</button>
-            <button type="button" class="ts-tpb-market" data-tpb-market="Mexico" aria-pressed="false">Mexico</button>
-            <button type="button" class="ts-tpb-market" data-tpb-market="United States" aria-pressed="false">United States</button>
-            <button type="button" class="ts-tpb-market" data-tpb-market="Australia" aria-pressed="false">Australia</button>
-            <button type="button" class="ts-tpb-market" data-tpb-market="Europe" aria-pressed="false">Europe</button>
-            
-          </div>
-        </fieldset>
-
-        <button type="submit" class="ts-tpb-btn ts-tpb-btn-primary ts-tpb-form-submit">Discover Opportunities <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
-        <p class="ts-tpb-note">No account needed to explore.</p>
-      </form>
+      <div class="ts-tpb-invite"><h3>Already invited?</h3><p>Use the link in your invitation. If you already have a Topsort account, you can sign in.</p><a class="ts-tpb-btn ts-tpb-btn-light" href="https://app.topsort.com/" target="_blank" rel="noopener">Sign In</a><p class="ts-tpb-invite-note">Public registration is not available.</p></div>
     </div>
   </section>
 
@@ -681,8 +625,8 @@ p.ts-tpb-footer-tagline { font-size: .875rem !important; color: hsl(var(--tpb-ba
             <span class="ts-tpb-step-index">1</span>
             <div class="ts-tpb-step-row">
               <div>
-                <h3 class="ts-tpb-hover-grad ts-tpb-step-title">Tell us about your brand.</h3>
-                <p class="ts-tpb-step-desc">Start with your brand and the markets you want to reach.</p>
+                <h3 class="ts-tpb-hover-grad ts-tpb-step-title">Accept your invitation.</h3>
+                <p class="ts-tpb-step-desc">Follow the instructions from the Toppie team to access your account.</p>
               </div>
               <img class="ts-tpb-step-art ts-tpb-icon-lift" src="https://id-preview--f8dd8aba-8e04-4884-9025-7fa16ea06148.lovable.app/__l5e/assets-v1/e08aa96c-99ab-4b4c-88ae-755448d919f9/step_brand.png" alt="" aria-hidden="true" loading="lazy">
             </div>
@@ -701,7 +645,7 @@ p.ts-tpb-footer-tagline { font-size: .875rem !important; color: hsl(var(--tpb-ba
             <span class="ts-tpb-step-index">3</span>
             <div class="ts-tpb-step-row">
               <div>
-                <h3 class="ts-tpb-hover-grad ts-tpb-step-title">Launch and learn.</h3>
+                <h3 class="ts-tpb-hover-grad ts-tpb-step-title">Launch when you're ready.</h3>
                 <p class="ts-tpb-step-desc">Build a campaign, complete required approvals, and track performance.</p>
               </div>
               <img class="ts-tpb-step-art ts-tpb-icon-lift" src="https://id-preview--f8dd8aba-8e04-4884-9025-7fa16ea06148.lovable.app/__l5e/assets-v1/1fcc02c0-65b1-4025-a654-ac2e1340fe78/step_launch.png" alt="" aria-hidden="true" loading="lazy">
@@ -719,7 +663,7 @@ p.ts-tpb-footer-tagline { font-size: .875rem !important; color: hsl(var(--tpb-ba
       <div class="ts-tpb-end-grid">
         <div class="ts-tpb-end-main">
           <h2 class="ts-tpb-end-h2">Your next stage of growth starts here.</h2>
-          <a class="ts-tpb-btn ts-tpb-btn-light ts-tpb-end-cta" href="#ts-tpb-explore">Explore Opportunities <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></a>
+          <a class="ts-tpb-btn ts-tpb-btn-light ts-tpb-end-cta" href="#ts-tpb-explore">How to get access <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></a>
         </div>
       </div>
     </div>
@@ -732,247 +676,38 @@ p.ts-tpb-footer-tagline { font-size: .875rem !important; color: hsl(var(--tpb-ba
         <span class="ts-tpb-footer-logo"><img src="https://id-preview--f8dd8aba-8e04-4884-9025-7fa16ea06148.lovable.app/__l5e/assets-v1/e1d9bcc6-cf25-4934-bb46-2cd38a20f955/logo_toppie.svg" alt="Toppie" loading="lazy"></span>
       </a>
       <span class="ts-tpb-footer-divider" aria-hidden="true"></span>
-      <p class="ts-tpb-footer-tagline" aria-label="Commerce advertising, built by Topsort">
-        <span aria-hidden="true"><span class="ts-tpb-footer-letter" style="--i:0">C</span><span class="ts-tpb-footer-letter" style="--i:1">o</span><span class="ts-tpb-footer-letter" style="--i:2">m</span><span class="ts-tpb-footer-letter" style="--i:3">m</span><span class="ts-tpb-footer-letter" style="--i:4">e</span><span class="ts-tpb-footer-letter" style="--i:5">r</span><span class="ts-tpb-footer-letter" style="--i:6">c</span><span class="ts-tpb-footer-letter" style="--i:7">e</span><span class="ts-tpb-footer-letter" style="--i:8">&nbsp;</span><span class="ts-tpb-footer-letter" style="--i:9">a</span><span class="ts-tpb-footer-letter" style="--i:10">d</span><span class="ts-tpb-footer-letter" style="--i:11">v</span><span class="ts-tpb-footer-letter" style="--i:12">e</span><span class="ts-tpb-footer-letter" style="--i:13">r</span><span class="ts-tpb-footer-letter" style="--i:14">t</span><span class="ts-tpb-footer-letter" style="--i:15">i</span><span class="ts-tpb-footer-letter" style="--i:16">s</span><span class="ts-tpb-footer-letter" style="--i:17">i</span><span class="ts-tpb-footer-letter" style="--i:18">n</span><span class="ts-tpb-footer-letter" style="--i:19">g</span><span class="ts-tpb-footer-letter" style="--i:20">,</span><span class="ts-tpb-footer-letter" style="--i:21">&nbsp;</span><span class="ts-tpb-footer-letter" style="--i:22">b</span><span class="ts-tpb-footer-letter" style="--i:23">u</span><span class="ts-tpb-footer-letter" style="--i:24">i</span><span class="ts-tpb-footer-letter" style="--i:25">l</span><span class="ts-tpb-footer-letter" style="--i:26">t</span><span class="ts-tpb-footer-letter" style="--i:27">&nbsp;</span><span class="ts-tpb-footer-letter" style="--i:28">b</span><span class="ts-tpb-footer-letter" style="--i:29">y</span><span class="ts-tpb-footer-letter" style="--i:30">&nbsp;</span><a href="https://www.topsort.com" target="_blank" rel="noopener noreferrer" class="ts-tpb-footer-link"><span class="ts-tpb-footer-letter" style="--i:31">T</span><span class="ts-tpb-footer-letter" style="--i:32">o</span><span class="ts-tpb-footer-letter" style="--i:33">p</span><span class="ts-tpb-footer-letter" style="--i:34">s</span><span class="ts-tpb-footer-letter" style="--i:35">o</span><span class="ts-tpb-footer-letter" style="--i:36">r</span><span class="ts-tpb-footer-letter" style="--i:37">t</span></a></span>
-      </p>
+      <p class="ts-tpb-footer-tagline" aria-label="Commerce advertising, built by Topsort"><span aria-hidden="true"><span class="ts-tpb-footer-letter" style="--i:0">C</span><span class="ts-tpb-footer-letter" style="--i:1">o</span><span class="ts-tpb-footer-letter" style="--i:2">m</span><span class="ts-tpb-footer-letter" style="--i:3">m</span><span class="ts-tpb-footer-letter" style="--i:4">e</span><span class="ts-tpb-footer-letter" style="--i:5">r</span><span class="ts-tpb-footer-letter" style="--i:6">c</span><span class="ts-tpb-footer-letter" style="--i:7">e</span><span class="ts-tpb-footer-letter" style="--i:8">&nbsp;</span><span class="ts-tpb-footer-letter" style="--i:9">a</span><span class="ts-tpb-footer-letter" style="--i:10">d</span><span class="ts-tpb-footer-letter" style="--i:11">v</span><span class="ts-tpb-footer-letter" style="--i:12">e</span><span class="ts-tpb-footer-letter" style="--i:13">r</span><span class="ts-tpb-footer-letter" style="--i:14">t</span><span class="ts-tpb-footer-letter" style="--i:15">i</span><span class="ts-tpb-footer-letter" style="--i:16">s</span><span class="ts-tpb-footer-letter" style="--i:17">i</span><span class="ts-tpb-footer-letter" style="--i:18">n</span><span class="ts-tpb-footer-letter" style="--i:19">g</span><span class="ts-tpb-footer-letter" style="--i:20">,</span><span class="ts-tpb-footer-letter" style="--i:21">&nbsp;</span><span class="ts-tpb-footer-letter" style="--i:22">b</span><span class="ts-tpb-footer-letter" style="--i:23">u</span><span class="ts-tpb-footer-letter" style="--i:24">i</span><span class="ts-tpb-footer-letter" style="--i:25">l</span><span class="ts-tpb-footer-letter" style="--i:26">t</span><span class="ts-tpb-footer-letter" style="--i:27">&nbsp;</span><span class="ts-tpb-footer-letter" style="--i:28">b</span><span class="ts-tpb-footer-letter" style="--i:29">y</span><span class="ts-tpb-footer-letter" style="--i:30">&nbsp;</span><a href="https://www.topsort.com" target="_blank" rel="noopener noreferrer" class="ts-tpb-footer-link"><span class="ts-tpb-footer-letter" style="--i:31">T</span><span class="ts-tpb-footer-letter" style="--i:32">o</span><span class="ts-tpb-footer-letter" style="--i:33">p</span><span class="ts-tpb-footer-letter" style="--i:34">s</span><span class="ts-tpb-footer-letter" style="--i:35">o</span><span class="ts-tpb-footer-letter" style="--i:36">r</span><span class="ts-tpb-footer-letter" style="--i:37">t</span></a></span></p><a class="ts-tpb-footer-legal" href="/legal">Legal</a>
     </div>
   </footer>
 
 </div>
 <!-- ════════ END PART 2 of 5 ════════ -->
-<!-- ════════ PART 3 of 5 · CSS · Discover flow · 25,277 chars ════════ -->
+<!-- ════════ PART 3 of 5 · CSS (language and invite-only) · 3265 chars ════════ -->
 <style>
-/* ===================== DISCOVER FLOW (QA task 08) =====================
-   Full-screen layer inside the embed root: loading → results → signup. */
-.ts-tpb-flow { position: fixed !important; inset: 0 !important; z-index: 9999 !important; background: hsl(var(--tpb-background)) !important; color: hsl(var(--tpb-foreground)) !important; }
-.ts-tpb-flow[hidden] { display: none !important; }
-.ts-tpb-flow-scroll { height: 100% !important; overflow-y: auto !important; overflow-x: clip !important; -webkit-overflow-scrolling: touch !important; }
-.ts-tpb-flow-top { display: flex !important; align-items: center !important; justify-content: space-between !important; gap: 16px !important; max-width: 1600px !important; margin: 0 auto !important; padding: 18px 20px !important; }
-.ts-tpb-flow-top[hidden] { display: none !important; }
-@media (min-width: 640px) { .ts-tpb-flow-top { padding: 22px 40px !important; } }
-.ts-tpb-flow-top .ts-tpb-nav-logo { margin-right: 0 !important; }
-button.ts-tpb-flow-close { display: inline-flex !important; align-items: center !important; gap: 6px !important; font-size: 13px !important; font-weight: 600 !important; color: hsl(var(--tpb-muted-foreground)) !important; border-radius: 999px !important; padding: 8px 14px !important; transition: color .2s ease, background-color .2s ease !important; }
-button.ts-tpb-flow-close:hover { color: hsl(var(--tpb-foreground)) !important; background: hsl(var(--tpb-secondary)) !important; }
-.ts-tpb-flow-close svg { width: 16px !important; height: 16px !important; }
-.ts-tpb-flow-body { max-width: 1600px !important; margin: 0 auto !important; padding: 0 20px 80px !important; }
-@media (min-width: 640px) { .ts-tpb-flow-body { padding: 0 40px 120px !important; } }
-.ts-tpb-flow svg { width: 16px !important; height: 16px !important; flex-shrink: 0 !important; }
-.ts-tpb-flow .ts-tpb-btn svg { width: 16px !important; height: 16px !important; }
-.ts-tpb-btn-block { display: flex !important; width: 100% !important; }
-.ts-tpb-flow .ts-tpb-gradient { animation: ts-tpb-gradient-pan 6s ease-in-out infinite !important; }
-
-/* ---- loading theme ---- */
-.ts-tpb-flow-dark { background: hsl(var(--tpb-burgundy)) !important; color: hsl(var(--tpb-background)) !important; }
-.ts-tpb-flow-dark .ts-tpb-flow-top .ts-tpb-nav-logo-word { filter: brightness(0) invert(1) !important; }
-.ts-tpb-flow-dark button.ts-tpb-flow-close { color: hsl(var(--tpb-background) / .7) !important; }
-.ts-tpb-flow-dark button.ts-tpb-flow-close:hover { color: hsl(var(--tpb-background)) !important; background: hsl(var(--tpb-background) / .1) !important; }
-.ts-tpb-load { max-width: 1100px !important; margin: 0 auto !important; padding: 24px 0 40px !important; animation: ts-tpb-rise 1s cubic-bezier(.22,1,.36,1) both !important; }
-.ts-tpb-load-head { display: flex !important; align-items: center !important; gap: 20px !important; }
-@media (min-width: 640px) { .ts-tpb-load-head { gap: 28px !important; } }
-.ts-tpb-load-video { display: block !important; width: 64px !important; aspect-ratio: 1 !important; border-radius: 10px !important; overflow: hidden !important; flex-shrink: 0 !important; }
-@media (min-width: 640px) { .ts-tpb-load-video { width: 112px !important; } }
-@media (min-width: 1024px) { .ts-tpb-load-video { width: 128px !important; } }
-.ts-tpb-load-video video { width: 100% !important; height: 100% !important; object-fit: cover !important; object-position: right bottom !important; }
-h1.ts-tpb-load-h1 { min-width: 0 !important; flex: 1 !important; font-size: 1.5rem !important; font-weight: 600 !important; line-height: 1.15 !important; letter-spacing: 0 !important; }
-@media (min-width: 640px) { h1.ts-tpb-load-h1 { font-size: 3rem !important; } }
-@media (min-width: 1024px) { h1.ts-tpb-load-h1 { font-size: 3.75rem !important; } }
-.ts-tpb-load-h1 > span { display: block !important; }
-.ts-tpb-load-h1 .ts-tpb-gradient { overflow-wrap: break-word !important; max-width: 100% !important; }
-ol.ts-tpb-load-steps { margin-top: 40px !important; }
-li.ts-tpb-load-step { display: flex !important; align-items: center !important; gap: 20px !important; min-height: 76px !important; padding: 16px 0 !important; border-bottom: 1px solid hsl(var(--tpb-background) / .17) !important; color: hsl(15 30% 78%) !important; transition: color .8s ease !important; }
-@media (min-width: 640px) { li.ts-tpb-load-step { gap: 28px !important; } }
-.ts-tpb-load-step[data-lit="true"] { color: hsl(var(--tpb-background)) !important; }
-.ts-tpb-load-label { font-size: 1rem !important; font-weight: 500 !important; transition: opacity .8s ease !important; }
-.ts-tpb-load-step[data-lit="false"] .ts-tpb-load-label { opacity: .3 !important; }
-@media (min-width: 640px) { .ts-tpb-load-label { font-size: 1.125rem !important; } }
-.ts-tpb-load-light { display: flex !important; align-items: center !important; justify-content: center !important; width: 40px !important; height: 40px !important; border-radius: 999px !important; border: 1px solid hsl(var(--tpb-background) / .17) !important; background: hsl(15 25% 32%) !important; color: hsl(15 30% 78%) !important; flex-shrink: 0 !important; transition: background-color .8s ease, color .8s ease, border-color .8s ease, box-shadow 1s ease !important; }
-.ts-tpb-load-step[data-lit="true"] .ts-tpb-load-light { background: hsl(var(--tpb-primary)) !important; border-color: hsl(8 80% 60%) !important; color: hsl(var(--tpb-primary-foreground)) !important; box-shadow: 0 0 12px hsl(8 80% 60% / .55), 0 0 32px hsl(var(--tpb-primary) / .45), inset 0 1px 3px hsl(var(--tpb-background) / .35) !important; }
-.ts-tpb-load-step[data-active="true"] .ts-tpb-load-light { animation: ts-tpb-load-breathe 2s ease-in-out infinite !important; }
-@keyframes ts-tpb-load-breathe { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.3); } }
-.ts-tpb-load-dot { width: 8px !important; height: 8px !important; border-radius: 999px !important; background: currentColor !important; }
-.ts-tpb-load-check { display: none !important; }
-.ts-tpb-load-step[data-lit="true"]:not([data-active="true"]) .ts-tpb-load-dot { display: none !important; }
-.ts-tpb-load-step[data-lit="true"]:not([data-active="true"]) .ts-tpb-load-check { display: block !important; }
-p.ts-tpb-load-note { margin-top: 28px !important; max-width: 32rem !important; font-size: .875rem !important; line-height: 1.6 !important; color: hsl(15 30% 78%) !important; }
-
-/* ---- results ---- */
-.ts-tpb-results { display: grid !important; gap: 40px !important; align-items: start !important; padding-top: 24px !important; }
-@media (min-width: 1024px) { .ts-tpb-results { grid-template-columns: minmax(0,1fr) 340px !important; gap: 48px !important; padding-top: 40px !important; } }
-.ts-tpb-results-main { min-width: 0 !important; }
-h1.ts-tpb-results-h1 { font-size: 2.25rem !important; font-weight: 800 !important; line-height: 1.12 !important; letter-spacing: 0 !important; animation: ts-tpb-rise .7s cubic-bezier(.2,.7,.2,1) both !important; }
-@media (min-width: 640px) { h1.ts-tpb-results-h1 { font-size: 3rem !important; } }
-.ts-tpb-results-h1 > span { display: block !important; }
-.ts-tpb-results-bar { display: grid !important; grid-template-columns: minmax(0,1fr) auto !important; align-items: end !important; gap: 16px !important; margin-top: 48px !important; padding-bottom: 16px !important; border-bottom: 1px solid hsl(var(--tpb-foreground)) !important; }
-.ts-tpb-results-bar h2 { font-size: 1rem !important; font-weight: 600 !important; letter-spacing: 0 !important; }
-@media (min-width: 640px) { .ts-tpb-results-bar h2 { font-size: 1.125rem !important; } }
-.ts-tpb-results-bar > span { font-size: .875rem !important; color: hsl(var(--tpb-muted-foreground)) !important; white-space: nowrap !important; }
-li.ts-tpb-opp { display: grid !important; gap: 16px !important; align-items: end !important; padding: 24px 0 !important; border-bottom: 1px solid hsl(var(--tpb-border)) !important; }
-@media (min-width: 640px) { li.ts-tpb-opp { grid-template-columns: minmax(0,1fr) auto !important; } .ts-tpb-opp > .ts-tpb-btn, .ts-tpb-opp > .ts-tpb-opp-na { justify-self: end !important; } }
-.ts-tpb-opp-off { opacity: .5 !important; }
-.ts-tpb-opp-info { min-width: 0 !important; }
-.ts-tpb-opp-meta { display: inline-flex !important; flex-wrap: wrap !important; align-items: center !important; gap: 8px 16px !important; max-width: 100% !important; font-size: .75rem !important; color: hsl(var(--tpb-muted-foreground)) !important; }
-.ts-tpb-opp-market { display: inline-flex !important; align-items: center !important; gap: 8px !important; }
-.ts-tpb-status { font-weight: 500 !important; }
-.ts-tpb-status-avail { color: hsl(var(--tpb-primary)) !important; font-weight: 700 !important; }
-.ts-tpb-opp-name { margin-top: 4px !important; font-size: 1.5rem !important; font-weight: 700 !important; line-height: 1.2 !important; letter-spacing: -0.02em !important; }
-@media (min-width: 640px) { .ts-tpb-opp-name { font-size: 1.875rem !important; } }
-p.ts-tpb-opp-adlabel { margin-top: 24px !important; font-size: .75rem !important; font-weight: 500 !important; color: hsl(var(--tpb-muted-foreground)) !important; }
-.ts-tpb-opp-formats { display: flex !important; flex-wrap: wrap !important; gap: 8px !important; margin-top: 8px !important; }
-.ts-tpb-opp-na { font-size: .875rem !important; color: hsl(var(--tpb-muted-foreground)) !important; }
-button.ts-tpb-opp-select { white-space: nowrap !important; }
-.ts-tpb-results-foot { display: grid !important; grid-template-columns: minmax(0,1fr) auto !important; align-items: center !important; gap: 16px !important; margin-top: 40px !important; }
-button.ts-tpb-more { display: inline-flex !important; align-items: center !important; gap: 8px !important; font-size: .875rem !important; font-weight: 600 !important; color: hsl(var(--tpb-primary)) !important; text-align: left !important; line-height: 1.5 !important; }
-button.ts-tpb-more:hover { text-decoration: underline !important; }
-button.ts-tpb-more svg { transition: transform .25s ease !important; }
-button.ts-tpb-more:hover svg { transform: translateX(3px) !important; }
-
-/* format pills + tooltip */
-.ts-tpb-pillwrap { position: relative !important; display: inline-flex !important; }
-button.ts-tpb-format-pill { display: inline-flex !important; align-items: center !important; gap: 8px !important; border: 1px solid hsl(var(--tpb-border)) !important; border-radius: 999px !important; padding: 4px 14px 4px 6px !important; font-size: .875rem !important; font-weight: 500 !important; background: hsl(var(--tpb-background)) !important; cursor: help !important; transition: border-color .2s ease !important; white-space: nowrap !important; }
-button.ts-tpb-format-pill:hover, .ts-tpb-pillwrap:focus-within button.ts-tpb-format-pill { border-color: hsl(var(--tpb-primary)) !important; }
-button.ts-tpb-format-pill svg { width: 24px !important; height: 24px !important; padding: 5px !important; border-radius: 999px !important; background: hsl(var(--tpb-secondary)) !important; color: hsl(var(--tpb-primary)) !important; }
-.ts-tpb-pillwrap-lg button.ts-tpb-format-pill { padding: 4px 14px 4px 6px !important; }
-.ts-tpb-tip { position: absolute !important; bottom: calc(100% + 10px) !important; left: 50% !important; transform: translateX(-50%) translateY(4px) !important; width: 256px !important; max-width: 78vw !important; padding: 12px !important; border-radius: 16px !important; border: 1px solid hsl(var(--tpb-border)) !important; background: hsl(var(--tpb-card)) !important; box-shadow: 0 16px 40px -18px hsl(var(--tpb-burgundy) / .4) !important; opacity: 0 !important; pointer-events: none !important; transition: opacity .2s ease, transform .2s ease !important; z-index: 30 !important; text-align: left !important; }
-.ts-tpb-pillwrap:hover .ts-tpb-tip, .ts-tpb-pillwrap:focus-within .ts-tpb-tip { opacity: 1 !important; transform: translateX(-50%) translateY(0) !important; }
-/* keep tooltips inside narrow viewports */
-@media (max-width: 639px) {
-  .ts-tpb-tip { left: 0 !important; transform: translateY(4px) !important; }
-  .ts-tpb-pillwrap:hover .ts-tpb-tip, .ts-tpb-pillwrap:focus-within .ts-tpb-tip { transform: translateY(0) !important; }
-  .ts-tpb-pillwrap.ts-tpb-tip-right .ts-tpb-tip { left: auto !important; right: 0 !important; }
-}
-.ts-tpb-tip img { width: 100% !important; aspect-ratio: 16 / 9 !important; object-fit: cover !important; border-radius: 12px !important; }
-.ts-tpb-tip-fallback { display: grid !important; place-items: center !important; aspect-ratio: 16 / 9 !important; border-radius: 12px !important; background: hsl(var(--tpb-secondary)) !important; color: hsl(var(--tpb-primary)) !important; }
-.ts-tpb-tip-fallback svg { width: 32px !important; height: 32px !important; }
-.ts-tpb-tip-title { display: block !important; margin-top: 12px !important; font-size: .875rem !important; font-weight: 600 !important; color: hsl(var(--tpb-foreground)) !important; }
-.ts-tpb-tip-desc { display: block !important; margin-top: 4px !important; font-size: .75rem !important; line-height: 1.6 !important; color: hsl(var(--tpb-muted-foreground)) !important; }
-
-/* brand profile aside */
-.ts-tpb-profile { min-width: 0 !important; border: 1px solid hsl(var(--tpb-burgundy) / .2) !important; border-radius: 20px !important; background: hsl(var(--tpb-background)) !important; padding: 24px !important; color: hsl(var(--tpb-burgundy)) !important; }
-@media (min-width: 1024px) { .ts-tpb-profile { position: sticky !important; top: 24px !important; } }
-.ts-tpb-profile-head { display: grid !important; grid-template-columns: minmax(0,1fr) auto !important; align-items: center !important; gap: 12px !important; }
-.ts-tpb-profile-head p { font-size: .75rem !important; font-weight: 500 !important; color: hsl(15 20% 42%) !important; }
-button.ts-tpb-profile-editbtn { display: inline-flex !important; align-items: center !important; justify-content: center !important; width: 32px !important; height: 32px !important; border-radius: 999px !important; color: hsl(var(--tpb-burgundy)) !important; opacity: 0 !important; pointer-events: none !important; transition: opacity .4s ease, background-color .2s ease !important; }
-button.ts-tpb-profile-editbtn:hover { background: hsl(15 40% 93%) !important; }
-.ts-tpb-profile:hover button.ts-tpb-profile-editbtn, .ts-tpb-profile:focus-within button.ts-tpb-profile-editbtn, .ts-tpb-profile[data-editing="true"] button.ts-tpb-profile-editbtn { opacity: 1 !important; pointer-events: auto !important; }
-@media (hover: none) { button.ts-tpb-profile-editbtn { opacity: 1 !important; pointer-events: auto !important; } }
-.ts-tpb-profile-editbtn .ts-tpb-ico-check { display: none !important; }
-.ts-tpb-profile[data-editing="true"] .ts-tpb-profile-editbtn .ts-tpb-ico-check { display: block !important; }
-.ts-tpb-profile[data-editing="true"] .ts-tpb-profile-editbtn .ts-tpb-ico-pencil { display: none !important; }
-h2.ts-tpb-profile-name { margin-top: 4px !important; font-size: 1.875rem !important; font-weight: 600 !important; letter-spacing: 0 !important; overflow-wrap: break-word !important; }
-dl.ts-tpb-profile-details { margin-top: 20px !important; font-size: .875rem !important; }
-.ts-tpb-profile-row { border-top: 1px solid hsl(15 40% 86%) !important; padding-top: 16px !important; margin-top: 16px !important; }
-.ts-tpb-profile-row:first-child { margin-top: 0 !important; }
-.ts-tpb-profile-row dt { font-size: .72rem !important; letter-spacing: .16em !important; text-transform: uppercase !important; color: hsl(15 20% 42%) !important; }
-.ts-tpb-profile-row dd { display: flex !important; align-items: center !important; gap: 12px !important; margin: 8px 0 0 !important; min-width: 0 !important; }
-.ts-tpb-profile-row dd svg { color: hsl(15 20% 42%) !important; }
-.ts-tpb-break { overflow-wrap: anywhere !important; min-width: 0 !important; }
-ul.ts-tpb-profile-products { display: grid !important; gap: 12px !important; margin-top: 4px !important; }
-.ts-tpb-profile-products li { display: grid !important; grid-template-columns: 16px minmax(0,1fr) !important; align-items: center !important; gap: 12px !important; }
-.ts-tpb-profile-products span { overflow-wrap: break-word !important; }
-.ts-tpb-profile-editfields { margin-top: 20px !important; display: grid !important; gap: 16px !important; font-size: .875rem !important; }
-.ts-tpb-profile-editfields[hidden] { display: none !important; }
-.ts-tpb-profile-field span { display: block !important; margin-bottom: 6px !important; font-size: .72rem !important; letter-spacing: .16em !important; text-transform: uppercase !important; color: hsl(15 20% 42%) !important; }
-.ts-tpb-profile-field input, .ts-tpb-profile-field select { width: 100% !important; background: hsl(var(--tpb-card)) !important; border: 1px solid hsl(15 40% 86%) !important; border-radius: 10px !important; padding: 10px 12px !important; font-size: .875rem !important; color: hsl(var(--tpb-burgundy)) !important; outline: none !important; }
-.ts-tpb-profile-field input:focus, .ts-tpb-profile-field select:focus { border-color: hsl(var(--tpb-primary)) !important; }
-p.ts-tpb-profile-note { margin-top: 24px !important; font-size: .75rem !important; line-height: 1.6 !important; color: hsl(15 20% 42%) !important; }
-.ts-tpb-flag { width: 16px !important; height: 16px !important; border-radius: 999px !important; overflow: hidden !important; flex-shrink: 0 !important; }
-
-/* ---- signup ---- */
-.ts-tpb-flow-card { background: hsl(var(--tpb-card)) !important; }
-.ts-tpb-flow-card .ts-tpb-flow-body { max-width: none !important; padding: 0 !important; }
-.ts-tpb-signup { display: grid !important; min-height: calc(100vh - 80px) !important; }
-@media (min-width: 1024px) { .ts-tpb-signup { grid-template-columns: 1fr 1fr !important; } }
-.ts-tpb-signup-left { display: flex !important; flex-direction: column !important; padding: 8px 20px 32px !important; min-width: 0 !important; }
-@media (min-width: 640px) { .ts-tpb-signup-left { padding: 8px 64px 40px !important; } }
-@media (min-width: 1024px) { .ts-tpb-signup-left { padding: 8px 40px 40px max(40px, 8vw) !important; } }
-button.ts-tpb-signup-back { display: inline-flex !important; align-items: center !important; gap: 4px !important; align-self: flex-start !important; font-size: .875rem !important; font-weight: 600 !important; color: hsl(var(--tpb-muted-foreground)) !important; padding: 6px 0 !important; }
-button.ts-tpb-signup-back:hover { color: hsl(var(--tpb-foreground)) !important; }
-button.ts-tpb-signup-back svg { transition: transform .25s ease !important; }
-button.ts-tpb-signup-back:hover svg { transform: translateX(-3px) !important; }
-.ts-tpb-signup-card { margin: auto 0 !important; width: 100% !important; max-width: 28rem !important; padding: 40px 0 !important; }
-.ts-tpb-signup-brand { display: flex !important; align-items: center !important; gap: 10px !important; }
-.ts-tpb-signup-brand video { width: 53px !important; height: 53px !important; border-radius: 10px !important; object-fit: cover !important; }
-.ts-tpb-signup-brand img { height: 32px !important; width: auto !important; }
-h1.ts-tpb-signup-h1 { margin-top: 40px !important; font-size: 2.25rem !important; font-weight: 500 !important; line-height: 1.1 !important; letter-spacing: -0.03em !important; }
-@media (min-width: 640px) { h1.ts-tpb-signup-h1 { font-size: 2.6rem !important; } }
-.ts-tpb-signup-h1-sm { font-weight: 600 !important; margin-top: 24px !important; }
-p.ts-tpb-signup-sub { margin-top: 16px !important; font-size: .95rem !important; line-height: 1.6 !important; color: hsl(var(--tpb-muted-foreground)) !important; }
-.ts-tpb-signup-actions { display: grid !important; gap: 12px !important; margin-top: 36px !important; }
-a.ts-tpb-signup-existing { display: flex !important; align-items: center !important; justify-content: center !important; gap: 8px !important; margin-top: 24px !important; font-size: .875rem !important; font-weight: 600 !important; color: hsl(var(--tpb-primary)) !important; }
-a.ts-tpb-signup-existing:hover { text-decoration: underline !important; }
-.ts-tpb-signup-field { display: block !important; margin-top: 32px !important; }
-.ts-tpb-signup-field span { display: block !important; font-size: .65rem !important; letter-spacing: .16em !important; text-transform: uppercase !important; color: hsl(var(--tpb-muted-foreground)) !important; }
-.ts-tpb-signup-field input { margin-top: 8px !important; width: 100% !important; border: 1px solid hsl(var(--tpb-border)) !important; border-radius: 12px !important; background: hsl(var(--tpb-background)) !important; padding: 12px 16px !important; font-size: .875rem !important; outline: none !important; transition: border-color .2s ease !important; }
-.ts-tpb-signup-field input:focus { border-color: hsl(var(--tpb-primary)) !important; }
-p.ts-tpb-signup-error { margin-top: 12px !important; font-size: .75rem !important; font-weight: 600 !important; color: hsl(var(--tpb-primary)) !important; }
-.ts-tpb-signup-error[hidden] { display: none !important; }
-.ts-tpb-signup-field + .ts-tpb-btn-block, .ts-tpb-signup-error + .ts-tpb-btn-block { margin-top: 24px !important; }
-.ts-tpb-org-options { display: grid !important; gap: 8px !important; margin-top: 32px !important; }
-.ts-tpb-org-option { display: flex !important; align-items: center !important; gap: 12px !important; border: 1px solid hsl(var(--tpb-border)) !important; border-radius: 999px !important; padding: 16px !important; font-size: .875rem !important; cursor: pointer !important; transition: border-color .2s ease, background-color .2s ease !important; }
-.ts-tpb-org-option[data-checked="true"] { border-color: hsl(var(--tpb-primary)) !important; background: hsl(var(--tpb-secondary)) !important; }
-.ts-tpb-org-option input { accent-color: hsl(var(--tpb-primary)) !important; width: 16px !important; height: 16px !important; flex-shrink: 0 !important; }
-.ts-tpb-org-options + .ts-tpb-btn-block { margin-top: 24px !important; }
-p.ts-tpb-signup-foot { font-size: .75rem !important; color: hsl(var(--tpb-muted-foreground)) !important; }
-button.ts-tpb-signup-footlink { font-weight: 600 !important; color: hsl(var(--tpb-foreground)) !important; font-size: .75rem !important; }
-button.ts-tpb-signup-footlink:hover { text-decoration: underline !important; }
-.ts-tpb-signup-right { display: none !important; }
-@media (min-width: 1024px) {
-  .ts-tpb-signup-right { display: flex !important; flex-direction: column !important; padding: 5.5vh 3.5vw 8vh 2vw !important; position: sticky !important; top: 0 !important; height: 100vh !important; }
-  .ts-tpb-signup-video { position: relative !important; flex: 1 !important; border-radius: 32px !important; border: 1px solid hsl(var(--tpb-border) / .6) !important; background: hsl(var(--tpb-secondary)) !important; overflow: hidden !important; }
-  .ts-tpb-signup-video video { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; object-fit: cover !important; }
-}
-/* selected opportunities preview */
-ul.ts-tpb-selpreview { margin-top: 24px !important; border: 1px solid hsl(var(--tpb-border)) !important; border-radius: 16px !important; background: hsl(var(--tpb-card)) !important; overflow: hidden !important; }
-.ts-tpb-selpreview-item + .ts-tpb-selpreview-item { border-top: 1px solid hsl(var(--tpb-border)) !important; }
-button.ts-tpb-selpreview-head { display: flex !important; align-items: center !important; gap: 12px !important; width: 100% !important; padding: 12px 16px !important; text-align: left !important; }
-.ts-tpb-selpreview-name { min-width: 0 !important; flex: 1 !important; font-size: .875rem !important; font-weight: 600 !important; overflow: hidden !important; text-overflow: ellipsis !important; white-space: nowrap !important; }
-.ts-tpb-selpreview-market { display: inline-flex !important; align-items: center !important; gap: 6px !important; font-size: .75rem !important; color: hsl(var(--tpb-muted-foreground)) !important; flex-shrink: 0 !important; }
-.ts-tpb-selpreview-chev { color: hsl(var(--tpb-muted-foreground)) !important; transition: transform .3s ease !important; }
-.ts-tpb-selpreview-item[data-open="true"] .ts-tpb-selpreview-chev { transform: rotate(180deg) !important; }
-.ts-tpb-selpreview-body { display: grid !important; grid-template-rows: 0fr !important; transition: grid-template-rows .5s cubic-bezier(.22,1,.36,1) !important; }
-.ts-tpb-selpreview-item[data-open="true"] .ts-tpb-selpreview-body { grid-template-rows: 1fr !important; }
-.ts-tpb-selpreview-body > div { overflow: hidden !important; }
-.ts-tpb-selpreview-body span.ts-tpb-status { display: block !important; padding: 0 16px !important; font-size: .75rem !important; }
-.ts-tpb-selpreview-formats { display: flex !important; flex-wrap: wrap !important; gap: 8px !important; padding: 8px 16px 16px !important; }
-.ts-tpb-selpreview-formats button.ts-tpb-format-pill { padding: 4px 10px !important; font-size: .75rem !important; gap: 6px !important; }
-.ts-tpb-selpreview-formats button.ts-tpb-format-pill svg { width: 14px !important; height: 14px !important; padding: 0 !important; background: none !important; }
-@media (prefers-reduced-motion: reduce) {
-  .ts-tpb-load, h1.ts-tpb-results-h1 { animation: none !important; }
-  .ts-tpb-load-step[data-active="true"] .ts-tpb-load-light { animation: none !important; }
-}
-
-/* Native Webflow lead form, parked outside the embed until the funnel opens. */
-.w-form:has(> form#toppie-lead-form) { display: none !important; }
-#ts-toppie .ts-tpb-lead-slot > .w-form:has(> form#toppie-lead-form) { display: block !important; margin: 32px 0 0 !important; }
-#ts-toppie #toppie-lead-form > label { display:block !important; margin:16px 0 8px !important; font-size:.65rem !important; letter-spacing:.16em !important; text-transform:uppercase !important; font-weight:500 !important; color:hsl(var(--tpb-muted-foreground)) !important; }
-#ts-toppie #toppie-lead-form > input:not([type=hidden]):not([type=submit]) { display:block !important; margin:0 !important; width:100% !important; height:auto !important; padding:12px 16px !important; background:hsl(var(--tpb-background)) !important; border:1px solid hsl(var(--tpb-border)) !important; border-radius:12px !important; font:inherit !important; font-size:.875rem !important; color:hsl(var(--tpb-foreground)) !important; }
-#ts-toppie #toppie-lead-form > input:not([type=submit]):focus { outline:2px solid hsl(var(--tpb-primary)/.35) !important; border-color:hsl(var(--tpb-primary)) !important; }
-#ts-toppie #toppie-lead-form > input[type=hidden] { display:none !important; }
-#ts-toppie #toppie-lead-form > input[type=submit] { width:100% !important; padding:14px 24px !important; margin-top:24px !important; border:0 !important; border-radius:999px !important; font:inherit !important; font-size:.875rem !important; font-weight:600 !important; background:hsl(var(--tpb-primary)) !important; color:hsl(var(--tpb-primary-foreground)) !important; cursor:pointer !important; white-space:normal !important; }
-#ts-toppie #toppie-lead-form > input[type=submit]:disabled { opacity:.65 !important; cursor:wait !important; }
-#ts-toppie .ts-tpb-lead-slot .w-form-fail { border-radius:12px !important; padding:12px !important; margin-top:12px !important; font-size:.875rem !important; }
-#ts-toppie .ts-tpb-brand-list { margin-top:8px !important; border:1px solid hsl(var(--tpb-background)/.2) !important; border-radius:16px !important; overflow:hidden !important; max-height:280px !important; overflow-y:auto !important; }
-#ts-toppie .ts-tpb-brand-list button { display:flex !important; justify-content:space-between !important; gap:12px !important; width:100% !important; padding:12px 16px !important; text-align:left !important; color:hsl(var(--tpb-background)) !important; border-bottom:1px solid hsl(var(--tpb-background)/.1) !important; }
-#ts-toppie .ts-tpb-brand-list button:hover,#ts-toppie .ts-tpb-brand-list button:focus { background:hsl(var(--tpb-background)/.12) !important; }
-#ts-toppie .ts-tpb-brand-list small { font-size:.75rem !important; opacity:.7 !important; }
-#ts-toppie .ts-tpb-brand-status { margin:8px 0 0 !important; color:hsl(var(--tpb-background)/.8) !important; font-size:.875rem !important; }
-#ts-toppie .ts-tpb-brand-list[hidden],#ts-toppie .ts-tpb-brand-status[hidden] { display:none !important; }
-#ts-toppie .ts-tpb-confirm-check { color:hsl(var(--tpb-primary)) !important; margin-top:32px !important; }
-#ts-toppie .ts-tpb-confirm-check svg { width:48px !important; height:48px !important; }
-#ts-toppie .ts-tpb-confirm-email { margin-top:16px !important; font-size:.875rem !important; font-weight:600 !important; overflow-wrap:anywhere !important; }
-
-#ts-toppie .ts-tpb-brand-list button[aria-selected="true"] { background:hsl(var(--tpb-background)/.16) !important; }
-#ts-toppie .ts-tpb-brand-list button span,#ts-toppie .ts-tpb-brand-list small { min-width:0 !important; overflow-wrap:anywhere !important; }
-#ts-toppie .ts-tpb-brand-list small { flex-shrink:0 !important; max-width:52% !important; text-align:right !important; }
-#ts-toppie .ts-tpb-brand-list .ts-tpb-brand-new { font-size:.875rem !important; }
-#ts-toppie .ts-tpb-opp-info { min-width:0 !important; }
-#ts-toppie .ts-tpb-opp-name,#ts-toppie .ts-tpb-profile-name { overflow-wrap:anywhere !important; }
-#ts-toppie .ts-tpb-market-empty,#ts-toppie .ts-tpb-results-note { padding:12px 0 !important; font-size:.875rem !important; color:hsl(var(--tpb-muted-foreground)) !important; }
-#ts-toppie .ts-tpb-selpreview-name { white-space:normal !important; overflow-wrap:anywhere !important; }
-#ts-toppie .ts-tpb-brand-status button { color:inherit !important; text-decoration:underline !important; cursor:pointer !important; }
+/* Invite-only and localization: isolated from the original marketing design. */
+.ts-tpb-languages{display:flex!important;align-items:center!important;gap:2px!important;flex-shrink:0!important;padding:3px!important;border:1px solid currentColor!important;border-radius:999px!important;font-size:12px!important;line-height:1!important;font-weight:600!important}
+.ts-tpb-languages a{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-width:26px!important;min-height:30px!important;padding:6px 5px!important;border-radius:999px!important;white-space:nowrap!important}
+.ts-tpb-languages a[aria-current="page"]{background:hsl(var(--tpb-primary))!important;color:white!important}
+.ts-tpb-languages a:hover:not([aria-current="page"]){background:hsl(var(--tpb-primary)/.12)!important}
+.ts-tpb-nav[data-tpb-tone="dark"][data-tpb-scrolled="true"]:not([data-tpb-menu-open="true"]) .ts-tpb-languages a:hover:not([aria-current="page"]){background:rgba(255,255,255,.16)!important}
+.ts-tpb-nav-panel[aria-hidden="true"]{visibility:hidden!important}
+@media(max-width:1199px){.ts-tpb-nav-links{display:none!important}.ts-tpb-nav-toggle{display:inline-flex!important}.ts-tpb-nav-panel{display:block!important}}
+@media(max-width:640px){.ts-tpb-nav-logo{gap:6px!important;margin-right:6px!important}.ts-tpb-nav-icon{width:32px!important;height:32px!important}.ts-tpb-nav-logo-word{height:20px!important}.ts-tpb-nav-actions{gap:6px!important}.ts-tpb-nav-actions a.ts-tpb-nav-contact,.ts-tpb-nav-actions a.ts-tpb-nav-signin{display:none!important}.ts-tpb-nav[data-tpb-scrolled="true"] .ts-tpb-nav-bar,.ts-tpb-nav[data-tpb-menu-open="true"] .ts-tpb-nav-bar{max-width:calc(100% - 16px)!important;padding:10px 12px!important}}
+.ts-tpb-invite{margin:44px 0 0!important;padding:clamp(22px,4vw,40px)!important;border:1px solid rgba(255,255,255,.25)!important;border-radius:24px!important;background:rgba(255,255,255,.07)!important;max-width:680px!important}
+@media(min-width:640px){.ts-tpb-invite{margin-left:25%!important}}
+.ts-tpb-invite h3{font-size:clamp(1.25rem,3vw,1.8rem)!important;line-height:1.2!important;color:hsl(var(--tpb-background))!important;margin:0 0 12px!important}
+.ts-tpb-invite p{color:hsl(var(--tpb-background)/.8)!important;max-width:44rem!important}
+.ts-tpb-invite .ts-tpb-btn{margin-top:24px!important}
+.ts-tpb-invite p.ts-tpb-invite-note{margin-top:18px!important;font-size:.875rem!important;color:hsl(var(--tpb-background)/.75)!important}
+.ts-tpb-explore .ts-tpb-explore-h2 .ts-tpb-gradient{white-space:normal!important;overflow-wrap:anywhere!important}
+.ts-tpb[lang="es"] .ts-tpb-h1,.ts-tpb[lang="pt-BR"] .ts-tpb-h1{font-size:clamp(2.35rem,5.4vw,3.75rem)!important}
+.ts-tpb-footer-legal{margin-left:auto!important;font-size:14px!important;font-weight:600!important;color:hsl(var(--tpb-background))!important;text-decoration:underline!important;text-underline-offset:4px!important}
+@media(max-width:639px){.ts-tpb-footer-legal{margin-left:0!important}.ts-tpb-footer-tagline{flex:1 1 190px!important}.ts-tpb-invite .ts-tpb-btn{max-width:100%!important}.ts-tpb-nav-bar{gap:0!important}}
+/* The obsolete native lead form is not part of the invite-only site. */
+form#toppie-lead-form{display:none!important}
 </style>
 <!-- ════════ END PART 3 of 5 ════════ -->
-<!-- ════════ PART 4 of 5 · JS · 9,727 chars ════════ -->
+<!-- ════════ PART 4 of 5 · JS (original motion/navigation) · 10085 chars ════════ -->
 <script>
 (function () {
   'use strict';
@@ -1188,529 +923,21 @@ button.ts-tpb-selpreview-head { display: flex !important; align-items: center !i
 })();
 </script>
 <!-- ════════ END PART 4 of 5 ════════ -->
-<!-- ════════ PART 5 of 5 · JS (continued) · 41,984 chars ════════ -->
-<!-- Same page, split only because the JS bundle outgrew one 50,000-char Embed — paste
-     straight after PART 4's script, in order. Re-declares its own root/helpers and its
-     own ready-guard (data-tpb-ready-p5) since each <script> tag is a separate scope and
-     PART 4 already consumed the shared data-tpb-ready flag on root. See CLAUDE.md
-     "CSS and JS split freely". -->
+<!-- ════════ PART 5 of 5 · JS (language and footer; no public funnel) · 823 chars ════════ -->
 <script>
-(function () {
+(function(){
   'use strict';
-  var root = document.getElementById('ts-toppie');
-  if (!root || root.hasAttribute('data-tpb-ready-p5')) return;
-  root.setAttribute('data-tpb-ready-p5', '');
-
-  var motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  var reduced = function () { return motion.matches; };
-  var one = function (s, scope) { return (scope || root).querySelector(s); };
-  var all = function (s, scope) { return Array.from((scope || root).querySelectorAll(s)); };
-
-  /* ---------------------------------------------------------------------
-   * Explore form: website field + market picker. Submitting opens the
-   * in-page Discover flow (QA task 08): mapping-your-network loading,
-   * ranked opportunity results with selection, then account creation or
-   * existing-account sign-in that carries the chosen opportunities along.
-   * Mirrors the Lovable /brands/discover + /brands/signup demo journey;
-   * sample inventory only — no live backend is invented here.
-   * ------------------------------------------------------------------- */
-  var tpbFlow = (function discoverFlow() {
-    var ASSETS = 'https://id-preview--f8dd8aba-8e04-4884-9025-7fa16ea06148.lovable.app/__l5e/assets-v1/';
-    var LOADING_VIDEO = ASSETS + 'e37a536d-ac6a-4e45-82ef-52fb4c1c3dfe/toppie_loading.mp4';
-    var RUN_VIDEO = ASSETS + 'c58c74d1-e60c-4c87-b4d4-bb95b15b32d4/toppie_running.mp4';
-    var ICON_VIDEO = ASSETS + '0eb8677a-22a1-4880-a06f-78a2a96553cb/toppie_icon_head.mp4';
-    var LOGO_SVG = ASSETS + 'e1d9bcc6-cf25-4934-bb46-2cd38a20f955/logo_toppie.svg';
-    var FORMAT_ART = {
-      'Sponsored Products': ASSETS + 'a46d8c2f-c407-4d55-965c-0958911aba9b/format_products.png',
-      'Sponsored Brands': ASSETS + '9192af60-dd70-4aaf-b789-cc38ce67884e/format_brands.png',
-      'Banners': ASSETS + 'd4109446-33a4-4b75-87f1-17f15e9e0f28/format_display.png'
-    };
-    var CATEGORIES = ['Beauty & Personal Care', 'Grocery & Beverage', 'Home & Living', 'Electronics', 'Fashion & Apparel', 'Health & Wellness', 'Pet Supplies', 'Sports & Outdoors'];
-    var MARKETS = ['All markets', 'Brazil', 'Mexico', 'United States', 'Australia', 'Europe'];
-    var STATUS_LABEL = { available: 'Available', eligibility: 'Eligibility check required', coming_soon: 'Coming soon', unavailable: 'Not available for this brand' };
-    // No sample inventory or brand classification in the published funnel.
-    // Populated only by the grouped markets returned by Berni's read-only brand-search API.
-    var OPPS = [];
-    var LOAD_STEPS = ['Finding your brand', 'Preparing your brand profile', 'Matching markets and categories', 'Checking available inventory'];
-
-    var session = null;
-    var layer = null, layerBody = null;
-    var returnFocus = null, scrollStyles = null;
-    var loadTimer = 0;
-    var nativeWrapper = null, nativeMarker = null, leadObserver = null, leadPending = false;
-
-    function esc(s) {
-      return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
-        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-      });
-    }
-    function normalizeWebsite(value) {
-      var raw = (value || '').trim().toLowerCase();
-      if (!raw) return null;
-      try {
-        var url = new URL(/^https?:\/\//.test(raw) ? raw : ('https://' + raw));
-        var host = url.hostname.replace(/^www\./, '');
-        if (!/^([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/.test(host)) return null;
-        return host;
-      } catch (_) { return null; }
-    }
-    function countryName(code) {
-      try { return new Intl.DisplayNames(['en'],{type:'region'}).of(code)||code; } catch (_) { return code; }
-    }
-    var EUROPE_CODES = 'AL AD AT BE BA BG BY CH CY CZ DE DK EE ES FI FR GB GR HR HU IE IS IT LI LT LU LV MC MD ME MK MT NL NO PL PT RO RS SE SI SK SM TR UA VA XK'.split(' ');
-    function inMarket(o, preference) {
-      if(preference==='All markets')return true;
-      if(preference==='Europe')return EUROPE_CODES.indexOf(o.country)!==-1;
-      return ({Brazil:'BR',Mexico:'MX','United States':'US',Australia:'AU'})[preference]===o.country;
-    }
-    function matchOpps() { return OPPS.filter(function(o){return inMarket(o,session.brand.market);}); }
-    function oppById(id) { for (var i = 0; i < OPPS.length; i++) if (OPPS[i].id === id) return OPPS[i]; return null; }
-
-    var FLAGS = {
-      'Brazil': '<rect width="24" height="24" fill="#009C3B"/><path d="M2 12 12 5 22 12 12 19Z" fill="#FFDF00"/><circle cx="12" cy="12" r="4.2" fill="#002776"/>',
-      'Mexico': '<rect width="8" height="24" fill="#006847"/><rect x="8" width="8" height="24" fill="#fff"/><rect x="16" width="8" height="24" fill="#CE1126"/><circle cx="12" cy="12" r="2" fill="#8C5A2B"/>',
-      'United States': '<rect width="24" height="24" fill="#fff"/><rect y="0" width="24" height="1.85" fill="#B22234"/><rect y="3.7" width="24" height="1.85" fill="#B22234"/><rect y="7.4" width="24" height="1.85" fill="#B22234"/><rect y="11.1" width="24" height="1.85" fill="#B22234"/><rect y="14.8" width="24" height="1.85" fill="#B22234"/><rect y="18.5" width="24" height="1.85" fill="#B22234"/><rect y="22.2" width="24" height="1.8" fill="#B22234"/><rect width="12" height="13" fill="#3C3B6E"/>',
-      'Australia': '<rect width="24" height="24" fill="#012169"/><path d="M0 0 12 12M12 0 0 12" stroke="#fff" stroke-width="2"/><path d="M6 0v12M0 6h12" stroke="#E4002B" stroke-width="2"/><circle cx="18" cy="16" r="1.3" fill="#fff"/><circle cx="6" cy="18" r="1.6" fill="#fff"/>',
-      'Europe': '<rect width="24" height="24" fill="#003399"/><circle cx="18" cy="12" r=".9" fill="#FC0"/><circle cx="17.2" cy="15" r=".9" fill="#FC0"/><circle cx="15" cy="17.2" r=".9" fill="#FC0"/><circle cx="12" cy="18" r=".9" fill="#FC0"/><circle cx="9" cy="17.2" r=".9" fill="#FC0"/><circle cx="6.8" cy="15" r=".9" fill="#FC0"/><circle cx="6" cy="12" r=".9" fill="#FC0"/><circle cx="6.8" cy="9" r=".9" fill="#FC0"/><circle cx="9" cy="6.8" r=".9" fill="#FC0"/><circle cx="12" cy="6" r=".9" fill="#FC0"/><circle cx="15" cy="6.8" r=".9" fill="#FC0"/><circle cx="17.2" cy="9" r=".9" fill="#FC0"/>'
-    };
-    function flag(market) {
-      if (!FLAGS[market]) return icon('map-pin', 'ts-tpb-flag');
-      return '<svg viewBox="0 0 24 24" role="img" aria-label="' + esc(market) + ' flag" class="ts-tpb-flag"><defs><clipPath id="tpbf-' + esc(market.replace(/\s/g, '')) + '"><circle cx="12" cy="12" r="12"/></clipPath></defs><g clip-path="url(#tpbf-' + esc(market.replace(/\s/g, '')) + ')">' + FLAGS[market] + '</g></svg>';
-    }
-    var ICON_PATHS = {
-      'chevron-right': '<path d="m9 18 6-6-6-6"/>',
-      'chevron-left': '<path d="m15 18-6-6 6-6"/>',
-      'chevron-down': '<path d="m6 9 6 6 6-6"/>',
-      'check': '<path d="M20 6 9 17l-5-5"/>',
-      'pencil': '<path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/>',
-      'globe': '<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>',
-      'tag': '<path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/>',
-      'map-pin': '<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',
-      'shopping-bag': '<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>',
-      'badge-check': '<path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/>',
-      'monitor-smartphone': '<path d="M18 8V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h8"/><path d="M10 19v-3.96 3.15"/><path d="M7 19h5"/><rect width="6" height="10" x="16" y="12" rx="2"/>',
-      'zap': '<path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>',
-      'network': '<rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/>',
-      'droplets': '<path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z"/><path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97"/>',
-      'sparkles': '<path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/>',
-      'gift': '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/>',
-      'package': '<path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.3 7 8.7 5 8.7-5"/>',
-      'google': '<path d="M21.35 11.1H12v2.9h5.35c-.5 2.5-2.6 3.9-5.35 3.9a6 6 0 1 1 0-12c1.5 0 2.9.55 3.95 1.45l2.2-2.2A9 9 0 1 0 12 21c5.2 0 8.85-3.65 8.85-8.8 0-.4-.05-.75-.1-1.1z" fill="currentColor" stroke="none"/>'
-    };
-    function icon(name, cls) {
-      return '<svg class="' + (cls || '') + '" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICON_PATHS[name] + '</svg>';
-    }
-    function formatIconName(f) {
-      if (/brand/i.test(f)) return 'badge-check';
-      if (/banner|display/i.test(f)) return 'monitor-smartphone';
-      if (/video/i.test(f)) return 'zap';
-      if (/offsite/i.test(f)) return 'network';
-      return 'shopping-bag';
-    }
-    var FORMAT_INFO = {
-      'Sponsored Products': 'Promote individual products directly in search results and category pages, alongside other listings.',
-      'Sponsored Listings': 'Promoted spots for your items inside the app\u2019s listings and search.',
-      'Sponsored Brands': 'Showcase your brand and featured products together in one ad, with your logo, a headline, and custom imagery.',
-      'Banners': 'Promote a launch, offer, or seasonal campaign with a visual ad on the homepage, in search results, or on category pages.',
-      'Video': 'Short video ads that play inside the shopping experience.',
-      'Offsite': 'Reach the retailer\u2019s shoppers on other sites and social channels.'
-    };
-    function formatPill(f, big) {
-      var art = FORMAT_ART[f];
-      var tip = '<span class="ts-tpb-tip" role="tooltip">' +
-        (art ? '<img src="' + art + '" alt="' + esc(f) + ' example" loading="lazy">' : '<span class="ts-tpb-tip-fallback">' + icon(formatIconName(f)) + '</span>') +
-        '<span class="ts-tpb-tip-title">' + esc(f) + '</span>' +
-        '<span class="ts-tpb-tip-desc">' + esc(FORMAT_INFO[f] || 'An ad placement available on this destination.') + '</span></span>';
-      return '<span class="ts-tpb-pillwrap' + (big ? ' ts-tpb-pillwrap-lg' : '') + '">' +
-        '<button type="button" class="ts-tpb-format-pill">' + icon(formatIconName(f)) + esc(f) + '</button>' + tip + '</span>';
-    }
-    function statusSpan(o) {
-      return '<span class="ts-tpb-status' + (o.status === 'available' ? ' ts-tpb-status-avail' : '') + '">' + esc(STATUS_LABEL[o.status]) + '</span>';
-    }
-
-    /* ----- flow chrome ----- */
-    function ensureLayer() {
-      if (layer) return layer;
-      layer = document.createElement('div');
-      layer.className = 'ts-tpb-flow';
-      layer.setAttribute('role', 'dialog');
-      layer.setAttribute('aria-modal', 'true');
-      layer.hidden = true;
-      layer.innerHTML =
-        '<div class="ts-tpb-flow-scroll">' +
-          '<div class="ts-tpb-flow-top">' +
-            '<a href="/" class="ts-tpb-nav-logo" aria-label="Toppie home">' +
-              '<img class="ts-tpb-nav-logo-word" src="' + LOGO_SVG + '" alt="Toppie">' +
-            '</a>' +
-            '<button type="button" class="ts-tpb-flow-close" data-tpb-flow-close aria-label="Close and return to the page">' + icon('chevron-left') + 'Back to Toppie</button>' +
-          '</div>' +
-          '<div class="ts-tpb-flow-body" data-tpb-flow-body></div>' +
-        '</div>';
-      root.appendChild(layer);
-      layerBody = one('[data-tpb-flow-body]', layer);
-      one('[data-tpb-flow-close]', layer).addEventListener('click', closeFlow);
-      document.addEventListener('keydown', function (event) {
-        if (event.key === 'Escape' && layer && !layer.hidden) { event.preventDefault(); closeFlow(); }
-      });
-      // The landing hash belongs to the page, not the mock account dialog.
-      // Browser navigation must dismiss the overlay without forcing another scroll.
-      window.addEventListener('popstate', closeFlow);
-      window.addEventListener('hashchange', closeFlow);
-      return layer;
-    }
-    function openFlow(html, theme, hideTop) {
-      ensureLayer();
-      if (layer.hidden) {
-        if (!returnFocus) returnFocus = document.activeElement;
-        scrollStyles = [document.documentElement,document.body].map(function(el){return [el,el.style.getPropertyValue('overflow'),el.style.getPropertyPriority('overflow')];});
-      }
-      clearTimeout(loadTimer);
-      layer.className = 'ts-tpb-flow' + (theme ? ' ' + theme : '');
-      parkLeadForm();
-      layerBody.innerHTML = html;
-      layer.hidden = false;
-      /* The signup screen (QA follow-up, 27 Nov: "two different back" controls) has its
-         own single Back button, matching the Lovable /brands/signup page exactly (no
-         site header there at all) — the shared flow-top bar is for the loading/results
-         screens, which stand in for pages that do have the full site nav in source.
-         Showing both on signup duplicated back/close controls, so hide flow-top there. */
-      one('.ts-tpb-flow-top', layer).hidden = !!hideTop;
-      document.documentElement.style.overflow = 'hidden';
-      document.body.style.overflow = 'hidden';
-      one('.ts-tpb-flow-scroll', layer).scrollTop = 0;
-      var focusTarget = one('[data-tpb-autofocus]', layerBody) || (hideTop ? null : one('[data-tpb-flow-close]', layer));
-      if (focusTarget) focusTarget.focus();
-    }
-    function closeFlow(event) {
-      if (!layer || layer.hidden || leadPending) return;
-      var navigating = event && (event.type === 'popstate' || event.type === 'hashchange');
-      clearTimeout(loadTimer);
-      layer.hidden = true;
-      parkLeadForm();
-      layerBody.innerHTML = '';
-      if (scrollStyles) scrollStyles.forEach(function(entry){if(entry[1]) entry[0].style.setProperty('overflow',entry[1],entry[2]);else entry[0].style.removeProperty('overflow');});
-      scrollStyles = null;
-      var focusTarget = returnFocus;
-      returnFocus = null;
-      if (!focusTarget || !focusTarget.isConnected || focusTarget.hasAttribute('data-tpb-nav-close') || !focusTarget.getClientRects().length) focusTarget = one('[data-tpb-nav-toggle]');
-      if (focusTarget && focusTarget.getClientRects().length) focusTarget.focus({preventScroll:true});
-      if (!navigating) {
-        var explore = one('#ts-tpb-explore');
-        if (explore) explore.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' });
-      }
-    }
-
-    /* ----- step 1 · mapping your network ----- */
-    function showLoading() {
-      var stepsHtml = LOAD_STEPS.map(function (label, i) {
-        return '<li class="ts-tpb-load-step" data-tpb-load-step="' + i + '" data-lit="false" data-active="false">' +
-          '<span class="ts-tpb-load-light" aria-hidden="true"><span class="ts-tpb-load-dot"></span><span class="ts-tpb-load-check">' + icon('check') + '</span></span>' +
-          '<span class="ts-tpb-load-label">' + esc(label) + '</span></li>';
-      }).join('');
-      openFlow(
-        '<div class="ts-tpb-load">' +
-          '<div class="ts-tpb-load-head">' +
-            '<span class="ts-tpb-load-video"><video src="' + LOADING_VIDEO + '" muted playsinline autoplay loop preload="auto" aria-label="Toppie running"></video></span>' +
-            '<h1 class="ts-tpb-load-h1"><span>Mapping your</span><span>network\u2026 <span class="ts-tpb-gradient">' + esc(session.brand.name) + '</span></span></h1>' +
-          '</div>' +
-          '<ol class="ts-tpb-load-steps" aria-label="Discovery progress">' + stepsHtml + '</ol>' +
-          '<p class="ts-tpb-load-note">We\u2019ll prepare an editable brand profile for your brand.</p>' +
-        '</div>', 'ts-tpb-flow-dark');
-      var video = one('video', layerBody);
-      if (video && reduced()) video.pause();
-      var step = 0;
-      function paint() {
-        all('[data-tpb-load-step]', layerBody).forEach(function (li) {
-          var i = Number(li.getAttribute('data-tpb-load-step'));
-          li.setAttribute('data-lit', String(i <= step));
-          li.setAttribute('data-active', String(i === step));
-        });
-      }
-      paint();
-      function advance() {
-        step++;
-        if (step >= LOAD_STEPS.length) { showResults(); return; }
-        paint();
-        loadTimer = setTimeout(advance, 650);
-      }
-      loadTimer = setTimeout(advance, 650);
-    }
-
-    /* ----- step 2 · grouped commerce opportunities ----- */
-    function showResults() {
-      var b=session.brand,opps=matchOpps(),visible=session.showAll?opps:opps.slice(0,5);
-      var rows=visible.map(function(o){
-        var sel=session.selected.indexOf(o.id)!==-1;
-        return '<li class="ts-tpb-opp"><div class="ts-tpb-opp-info"><div class="ts-tpb-opp-meta"><span class="ts-tpb-opp-market">'+flag(o.market)+esc(o.market)+'</span></div>'+
-          '<h3 class="ts-tpb-opp-name">'+esc(o.destination)+'</h3></div>'+
-          '<button type="button" class="ts-tpb-btn '+(sel?'ts-tpb-btn-primary':'ts-tpb-btn-outline')+' ts-tpb-opp-select" data-tpb-select="'+esc(o.id)+'" aria-pressed="'+sel+'">'+(sel?icon('check')+'Selected':'Select '+icon('chevron-right'))+'</button></li>';
-      }).join('');
-      var moreBtn=(!session.showAll&&opps.length>5)||(b.market!=='All markets'&&OPPS.some(function(o){return !inMarket(o,b.market);}))
-        ?'<button type="button" class="ts-tpb-more" data-tpb-more>Explore More Opportunities '+icon('chevron-right')+'</button>':'';
-      var profileDetails='<div class="ts-tpb-profile-row"><dt>Market</dt><dd>'+icon('globe')+'<span>'+esc(b.market)+'</span></dd></div>';
-      var profileEdit='<label class="ts-tpb-profile-field"><span>Target market</span><select data-tpb-edit="market">'+MARKETS.map(function(m){return '<option'+(m===b.market?' selected':'')+'>'+esc(m)+'</option>';}).join('')+'</select></label>';
-      openFlow('<div class="ts-tpb-results"><div class="ts-tpb-results-main"><h1 class="ts-tpb-results-h1"><span>Your next customers are</span><span class="ts-tpb-gradient">closer than you think.</span></h1>'+
-        '<div class="ts-tpb-results-bar"><h2>'+opps.length+' '+(opps.length===1?'opportunity':'opportunities')+(b.market==='All markets'?' across all markets':' in '+esc(b.market))+'</h2><span data-tpb-sel-count>'+session.selected.length+' selected</span></div>'+
-        '<p class="ts-tpb-results-note">Select the commerce opportunities you are interested in. The Toppie team will confirm details with you.</p>'+
-        '<ul class="ts-tpb-opps" data-tpb-opps>'+rows+'</ul>'+(opps.length?'':'<p class="ts-tpb-market-empty">No matching opportunities in this market. Explore all markets or contact the Toppie team.</p>')+
-        '<div class="ts-tpb-results-foot"><div>'+moreBtn+'</div><button type="button" class="ts-tpb-btn ts-tpb-btn-primary" data-tpb-start-advertising>Start Advertising '+icon('chevron-right')+'</button></div></div>'+
-        '<aside class="ts-tpb-profile" aria-label="Brand profile" data-editing="false"><div class="ts-tpb-profile-head"><p>Your brand profile</p><button type="button" class="ts-tpb-profile-editbtn" data-tpb-profile-edit aria-label="Edit brand profile">'+icon('pencil','ts-tpb-ico-pencil')+icon('check','ts-tpb-ico-check')+'</button></div><h2 class="ts-tpb-profile-name" data-tpb-profile-name>'+esc(b.name)+'</h2><dl class="ts-tpb-profile-details" data-tpb-profile-details>'+profileDetails+'</dl><div class="ts-tpb-profile-editfields" data-tpb-profile-editfields hidden>'+profileEdit+'</div><p class="ts-tpb-profile-note">Please check and edit these details.</p></aside></div>');
-      wireResults();
-    }
-    function refreshResults() {
-      var scroll=one('.ts-tpb-flow-scroll',layer).scrollTop;showResults();one('.ts-tpb-flow-scroll',layer).scrollTop=scroll;
-    }
-    function wireResults() {
-      all('[data-tpb-select]',layerBody).forEach(function(btn){
-        btn.addEventListener('click',function(){var id=btn.getAttribute('data-tpb-select'),i=session.selected.indexOf(id);if(i===-1)session.selected.push(id);else session.selected.splice(i,1);refreshResults();});
-      });
-      var more=one('[data-tpb-more]',layerBody);
-      if(more)more.addEventListener('click',function(){if(!session.showAll&&matchOpps().length>5)session.showAll=true;else{session.brand.market='All markets';session.showAll=false;}refreshResults();});
-      var start=one('[data-tpb-start-advertising]',layerBody);if(start)start.addEventListener('click',function(){showSignup(true);});
-      var aside=one('.ts-tpb-profile',layerBody),editBtn=one('[data-tpb-profile-edit]',layerBody),details=one('[data-tpb-profile-details]',layerBody),fields=one('[data-tpb-profile-editfields]',layerBody);
-      editBtn.addEventListener('click',function(){var editing=aside.getAttribute('data-editing')!=='true';aside.setAttribute('data-editing',String(editing));editBtn.setAttribute('aria-label',editing?'Done editing brand profile':'Edit brand profile');details.hidden=editing;fields.hidden=!editing;});
-      one('[data-tpb-edit="market"]',layerBody).addEventListener('change',function(e){session.brand.market=e.target.value;session.showAll=false;refreshResults();});
-    }
-
-    /* ----- step 3 · native Webflow sales lead ----- */
-    function parkLeadForm() {
-      if (leadObserver) { leadObserver.disconnect(); leadObserver = null; }
-      if (nativeWrapper && nativeMarker && nativeMarker.parentNode && nativeWrapper.parentNode !== nativeMarker.parentNode) {
-        nativeMarker.parentNode.insertBefore(nativeWrapper, nativeMarker.nextSibling);
-      }
-    }
-    function nativeLeadForm() {
-      var f = document.getElementById('toppie-lead-form');
-      if (!f) return null;
-      nativeWrapper = f.closest('.w-form');
-      if (!nativeWrapper) return null;
-      if (!nativeMarker) {
-        nativeMarker = document.createComment('Toppie native lead form home');
-        nativeWrapper.parentNode.insertBefore(nativeMarker, nativeWrapper);
-      }
-      return f;
-    }
-    function signupShell(content) {
-      return '<div class="ts-tpb-signup"><div class="ts-tpb-signup-left">' +
-        '<button type="button" class="ts-tpb-signup-back" data-tpb-signup-back>' + icon('chevron-left') + 'Back</button>' +
-        '<div class="ts-tpb-signup-card"><div class="ts-tpb-signup-brand"><video src="' + ICON_VIDEO + '" muted playsinline preload="auto" aria-hidden="true"></video><img src="' + LOGO_SVG + '" alt="Toppie"></div>' +
-        content + '</div><p class="ts-tpb-signup-foot">New to Toppie? <button type="button" class="ts-tpb-signup-footlink" data-tpb-signup-explore>Explore opportunities first</button></p></div>' +
-        '<div class="ts-tpb-signup-right" aria-hidden="true"><div class="ts-tpb-signup-video"><video src="' + RUN_VIDEO + '" muted playsinline autoplay loop preload="auto"></video></div></div></div>';
-    }
-    function wireSignupChrome(back) {
-      one('[data-tpb-signup-back]', layerBody).addEventListener('click', function(){if (!leadPending) back();});
-      one('[data-tpb-signup-explore]', layerBody).addEventListener('click', closeFlow);
-      all('[data-tpb-selpreview-toggle]', layerBody).forEach(function(btn){
-        btn.addEventListener('click', function(){
-          var item = btn.closest('.ts-tpb-selpreview-item'), open = item.getAttribute('data-open') !== 'true';
-          item.setAttribute('data-open', String(open)); btn.setAttribute('aria-expanded', String(open));
-        });
-      });
-      var video = one('.ts-tpb-signup-brand video', layerBody);
-      if(video && !reduced()) { var p=video.play(); if(p && p.catch)p.catch(function(){}); }
-      var side=one('.ts-tpb-signup-video video',layerBody); if(side&&reduced()) side.pause();
-    }
-    function showSignup(fromResults) {
-      var b=session.brand, count=session.selected.length;
-      var selectedLabel=count===1?'your opportunity':'your '+count+' opportunities';
-      var isUnknown=b.status==='not_found'||b.status==='new_brand';
-      var head = count
-        ? '<h1 class="ts-tpb-signup-h1">Create your account to keep <span class="ts-tpb-gradient">'+esc(selectedLabel)+'.</span></h1>'+selectedPreview()+
-          '<p class="ts-tpb-signup-sub">Your selected commerce opportunities will be included in your request to the Toppie sales team.</p>'
-        : isUnknown
-          ? '<h1 class="ts-tpb-signup-h1">We&#39;d love to get to know <span class="ts-tpb-gradient">'+esc(b.name)+'.</span></h1><p class="ts-tpb-signup-sub">We don&#39;t know enough about your brand yet to show you the right opportunities. Leave your details and the Toppie team will reach out to understand your business in depth and guide you personally.</p>'
-          : '<h1 class="ts-tpb-signup-h1">Your next stage of growth <span class="ts-tpb-gradient">starts here.</span></h1><p class="ts-tpb-signup-sub">More places to sell. More customers to win.</p>';
-      openFlow(signupShell(head+'<div class="ts-tpb-lead-slot" data-tpb-lead-slot></div><p class="ts-tpb-signup-error" role="alert" data-tpb-lead-error hidden></p><a class="ts-tpb-signup-existing" href="https://app.topsort.com/" target="_blank" rel="noopener">Sign in to an existing Topsort account '+icon('chevron-right')+'</a>'),'ts-tpb-flow-card',true);
-      wireSignupChrome(function(){if(fromResults&&OPPS.length)showResults();else closeFlow();});
-      var f=nativeLeadForm(), slot=one('[data-tpb-lead-slot]',layerBody), err=one('[data-tpb-lead-error]',layerBody);
-      function fail(text){err.textContent=text;err.hidden=false;}
-      if(!f){fail('The contact form is temporarily unavailable. Please try again later.');return;}
-      var done=nativeWrapper.querySelector('.w-form-done'), error=nativeWrapper.querySelector('.w-form-fail');
-      var name=f.querySelector('#toppie-lead-name'), email=f.querySelector('#toppie-lead-email'), company=f.querySelector('#toppie-lead-company'), submit=f.querySelector('[type=submit]');
-      var fields=['brand','market','status','matches','opportunities'];
-      if(!done||!error||!name||!email||!company||!submit||fields.some(function(k){return !f.querySelector('#toppie-lead-'+k);})){
-        fail('The contact form is temporarily unavailable. Please try again later.');return;
-      }
-      slot.appendChild(nativeWrapper);
-      f.reset(); f.style.display=''; done.style.display='none'; error.style.display='none'; submit.disabled=false;
-      name.required=true;email.required=true;company.required=true;name.autocomplete='name';email.autocomplete='email';company.autocomplete='organization';
-      name.placeholder='Your name';email.placeholder='you@yourcompany.com';company.placeholder='Your company';company.value=b.name||'';
-      var labels=Array.from(f.querySelectorAll('label'));
-      var nameLabel=labels.find(function(l){return l.textContent.trim()==='Full name';});
-      var emailLabel=labels.find(function(l){return l.textContent.trim()==='Work email';});
-      var companyLabel=labels.find(function(l){return l.textContent.trim()==='Company';});
-      if(nameLabel)nameLabel.htmlFor=name.id;
-      if(emailLabel)emailLabel.htmlFor=email.id;
-      if(companyLabel){companyLabel.htmlFor=company.id; if(emailLabel){f.insertBefore(companyLabel,emailLabel);f.insertBefore(company,emailLabel);}}
-      fields.forEach(function(k){var el=f.querySelector('#toppie-lead-'+k);el.type='hidden';});
-      function setContext(){
-        var values={brand:b.name||'',market:b.market||'',status:b.status||'unavailable',matches:(b.markets||[]).map(function(m){return m.label+' ['+m.key+']';}).join('; '),opportunities:JSON.stringify(session.selected.map(oppById).filter(Boolean).map(function(o){return {key:o.id,label:o.destination,category:o.category,country:o.country};}))};
-        fields.forEach(function(k){f.querySelector('#toppie-lead-'+k).value=values[k];});
-      }
-      setContext();
-      var submitLabel=count?'Request account':'Contact Toppie sales';
-      submit.value=submitLabel;
-      var contact=null;
-      f.onsubmit=function(e){
-        if(leadPending){e.preventDefault();e.stopImmediatePropagation();return;}
-        [name,email,company].forEach(function(input){input.value=input.value.trim();});
-        if(!f.checkValidity()){e.preventDefault();e.stopImmediatePropagation();f.reportValidity();return;}
-        // The native Webflow delegated handler owns the POST and its success/error.
-        // Prevent an accidental direct navigation if the runtime is unavailable.
-        if(!window.Webflow||!window.jQuery){e.preventDefault();e.stopImmediatePropagation();fail('The contact form is temporarily unavailable. Please try again later.');return;}
-        setContext();err.hidden=true;error.style.display='none';contact={name:name.value,email:email.value};leadPending=true;
-        e.preventDefault();
-      };
-      leadObserver=new MutationObserver(function(){
-        if(!leadPending||!contact)return;
-        if(window.getComputedStyle(done).display!=='none'){
-          leadPending=false;var sent=contact;contact=null;showLeadConfirmation(sent);
-        }else if(window.getComputedStyle(error).display!=='none'){
-          leadPending=false;contact=null;
-          submit.disabled=false;submit.value=submitLabel;
-        }
-      });
-      leadObserver.observe(done,{attributes:true,attributeFilter:['style','class','hidden']});
-      leadObserver.observe(error,{attributes:true,attributeFilter:['style','class','hidden']});
-      name.focus({preventScroll:true});
-    }
-    function showLeadConfirmation(contact){
-      var first=contact.name.split(/\s+/)[0];
-      openFlow(signupShell('<div class="ts-tpb-confirm-check">'+icon('check')+'</div><h1 class="ts-tpb-signup-h1">Your next stage of growth <span class="ts-tpb-gradient">starts here, '+esc(first)+'.</span></h1><p class="ts-tpb-signup-sub">The Toppie sales team will be in touch as soon as possible to understand your goals and offer you a more personalized solution to help your business grow.</p><p class="ts-tpb-confirm-email">'+esc(contact.email)+'</p>'+selectedPreview(true)+'<div class="ts-tpb-signup-actions"><button type="button" class="ts-tpb-btn ts-tpb-btn-primary ts-tpb-btn-block" data-tpb-confirm-home>Back to Toppie home '+icon('chevron-right')+'</button></div><a class="ts-tpb-signup-existing" href="https://app.topsort.com/" target="_blank" rel="noopener">Sign in to an existing Topsort account '+icon('chevron-right')+'</a>'),'ts-tpb-flow-card',true);
-      wireSignupChrome(closeFlow);
-      one('[data-tpb-confirm-home]',layerBody).addEventListener('click',closeFlow);
-    }
-    function selectedPreview(allOpen) {
-      var items=session.selected.map(oppById).filter(Boolean);if(!items.length)return '';
-      return '<ul class="ts-tpb-selpreview">'+items.map(function(o){
-        return '<li class="ts-tpb-selpreview-item" data-open="true"><div class="ts-tpb-selpreview-head" style="display:flex;align-items:center;gap:12px;padding:12px 16px"><span class="ts-tpb-selpreview-name">'+esc(o.destination)+'</span><span class="ts-tpb-selpreview-market">'+flag(o.market)+esc(o.market)+'</span></div></li>';
-      }).join('')+'</ul>';
-    }
-
-    /* Berni's 9 Dec contract: GET /public/toppie/brand-search?q=... .
-       Markets are grouped by category/country; never infer retailer names, availability,
-       product types or ad formats. No origin/host is guessed. */
-    function start(brand,market,status,hit) {
-      OPPS=(hit?hit.markets:[]).map(function(m){return {id:m.key,destination:m.label,category:m.category,country:m.country,market:countryName(m.country)};});
-      session={brand:{name:brand,market:market,status:status,markets:hit?hit.markets:[]},selected:[],showAll:false};
-      if(status==='matched'&&OPPS.length)showResults();else showSignup(false);
-    }
-    return {start:start,close:closeFlow};
-  })();
-
-  (function exploreForm(){
-    var form=one('[data-tpb-form]');if(!form)return;
-    var input=one('#ts-tpb-site',form),error=one('[data-tpb-form-error]',form),marketsWrap=one('[data-tpb-markets]',form),list=one('#toppie-brand-suggestions',form),status=one('[data-tpb-brand-status]',form);
-    var market='All markets',hits=[],picked=null,lastQuery='',lookup='unavailable',hasMore=false,timer=0,controller=null,seq=0,active=-1,pending=null,retryAt=0;
-    function announce(message){status.textContent=message;status.hidden=!message;}
-    function hideList(){list.hidden=true;input.setAttribute('aria-expanded','false');input.removeAttribute('aria-activedescendant');active=-1;list.replaceChildren();}
-    function normalize(v){return String(v||'').trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();}
-    function cancel(){clearTimeout(timer);if(controller)controller.abort();seq++;pending=null;}
-    function endpoint(){
-      var raw=root.getAttribute('data-tpb-brand-search-url')||'';
-      if(!raw)return null;
-      try{var url=new URL(raw);return url.protocol==='https:'&&!url.username&&!url.password&&url.pathname==='/public/toppie/brand-search'?url:null;}catch(_){return null;}
-    }
-    function parsePayload(data,query){
-      if(!data||typeof data.query!=='string'||normalize(data.query)!==normalize(query)||!Array.isArray(data.results)||typeof data.has_more!=='boolean')throw Error('Invalid brand response');
-      return {hasMore:data.has_more,results:data.results.slice(0,10).map(function(b){
-        if(!b||typeof b.brand!=='string'||!b.brand.trim()||!Array.isArray(b.markets))throw Error('Invalid brand');
-        var keys=new Set(),markets=[];
-        b.markets.forEach(function(m){
-          if(!m||typeof m.key!=='string'||!m.key.trim()||typeof m.category!=='string'||!m.category.trim()||typeof m.label!=='string'||!m.label.trim()||typeof m.country!=='string'||!/^[A-Z]{2}$/.test(m.country))throw Error('Invalid market');
-          if(!keys.has(m.key)){keys.add(m.key);markets.push({key:m.key,category:m.category,label:m.label,country:m.country});}
-        });
-        return {name:b.brand,markets:markets};
-      })};
-    }
-    function choose(hit){cancel();picked=hit;input.value=hit.name;hideList();announce('');}
-    function routeBrand(name,state,hit){cancel();hideList();announce('');error.hidden=true;tpbFlow.start(name,market,state,hit);}
-    function render(query){
-      hideList();
-      hits.forEach(function(hit,i){
-        var button=document.createElement('button');button.type='button';button.id='tpb-brand-option-'+i;button.setAttribute('role','option');button.setAttribute('aria-selected','false');button.tabIndex=-1;
-        var name=document.createElement('span'),summary=document.createElement('small');name.textContent=hit.name;summary.textContent=hit.markets.length+' '+(hit.markets.length===1?'market':'markets');button.append(name,summary);
-        button.addEventListener('click',function(){choose(hit);});list.appendChild(button);
-      });
-      if(hits.length||hasMore){
-        var b=document.createElement('button');b.type='button';b.className='ts-tpb-brand-new';b.id='tpb-brand-option-'+hits.length;b.setAttribute('role','option');b.setAttribute('aria-selected','false');b.tabIndex=-1;b.textContent='Continue with '+query+' as a new brand';b.addEventListener('click',function(){routeBrand(query,'new_brand',null);});list.appendChild(b);
-        list.hidden=false;input.setAttribute('aria-expanded','true');
-      }
-    }
-    function retryDelay(header){
-      var seconds=header!==null&&header.trim()!==''?Number(header):NaN;
-      if(Number.isFinite(seconds)&&seconds>=0)return Math.max(1000,seconds*1000);
-      var date=Date.parse(header||'');return Number.isFinite(date)?Math.max(1000,date-Date.now()):30000;
-    }
-    function search(query){
-      clearTimeout(timer);
-      var url=endpoint();
-      if(!url){lookup='unavailable';return Promise.resolve();}
-      if(Date.now()<retryAt){lookup='rate_limited';announce('Brand search is temporarily rate limited. Try again shortly or continue to contact sales.');return Promise.resolve();}
-      if(pending&&normalize(lastQuery)===normalize(query))return pending;
-      if(controller)controller.abort();
-      var token=++seq;controller=new AbortController();var request=controller;
-      lastQuery=query;lookup='pending';announce('Searching brands...');url.searchParams.set('q',query);
-      pending=(async function(){
-        var deadline=setTimeout(function(){request.abort();},7000);
-        try{
-          var response=await fetch(url.toString(),{method:'GET',credentials:'omit',signal:request.signal,headers:{Accept:'application/json'}});
-          if(token!==seq)return;
-          if(response.status===429){retryAt=Date.now()+retryDelay(response.headers.get('Retry-After'));lookup='rate_limited';announce('Brand search is temporarily rate limited. Try again shortly or continue to contact sales.');return;}
-          if(response.status===400){var reason=await response.json();if(token!==seq)return;if(reason.error==='query_too_short'){lookup='too_short';announce('Enter at least '+(Number.isInteger(reason.min_length)&&reason.min_length>0?reason.min_length:3)+' characters of your brand name.');return;}}
-          if(!response.ok)throw Error('Brand service unavailable');
-          var data=await response.json();if(token!==seq)return;var parsed=parsePayload(data,query);
-          hits=parsed.results;hasMore=parsed.hasMore;lookup='complete';render(query);
-          announce(hasMore?'More brands match. Refine your search to see additional results.':hits.length?'':'No matching brands found. Continue to contact sales.');
-        }catch(e){if(token!==seq)return;hits=[];hasMore=false;lookup='unavailable';hideList();announce('Brand search is temporarily unavailable. You can still contact sales.');}
-        finally{clearTimeout(deadline);if(token===seq)pending=null;}
-      })();
-      return pending;
-    }
-    all('[data-tpb-market]',marketsWrap).forEach(function(button){button.addEventListener('click',function(){market=button.getAttribute('data-tpb-market');all('[data-tpb-market]',marketsWrap).forEach(function(b){b.setAttribute('aria-pressed',String(b===button));});});});
-    input.addEventListener('input',function(){
-      error.hidden=true;cancel();picked=null;hits=[];hasMore=false;lastQuery='';lookup='unavailable';hideList();announce('');
-      var q=input.value.trim();if(q.length>=3&&endpoint())timer=setTimeout(function(){search(q);},300);
-    });
-    input.addEventListener('keydown',function(e){
-      if(e.key==='Escape'){hideList();return;}
-      var options=Array.from(list.querySelectorAll('[role="option"]'));
-      if(list.hidden||!options.length)return;
-      if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();active=(active+(e.key==='ArrowDown'?1:-1)+options.length)%options.length;options.forEach(function(o,i){o.setAttribute('aria-selected',String(i===active));});input.setAttribute('aria-activedescendant',options[active].id);options[active].scrollIntoView({block:'nearest'});}
-      else if(e.key==='Enter'&&active>=0){e.preventDefault();options[active].click();}
-    });
-    document.addEventListener('click',function(e){if(!form.contains(e.target))hideList();});
-    form.addEventListener('submit',async function(e){
-      e.preventDefault();var brand=input.value.trim();if(brand.length<3){error.hidden=false;input.focus();return;}
-      var exact=picked&&normalize(picked.name)===normalize(brand)?picked:null;
-      if(!exact&&endpoint()&&(normalize(lastQuery)!==normalize(brand)||lookup==='pending')){await search(brand);if(normalize(input.value)!==normalize(brand))return;}
-      exact=exact||hits.find(function(h){return normalize(h.name)===normalize(brand);});
-      if(exact){routeBrand(exact.name,'matched',exact);return;}
-      if(lookup==='complete'&&normalize(lastQuery)===normalize(brand)){
-        if(hits.length||hasMore){render(brand);announce(hasMore?'Refine your search, select your brand, or continue as a new brand.':'Select your brand or continue as a new brand.');return;}
-        routeBrand(brand,'not_found',null);return;
-      }
-      if(lookup==='too_short')return;
-      routeBrand(brand,lookup==='rate_limited'?'rate_limited':'unavailable',null);
-    });
-  })();
-  /* Header Sign In remains a real link to the existing Topsort app. */
-
-  /* ---------------------------------------------------------------------
-   * Footer: logo mark, divider line and tagline letters animate in once,
-   * the first time the footer enters the viewport.
-   * ------------------------------------------------------------------- */
-  (function footerReveal() {
-    var footer = one('#ts-tpb-footer');
-    if (!footer) return;
-    if (reduced() || !('IntersectionObserver' in window)) { footer.classList.add('ts-tpb-footer-in'); return; }
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) { footer.classList.toggle('ts-tpb-footer-in', entry.isIntersecting); });
-    }, { threshold: 0.35 });
-    io.observe(footer);
-  })();
-
-  motion.addEventListener('change', function () { /* CSS media query handles the reduced-motion fallback. */ });
+  var root=document.getElementById('ts-toppie');
+  if(!root)return;
+  document.documentElement.lang=root.getAttribute('lang')||'en';
+  // The native form is disabled in Webflow; also remove any residual wrapper.
+  var obsolete=document.getElementById('toppie-lead-form');
+  if(obsolete){var wrapper=obsolete.closest('.w-form')||obsolete;wrapper.remove();}
+  var footer=root.querySelector('#ts-tpb-footer');
+  if(!footer)return;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)){footer.classList.add('ts-tpb-footer-in');return;}
+  var io=new IntersectionObserver(function(entries){entries.forEach(function(e){footer.classList.toggle('ts-tpb-footer-in',e.isIntersecting);});},{threshold:0.35});
+  io.observe(footer);
 })();
 </script>
 <!-- ════════ END PART 5 of 5 ════════ -->
